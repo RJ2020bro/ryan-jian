@@ -711,14 +711,14 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 
 /* ---------- Music: playable keys ---------- */
 .hero-music { padding: clamp(52px, 7vw, 96px) 0 0; }
-.hm-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px clamp(28px, 5vw, 88px); align-items: end; }
+.hm-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px clamp(28px, 5vw, 88px); align-items: center; }
 .hm-feature { margin-top: clamp(32px, 4vw, 48px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 24px; align-items: end; max-width: 40em; }
 .hm-feature .mu-tease-place { grid-row: span 2; margin: 0; }
 .hm-feature p { margin: 0; color: var(--band-ink-2); }
 .hm-feature .meta { color: var(--pink); font-weight: 600; }
-.hm-video .vid video { max-height: 62vh; width: auto; margin-left: auto; border: 0; }
+.hm-video .vid video { max-height: min(520px, 54vh); width: auto; margin-left: auto; border: 0; }
 .hm-video .vid figcaption { text-align: right; }
-.hm-video { margin-bottom: 30px; }
+.hm-video { margin-bottom: 0; }
 .keys-wrap { position: relative; z-index: 2; margin-top: clamp(28px, 4vw, 48px); }
 .keys-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--gut) 12px; flex-wrap: wrap; }
 .keys-bar p { margin: 0; font: 500 .92rem/1.3 var(--display); color: var(--band-ink-2); }
@@ -770,7 +770,7 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 .ap-score b { font: 700 1.3rem/1 var(--mono); margin-left: 12px; width: 1em; text-align: right; }
 .courses { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .courses li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); font: 550 1rem/1.3 var(--display); min-height: 64px; display: flex; align-items: flex-end; }
-.matrix-wrap { overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); max-height: 80vh; }
+.matrix-wrap { contain: paint; overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); max-height: 80vh; }
 .matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 860px; font-size: .98rem; }
 .matrix th, .matrix td { border-bottom: 1px solid var(--rule); padding: 0; text-align: center; }
 .matrix thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; height: 160px; vertical-align: bottom; border-bottom: 1px solid var(--rule-strong); }
@@ -936,7 +936,7 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 /* ---------- Gallery: drifting mosaic ---------- */
 .hero-gallery { padding: 0; min-height: clamp(460px, 64vh, 700px); display: flex; align-items: flex-end; }
 .mosaic { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-.mosaic-track { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, 1fr); grid-auto-columns: clamp(150px, 16vw, 240px); gap: 8px; height: 100%; width: max-content; padding: 8px 0; animation: drift 160s linear infinite; }
+.mosaic-track { display: grid; grid-auto-flow: column dense; grid-template-rows: repeat(3, 1fr); grid-auto-columns: clamp(150px, 16vw, 240px); gap: 8px; height: 100%; width: max-content; padding: 8px 0; animation: drift 160s linear infinite; }
 .mosaic-track > span { display: block; overflow: hidden; border-radius: 2px; background: #1d171c; }
 .mosaic-track > span:nth-child(4n+1) { grid-row: span 2; }
 .mosaic-track img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.82); transition: filter .4s; }
@@ -999,7 +999,7 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 .pola { position: absolute; left: 0; top: 0; width: var(--pw, 200px); padding: 10px 10px 0; background: #fbf8f3; color: #0f0d10; border: 0; border-radius: 2px; box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 18px 30px -14px rgba(0,0,0,.65); cursor: grab; touch-action: none; user-select: none; will-change: transform; font: inherit; text-align: left; }
 .pola:active { cursor: grabbing; }
 .pola.lifted { box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 34px 44px -16px rgba(0,0,0,.75); }
-.pola img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; -webkit-user-drag: none; pointer-events: none; background: #ddd; }
+.pola img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; -webkit-user-drag: none; pointer-events: none; background: #ddd; }
 .pola span { display: block; font: 500 .84rem/1.25 var(--display); padding: 10px 2px 14px; color: #3b2235; min-height: 3.4em; }
 .pola:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 @media (max-width: 760px) { .hero-fun { min-height: 0; padding-bottom: 0; } .pola-field { position: relative; height: 460px; margin-top: 28px; } .hero-fun .wrap { pointer-events: auto; } }

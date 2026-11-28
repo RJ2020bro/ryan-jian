@@ -414,7 +414,7 @@
     var hero = $('.hero-gallery'), tr = $('#mosaic'); if (!tr) return;
     var pool = RJ.photoSlots.filter(function (s) { return s.group && !/^portrait/.test(s.file); });
     var pick = []; for (var i = 0; i < pool.length && pick.length < 26; i += Math.max(1, Math.floor(pool.length / 26))) pick.push(pool[i]);
-    var one = pick.map(function (s) { return '<span><img src="' + S.thumbOf(PH + s.file) + '" alt="" loading="lazy" decoding="async" width="600" height="450"></span>'; }).join('');
+    var one = pick.map(function (s) { return '<span><img src="' + S.thumbOf(PH + s.file) + '" alt="" decoding="async" width="600" height="450"></span>'; }).join('');
     tr.innerHTML = one + one;
     motionButton(hero, [function (p) { hero.classList.toggle('paused', p); }]);
   };
@@ -439,12 +439,12 @@
       var r = field.getBoundingClientRect(); W = r.width; Hh = r.height;
       var small = W < 760, pw = small ? clamp(W * .36, 120, 170) : clamp(W * .13, 160, 220);
       field.style.setProperty('--pw', pw + 'px');
-      var x0 = small ? 0 : W * .44, cols = small ? 3 : 4;
+      var x0 = small ? 0 : W * .5, cols = small ? 3 : 4;
       els.forEach(function (el, i) {
         var ph = el.offsetHeight || pw * 1.25, c = i % cols, row = Math.floor(i / cols), rows = Math.ceil(els.length / cols);
         var cw = (W - x0 - pw) / Math.max(1, cols - 1), rh = (Hh - ph - 40) / Math.max(1, rows - 1);
         var s = st[i] || (st[i] = { vx: 0, vy: 0, r: (hash(i * 9.1) - .5) * 16 });
-        if (s.x == null || s.fit) { s.x = x0 + c * cw + (hash(i * 4.2) - .5) * cw * .5; s.y = 20 + row * rh + (hash(i * 2.7) - .5) * rh * .4; s.fit = true; }
+        if (s.x == null || s.fit) { s.x = Math.max(x0 - 10, x0 + c * cw + (hash(i * 4.2) - .5) * cw * .5); s.y = 20 + row * rh + (hash(i * 2.7) - .5) * rh * .4; s.fit = true; }
         s.x = clamp(s.x, 0, W - pw); s.y = clamp(s.y, 0, Hh - ph); s.w = pw; s.h = ph;
         put(el, s);
       });

@@ -667,6 +667,9 @@
   var PH_WAIT = {};
   var PH_DIM = {}; /* src -> [naturalWidth, naturalHeight] */
   function probe(src, cb) {
+    var mm = window.RJ_THUMBS && /^assets\/photos\/(?:thumbs\/)?([^\/]+)$/.exec(src);
+    if (mm && !window.RJ_THUMBS[mm[1]]) { PH_STATE[src] = 'missing'; cb(false); return; }
+    if (mm && /\/thumbs\//.test(src) && !PH_DIM[src]) PH_DIM[src] = window.RJ_THUMBS[mm[1]];
     if (PH_STATE[src] === 'ok' || PH_STATE[src] === 'missing') { cb(PH_STATE[src] === 'ok'); return; }
     (PH_WAIT[src] = PH_WAIT[src] || []).push(cb);
     if (PH_STATE[src] === 'loading') return;

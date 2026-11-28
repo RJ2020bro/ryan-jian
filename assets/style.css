@@ -1018,7 +1018,7 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 .map-pin .pin-lab small { font-weight: 450; color: var(--ink-3); margin-left: 6px; }
 .map-pin:hover .pin-dot, .map-pin:focus-visible .pin-dot { transform: rotate(-45deg) scale(1.2); }
 .map-pin:hover .pin-lab { border-color: var(--pink); }
-.map-home { position: absolute; transform: translate(-50%, -50%); font: 600 .9rem/1 var(--display); color: var(--ink-2); padding-left: 16px; pointer-events: none; white-space: nowrap; }
+.map-home { position: absolute; transform: translate(-6px, -50%); font: 600 .9rem/1 var(--display); color: var(--ink-2); padding-left: 16px; pointer-events: none; white-space: nowrap; }
 @media (max-width: 600px) { .map-pin .pin-lab { font-size: .82rem; padding: 5px 8px; } .map-pin .pin-lab small { display: none; } .map-home { font-size: .76rem; } }
 
 /* Collage below the hero */

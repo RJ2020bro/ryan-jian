@@ -398,7 +398,7 @@
     keys.addEventListener('click', function (e) { if (e.detail === 0) { var b = e.target.closest('.key'); if (b) { if (!soundOn) setSound(true); hit(b, true); } } });
     var MAP = 'awsedftgyhujk';
     keys.addEventListener('keydown', function (e) {
-      var i = btns.indexOf(D.activeElement), j = -1;
+      var i = Math.max(0, btns.indexOf(D.activeElement)), j = -1;
       if (e.key === 'ArrowRight') j = i + 1; else if (e.key === 'ArrowLeft') j = i - 1; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = btns.length - 1;
       if (j > -1) { e.preventDefault(); j = clamp(j, 0, btns.length - 1); btns[i].tabIndex = -1; btns[j].tabIndex = 0; btns[j].focus(); focusI = j; return; }
       var k = MAP.indexOf((e.key || '').toLowerCase());
@@ -412,7 +412,7 @@
   /* ---------------- Gallery: a mosaic that drifts; hover or the button pauses it ---------------- */
   H.gallery = function () {
     var hero = $('.hero-gallery'), tr = $('#mosaic'); if (!tr) return;
-    var pool = RJ.photoSlots.filter(function (s) { return s.group && !/^portrait/.test(s.file); });
+    var pool = RJ.photoSlots.filter(function (s) { return s.group && !/^portrait/.test(s.file) && (!window.RJ_THUMBS || window.RJ_THUMBS[s.file]); });
     var pick = []; for (var i = 0; i < pool.length && pick.length < 26; i += Math.max(1, Math.floor(pool.length / 26))) pick.push(pool[i]);
     var one = pick.map(function (s) { return '<span><img src="' + S.thumbOf(PH + s.file) + '" alt="" decoding="async" width="600" height="450"></span>'; }).join('');
     tr.innerHTML = one + one;
@@ -515,14 +515,13 @@
     if (albums.taiwan) pins.push({ ll: [121.0, 23.8], title: albums.taiwan.title, files: albums.taiwan.files });
     pins.push({ ll: [-122.4, 37.8], title: bayTitle, files: bay });
     pins.forEach(function (p) { p.list = p.files.map(S.findPhoto).filter(Boolean); });
-    var home = proj([-117.9, 33.9]), bj = proj([116.4, 39.9]), tw = proj([121.0, 23.8]), sf = proj([-122.4, 37.8]);
+    var home = proj([-117.9, 33.9]), bj = proj([116.4, 39.9]), tw = proj([121.0, 23.8]);
     var sea = ''; for (var y = 70; y < VH - 20; y += 26) sea += '<path class="sea" d="M' + (585 + (y % 52 ? 10 : 0)) + ' ' + y + 'q12 -6 24 0t24 0t24 0"/>';
     box.innerHTML = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="Hand-drawn map of China, Taiwan, and the US West Coast with pins for the travel albums. The Pacific is shortened to fit.">' +
       '<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>' + sea +
       '<path class="land" d="' + poly(CHINA) + '"/><path class="land" d="' + poly(HAINAN) + '"/><path class="land" d="' + poly(TAIWAN) + '"/><path class="land" d="' + poly(WEST) + '"/>' +
       '<path class="route" d="M' + home[0] + ' ' + home[1] + 'Q' + ((home[0] + bj[0]) / 2) + ' ' + (bj[1] - 130) + ' ' + bj[0] + ' ' + bj[1] + '"/>' +
       '<path class="route" d="M' + home[0] + ' ' + home[1] + 'Q' + ((home[0] + tw[0]) / 2) + ' ' + (tw[1] + 70) + ' ' + tw[0] + ' ' + tw[1] + '"/>' +
-      '<path class="route" d="M' + home[0] + ' ' + home[1] + 'Q' + (home[0] - 30) + ' ' + (sf[1] + 10) + ' ' + sf[0] + ' ' + sf[1] + '"/>' +
       '<circle class="home" cx="' + home[0] + '" cy="' + home[1] + '" r="4.5"/>' +
       '<text class="tlab" x="612" y="56">Pacific Ocean</text></svg>' +
       '<span class="map-home" style="left:' + (home[0] / VW * 100) + '%;top:' + (home[1] / VH * 100) + '%">' + esc(RJ.profile.city.split(',')[0]) + '</span>' +

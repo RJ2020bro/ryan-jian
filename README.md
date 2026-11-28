@@ -26,7 +26,10 @@ A multi-page static site: plain HTML, CSS and vanilla JavaScript. No build step,
 - `assets/data.js`: the single source of truth. Every page renders from `window.RJ`.
 - `assets/site.js`: shared runtime (nav, theme, search palette, hover cards, copy email, back to top, reading progress, reveals) and the page renderers.
 - `assets/figures.js`: diagrams and interactive figures (EEG demo, Kresling fold, BioShip map, safety gate, Breathing Ground, charts) plus tile art.
-- `assets/style.css`: all styles, including the print stylesheet for the CV. Palette values live in two blocks at the top (dark and light).
+- `assets/style.css`: all styles, including the print stylesheet for the CV. Palette values live in two blocks at the top (light is the default, dark is optional). Type is Bricolage Grotesque (display and interface) with Newsreader (reading text), from Google Fonts.
+- `assets/heroes.js`: the hero for each page (EEG trace on Home, cell field on Research, film strip on Projects, trophy shelf on Awards, piano keys on Music, mosaic on Gallery, polaroids and travel map on Life, and so on).
+- `assets/ux.js`: image wipes, photo tilt, magnetic buttons, cursor ring, back-to-top progress ring, and the `?` shortcut sheet.
+- `assets/photos/thumbs/`: 600px copies used in grids, strips and polaroids, plus `manifest.js` listing which photos exist. After adding photos, regenerate both with a short Python PIL script (resize every `assets/photos/*.jpg` to 600px wide into `thumbs/`, then write `window.RJ_THUMBS = {file: [w, h]}` to `thumbs/manifest.js`). A photo that is not in the manifest shows its placeholder frame.
 - `assets/photos/`: drop photos here (see the slot list below).
 - `assets/video/`: video clips and their poster images.
 
@@ -390,5 +393,6 @@ Push this folder to a repository, then in Settings, Pages, choose "Deploy from a
 ## Keyboard
 
 - `/` or `Ctrl K` (`Cmd K` on Mac) opens search across every entry, project, person and page.
+- `?` shows every shortcut; `T` switches theme; `G` then `H`, `R`, `P`, `E`, `A`, `M`, `G` or `L` jumps to a page.
 - All controls are reachable with Tab; `Esc` closes the search, hover cards and the photo viewer.
 - Carousels: focus the row (Tab) and use the arrow keys, Home and End; or use the arrow buttons; or swipe.

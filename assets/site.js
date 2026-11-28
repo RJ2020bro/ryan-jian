@@ -67,7 +67,7 @@
   window.RJU = { esc: esc, rich: rich, plain: plain, byId: byId, when: when, href: href };
 
   /* ---------------- Theme ---------------- */
-  function getTheme() { return root.getAttribute('data-theme') || 'dark'; }
+  function getTheme() { return root.getAttribute('data-theme') || 'light'; }
   function setTheme(t, save) {
     root.setAttribute('data-theme', t);
     if (save) { try { localStorage.setItem('rj-theme', t); } catch (err) { /* storage blocked */ } }
@@ -79,7 +79,7 @@
   try {
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
       var saved = null; try { saved = localStorage.getItem('rj-theme'); } catch (err) { /* ignore */ }
-      if (!saved) setTheme(e.matches ? 'light' : 'dark', false);
+      if (!saved) setTheme('light', false); /* paper is the default reading theme */
     });
   } catch (err) { /* old browsers */ }
 
@@ -676,6 +676,8 @@
     im.onerror = function () { PH_STATE[src] = 'missing'; (PH_WAIT[src] || []).forEach(function (f) { f(false); }); PH_WAIT[src] = []; };
     im.src = src;
   }
+  /* Grids, strips and polaroids use the 600px set in assets/photos/thumbs; the lightbox and heroes use the full file. */
+  function thumbOf(src) { var m = /^assets\/photos\/([^\/]+\.jpg)$/i.exec(src || ''); return m ? PHOTO_DIR + 'thumbs/' + m[1] : src; }
   function videoItem(v) {
     var e = v.entry ? byId(v.entry) : null;
     return { type: 'video', audio: v.audio !== false, w: v.w, h: v.h, src: v.poster, video: v.src, file: v.src.split('/').pop(), label: 'Video: ' + v.title, alt: v.alt || v.title, caption: v.caption, groups: [].concat(v.group || []), project: v.project || '', pos: v.pos || '', duration: v.duration || '', date: e && e.start ? when(e) : '' };
@@ -705,11 +707,13 @@
     var figs = $$('.ph:not([data-probed])', scope);
     function go(f) {
       f.setAttribute('data-probed', '1');
-      var src = f.getAttribute('data-src');
+      var src = thumbOf(f.getAttribute('data-src'));
       probe(src, function (ok) {
         if (!ok) { f.classList.add('missing'); return; }
         var btn = $('.ph-open', f); if (!btn || $('img', btn)) return;
-        var img = D.createElement('img'); img.alt = f.getAttribute('data-alt') || ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = src;
+        var img = D.createElement('img'); img.alt = f.getAttribute('data-alt') || ''; img.loading = 'lazy'; img.decoding = 'async';
+        if (PH_DIM[src]) { img.width = PH_DIM[src][0]; img.height = PH_DIM[src][1]; }
+        img.src = src;
         if (f.getAttribute('data-pos')) img.style.objectPosition = f.getAttribute('data-pos');
         var dim = PH_DIM[src]; if (dim && dim[1] > dim[0] * 1.1) f.classList.add('tall');
         btn.insertBefore(img, btn.firstChild); f.classList.add('loaded');
@@ -929,6 +933,15 @@
     $('#gal-view').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.view = b.getAttribute('data-view'); write(); render(); });
     window.addEventListener('popstate', function () { read(); render(); });
     read(); render();
+  };
+
+  /* Small API for heroes.js and ux.js */
+  window.RJS = {
+    photos: photos, thumbOf: thumbOf, toast: toast, copyText: copyText, reduced: reduced,
+    projById: projById, resById: resById, byId: byId, plain: plain, esc: esc, when: when, href: href, key: key,
+    openList: function (list, i) { lightbox().open(registerSet(list), i || 0); },
+    findPhoto: function (file) { var all = photos(); for (var i = 0; i < all.length; i++) if (all[i].type !== 'video' && all[i].file === file) return all[i]; return null; },
+    videoById: videoById, mountVideos: mountVideos, loadFrames: loadFrames
   };
 
   /* ---------------- Boot ---------------- */

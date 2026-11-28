@@ -279,6 +279,25 @@ Each slot starts as a placeholder frame that names the photo that belongs there.
 | `taiwan-sky-stairs.jpg` | Stairway to the sky | yes | gallery: Fun |
 | `taiwan-rain-statue.jpg` | Rainy day stop | yes | gallery: Fun |
 | `taiwan-piano-cafe.jpg` | Piano café | yes | Life; gallery: Fun |
+| `taiwan-sun-moon-lake.jpg` | Sun Moon Lake | yes | gallery: Fun |
+| `taiwan-alishan-three-gen.jpg` | Three Generations Trees | yes | gallery: Fun |
+| `taiwan-alishan-tree.jpg` | Giant cypress | yes | gallery: Fun |
+| `taiwan-alishan-pond.jpg` | Sister Ponds | yes | gallery: Fun |
+| `taiwan-souffle-pancakes.jpg` | Soufflé pancakes | yes | Life; gallery: Fun |
+| `drone-nationals-2025.jpg` | 2025 National Championship | yes | project page header; REC Foundation Aerial Drone page; Awards; gallery: Builds |
+| `drone-rec-flying.jpg` | Competing at a REC event | yes | REC Foundation Aerial Drone page; gallery: Builds |
+| `drone-rec-team-2025.jpg` | 2025 West Championship team | yes | REC Foundation Aerial Drone page; gallery: Builds |
+| `swim-jv-finals.jpg` | JV Finals | yes | Life; gallery: Fun |
+| `swim-medals.jpg` | Swim medals | yes | Life; gallery: Fun |
+| `swim-meet-esperanza.jpg` | Away meet | yes | Life; gallery: Fun |
+| `njrotc-military-ball.jpg` | Military Ball | yes | Leadership; Life; gallery: Fun, Leadership |
+| `njrotc-ball-night.jpg` | NJROTC formal night | yes | Leadership; Life; gallery: Fun, Leadership |
+| `njrotc-intel-visit.jpg` | Intel visit | yes | Leadership; Life; gallery: Fun, Leadership |
+| `njrotc-intel-tour.jpg` | Intel museum | yes | Leadership; Life; gallery: Fun, Leadership |
+| `njrotc-memphis.jpg` | Memphis trip | yes | Leadership; Life; gallery: Fun, Leadership |
+| `travel-oceanone.jpg` | OceanOne | yes | Life; gallery: Fun |
+| `friends-troy-formal-selfie.jpg` | Formal selfie | yes | Life; gallery: Fun |
+| `misc-dog-plush.jpg` | Dog with a plush | yes | Life; gallery: Fun |
 | `emotif-cleaning-plot.png` | EEG before and after artifact cleaning | **empty** | Emotif closed-loop system page; gallery: Research |
 | `neurotendrils-app.png` | NeuroTendrils desktop app | **empty** | NeuroTendrils Suite page; gallery: Builds |
 | `swarm-prototype.jpg` | Kresling origami prototype | **empty** | Bioresorbable robotic swarm page; gallery: Research |

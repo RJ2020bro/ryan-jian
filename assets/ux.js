@@ -10,13 +10,15 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); };
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)');
-  function fancy() { return FINE.matches && !RM.matches; }
+  /* Pages with data-calm on <body> (the maker portfolio) skip every pointer effect and the photo wipe. */
+  var CALM = D.body.hasAttribute('data-calm');
+  function fancy() { return !CALM && FINE.matches && !RM.matches; }
 
   /* ---------- Scroll-triggered clip-path wipe for photos ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .12 }) : null;
-  function watch(scope) { $$('.ph:not([data-w])', scope).forEach(function (el) { el.setAttribute('data-w', '1'); if (io) io.observe(el); else el.classList.add('seen'); }); }
+  function watch(scope) { $$('.ph:not([data-w])', scope).forEach(function (el) { el.setAttribute('data-w', '1'); if (io && !CALM) io.observe(el); else el.classList.add('seen'); }); }
   watch(D);
   if ('MutationObserver' in window) new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { watch(D); break; } }).observe(D.body, { childList: true, subtree: true });
 

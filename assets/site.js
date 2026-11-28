@@ -175,7 +175,7 @@
 
   /* ---------------- Search palette ---------------- */
   var PAGES = [
-    ['Home', 'index.html'], ['Research', 'research.html'], ['Projects', 'projects.html'], ['Try it: live projects', 'launch.html'], ['Gallery: photos', 'gallery.html'], ['Life outside the lab', 'fun.html'], ['Everything: the archive', 'archive.html'],
+    ['Home', 'index.html'], ['Research', 'research.html'], ['Projects', 'projects.html'], ['Maker portfolio: every build as a case study', 'portfolio.html'],['Try it: live projects', 'launch.html'], ['Gallery: photos', 'gallery.html'], ['Life outside the lab', 'fun.html'], ['Everything: the archive', 'archive.html'],
     ['Awards', 'awards.html'], ['Leadership and service', 'leadership.html'], ['Music', 'music.html'], ['Academics and skills', 'academics.html'], ['About and CV', 'about.html']
   ];
   function paletteItems() {
@@ -379,6 +379,67 @@
       '<div><dt>Tools</dt><dd>' + tagsHtml(p.tools) + '</dd></div></dl></aside></div>' +
       '<section class="pd-photos" data-gallery-sec aria-labelledby="h-photos"><div class="sec-mini"><p class="meta" id="h-photos">Photos</p><a class="meta" href="gallery.html">Full gallery &rarr;</a></div><div data-gallery="project:' + p.id + '" data-label="Photos of ' + esc(p.title) + '"></div></section>' +
       '<nav class="pd-nav" aria-label="More projects"><a href="project.html?id=' + prev.id + '" rel="prev"><span class="meta">&larr; Previous</span><span class="t">' + esc(prev.title) + '</span></a><a href="project.html?id=' + next.id + '" rel="next"><span class="meta">Next &rarr;</span><span class="t">' + esc(next.title) + '</span></a></nav>';
+  };
+
+  /* ---------- Maker portfolio ---------- */
+  R.portfolio = function () {
+    var L = RJ.portfolio || [], two = function (i) { return (i < 9 ? '0' : '') + (i + 1); };
+    var all = photos();
+    function findPh(file) { for (var i = 0; i < all.length; i++) if (all[i].type !== 'video' && all[i].file === file) return all[i]; return null; }
+    function dates(p) { if (p.when) return p.when; var e = p.entry ? byId(p.entry) : null; return e ? when(e) : ''; }
+    function list(items) { return '<ul class="pf-list">' + items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>'; }
+    function linkBtn(l) {
+      var ext = /^https?:/.test(l.url);
+      return '<a class="btn' + (l.kind === 'live' ? '' : ' line') + '" href="' + esc(l.url) + '"' + (ext ? ' rel="noopener"' : '') + '>' + esc(l.label) + (l.kind === 'live' ? ' &nearr;' : l.kind === 'page' ? ' &rarr;' : '') + '</a>';
+    }
+    mount('pf-index', L.map(function (p, i) {
+      return '<li><a href="#p-' + p.id + '"><span class="n mono">' + two(i) + '</span><span class="t">' + esc(p.title) + '</span><span class="k">' + esc(p.kicker) + '</span><span class="d mono">' + esc(dates(p)) + '</span></a></li>';
+    }).join(''));
+    mount('pf-rail', '<p class="meta">Projects</p><ol>' + L.map(function (p, i) {
+      return '<li><a href="#p-' + p.id + '" data-spy="p-' + p.id + '"><span>' + two(i) + '</span>' + esc(p.short) + '</a></li>';
+    }).join('') + '</ol>');
+    mount('pf-body', L.map(function (p, i) {
+      var steps = [], n = 0;
+      function step(title, html, cls) { n++; steps.push('<section class="pf-step' + (cls ? ' ' + cls : '') + '"><h3><span class="mono" aria-hidden="true">' + n + '</span>' + title + '</h3>' + html + '</section>'); }
+      if (p.problem) step('Problem', '<p>' + rich(p.problem) + '</p>');
+      if (p.mine || p.built) step('What I built',
+        (p.mine ? '<div class="pf-mine"><p class="pf-mine-h">My part</p><p>' + rich(p.mine) + '</p></div>' : '') +
+        (p.built ? (p.builtLabel ? '<p class="pf-sub">' + esc(p.builtLabel) + '</p>' : '') + list(p.built) : ''));
+      var how = '';
+      (p.figs || []).forEach(function (f) { how += '<div class="pf-fig">' + fig(f) + '</div>'; });
+      if (p.pair) {
+        var pl = p.pair.files.map(findPh).filter(Boolean);
+        if (pl.length) { var ps = registerSet(pl); how += '<div class="pf-pair"><p class="pf-sub">' + esc(p.pair.title) + '</p><div class="pf-pair-in">' + pl.map(function (ph, k) { return frame(ph, k, ps); }).join('') + '</div></div>'; }
+      }
+      if (p.video) how += '<div class="pf-video" data-video="' + esc(p.video) + '"></div>';
+      if (how) step('How it works', how);
+      if ((p.stats || []).length || (p.points || []).length || (p.didnt || []).length) step('Evidence',
+        ((p.stats || []).length ? '<dl class="pf-stats' + (p.stats.length === 4 ? ' n4' : '') + '">' + p.stats.map(function (s) { return '<div><dt>' + esc(s[1]) + '</dt><dd>' + esc(s[0]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        ((p.points || []).length ? list(p.points) : '') +
+        ((p.didnt || []).length ? '<div class="pf-didnt"><p class="pf-sub">What did not hold up</p>' + list(p.didnt) + '</div>' : ''));
+      if (p.next) step('What I would change next', '<p>' + rich(p.next) + '</p>');
+      if ((p.links || []).length) step('Links', '<p class="pf-links">' + p.links.map(linkBtn).join('') + '</p>' +
+        '<p class="pf-urls mono">' + p.links.filter(function (l) { return /^https?:/.test(l.url); }).map(function (l) { return esc(l.url.replace(/^https:\/\//, '').replace(/\/$/, '')); }).join('<br>') + '</p>');
+      var strip = (p.photos || []).map(findPh).filter(Boolean), stripHtml = '';
+      if (strip.length) { var set = registerSet(strip); stripHtml = '<div class="pf-sheet" aria-label="Photos: ' + esc(p.title) + '"><div class="pf-sheet-in n' + Math.min(strip.length, 5) + '">' + strip.map(function (ph, k) { return frame(ph, k, set); }).join('') + '</div></div>'; }
+      return '<article class="pf-spread' + (p.compact ? ' compact' : '') + '" id="p-' + p.id + '" aria-labelledby="pt-' + p.id + '">' +
+        '<header class="pf-side"><p class="pf-no mono">No. ' + two(i) + '</p><p class="pf-kick">' + esc(p.kicker) + '</p><h2 id="pt-' + p.id + '">' + esc(p.title) + '</h2><p class="pf-line">' + rich(p.line) + '</p>' +
+        '<dl class="pf-facts"><div><dt>Role</dt><dd>' + rich(p.role) + '</dd></div><div><dt>Team</dt><dd>' + rich(p.team) + '</dd></div><div><dt>Dates</dt><dd>' + esc(dates(p)) + '</dd></div><div><dt>Status</dt><dd>' + rich(p.status) + '</dd></div>' +
+        ((p.tools || []).length ? '<div class="pf-tools"><dt>Tools</dt><dd>' + tagsHtml(p.tools) + '</dd></div>' : '') + '</dl></header>' +
+        '<div class="pf-main">' + steps.join('') + '</div>' + stripHtml + '</article>';
+    }).join(''));
+    spy($$('#pf-rail a[data-spy]'), $$('.pf-spread'));
+    var pb = $('[data-print]'); if (pb) pb.addEventListener('click', function () { window.print(); });
+    /* Before printing, load every thumbnail now (lazy frames below the fold would print empty). */
+    window.addEventListener('beforeprint', function () {
+      $$('.pf-spread .ph:not([data-probed])').forEach(function (f) { f.setAttribute('data-probed', '1'); });
+      $$('.pf-spread .ph').forEach(function (f) {
+        if ($('img', f)) { $('img', f).loading = 'eager'; return; }
+        var src = thumbOf(f.getAttribute('data-src'));
+        if (!window.RJ_THUMBS || !window.RJ_THUMBS[src.split('/').pop()]) return;
+        var img = D.createElement('img'); img.alt = f.getAttribute('data-alt') || ''; img.src = src; var b = $('.ph-open', f); b.insertBefore(img, b.firstChild); f.classList.add('loaded');
+      });
+    });
   };
 
   /* ---------- Archive ---------- */

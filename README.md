@@ -9,6 +9,7 @@ A multi-page static site: plain HTML, CSS and vanilla JavaScript. No build step,
 | `index.html` | Hero with the interactive EEG demo, "currently" panel, research reel, "Try it" carousel, builds scroller, awards strip, music teaser with video, photo strip |
 | `research.html` | All 10 research projects: question, methods, results, status, collaborators, tools, interactive figures; papers and talks |
 | `projects.html` | Grid of project case studies |
+| `portfolio.html` | Maker portfolio (the link for MIT RSI's portfolio question): a numbered index, then one engineering-notebook spread per project (facts margin; Problem, What I built with my part marked, How it works, Evidence, What I would change next, Links; a photo strip that opens the lightbox). Sticky mini-index on wide screens, no pointer effects (`data-calm`), and a print stylesheet that prints one project per page |
 | `project.html?id=<id>` | One template for every project detail page: live and source buttons, figures, a photo strip, previous/next links |
 | `launch.html` | "Try it": a snap-scrolling carousel of live projects (Open live, Source) and a plain list of every link |
 | `gallery.html` | Every photo and video: filter (Research, Builds, Leadership, Music, Art, Fun, China trip, Taiwan trip), grid or strip layout, URL state (`?g=music&view=strip`), lightbox with swipe and video |
@@ -75,6 +76,7 @@ Other collections in `data.js`:
 - `research`: the 10 research sections (question, methods, results, status, collaborators, tools, `figures`).
 - `projects`: project detail pages (problem, built, results, `mine`, tools, `figures`, links, optional `hero` photo filename shown in the page header). Order sets previous/next.
 - `currently`: the home page "currently" panel.
+- `portfolio`: the spreads on `portfolio.html`, in page order. Most text is pulled from `projects`, `research` and `entries`; each item also lists its figures, evidence figures (`stats`), photos (3 to 5 files), and optional `didnt` and `next`, which appear only when set.
 - `launch`: the "Try it" cards (title, kicker, one line, `live`, `source`, `project`). `live: null` shows only the Source button. The card drawings come from `RJFig.preview(id)` in `figures.js`.
 - `photoSlots`, `gallery`, `photoGroups`: the photo system, described below.
 - `academics`, `skills` (skills matrix; `projects` lists where each skill was used), `leadership` (scale figures), `awardFields`, `interests`.

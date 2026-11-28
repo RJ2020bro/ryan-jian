@@ -751,6 +751,120 @@
       tools: ['web development', 'teaching'], figures: ['tweb-flow'], links: [{ label: 'Club site', url: 'https://troy-clubs.web.app', kind: 'live' }] }
   ];
 
+  /* -------------------------------------------------------------------
+     MAKER PORTFOLIO (portfolio.html): one case-study spread per project,
+     in this order. Text is pulled from `projects`, `research` and
+     `entries` wherever it already exists, so the facts live in one place.
+       short    name in the index and the sticky mini-index
+       kicker   field, shown above the title
+       entry    id in `entries` (dates come from it)
+       figs     figure ids from figures.js (the "How it works" media)
+       pair     two real photos shown side by side (no slider)
+       stats    [value, what it measures]; every value is from the record
+       didnt    what did not hold up (only where a source says so)
+       next     what I would change next (only where a source says so)
+       photos   3 to 5 files from photoSlots for the contact strip
+       compact  true for a short spread
+     ------------------------------------------------------------------- */
+  function pick(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return {}; }
+  var portfolio = (function () {
+    var P = function (id) { return pick(projects, id); }, Q = function (id) { return pick(research, id); }, E = function (id) { return pick(entries, id); };
+    return [
+      { id: 'emotif', short: 'Project Emotif', kicker: 'EEG brain-computer interface', title: 'Project Emotif',
+        line: E('emotif').summary, role: 'Independent researcher', team: 'Solo, self-directed', entry: 'emotif',
+        status: 'Ongoing: running a pre-registered, IRB-reviewed study with 20 participants.',
+        problem: P('emotif').problem, built: P('emotif').built,
+        mine: 'All of it: design, code, analysis, and study. I used AI coding assistants as tools while writing and debugging software; the research design, analysis decisions, and interpretation are my own.',
+        figs: ['eeg', 'emotif-pipeline'],
+        stats: [['29–36% → 6–9%', 'face share of decoder output, on 28 people the model never saw'], ['13 of 17', 'people scored higher stress for a horror video than relaxing music, brain signal only (p = 0.002)'], ['13–29%', 'less error from live ASR repair, with no data dropped'], ['93.4%', 'accuracy of the learned artifact detector']],
+        points: ['After cleaning, valence and arousal decoding stayed above chance: 0.569 and 0.564 per 2-second window, 0.655 and 0.642 over 30 seconds.', 'Python and browser JavaScript versions of every algorithm agree within 1e-8 across 7 automated test suites.'],
+        didnt: ['Between people, depression, anxiety, and sleepiness were at chance from the brain alone. The standard decoder\'s best result was about half face.', 'Letting one person\'s windows into both training and test inflated the same data to 82–92%, so every test uses people the model has never seen.'],
+        next: Q('emotif').next,
+        links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/emotif', kind: 'source' }, { label: 'Research write-up', url: 'research.html#e-emotif', kind: 'page' }],
+        photos: ['emotif-world.jpg', 'emotif-headset.jpg', 'emotif-session.jpg', 'emotif-headset-2.jpg'], tools: P('emotif').tools },
+
+      { id: 'swarm', short: 'Robotic swarm', kicker: 'Medical robotics', title: P('swarm').title,
+        line: P('swarm').summary, role: 'Independent researcher', team: 'Solo, advised by {p:silavong}', entry: 'swarm', status: 'Complete.',
+        problem: P('swarm').problem, built: P('swarm').built, mine: P('swarm').mine,
+        figs: ['kresling', 'swarm-workflow'],
+        stats: [['+1,600%', 'structural rigidity from the soybean oil core'], ['0.841 N', 'radial force against the vessel wall'], ['HM', 'Biomedical Engineering Honorable Mention, OCSEF 2026']],
+        points: ['The SOFA digital twin was validated against the Stanford EchoNet-Dynamic dataset.'],
+        links: [{ label: 'Research write-up', url: 'research.html#e-swarm', kind: 'page' }],
+        photos: ['ocsef-certificates.jpg', 'ocsef-stage.jpg', 'ocsef-medal.jpg', 'ocsef-group.jpg'], tools: P('swarm').tools },
+
+      { id: 'neurotendrils', short: 'NeuroTendrils Suite', kicker: 'Open BCI software and robotics', title: 'NeuroTendrils Suite',
+        line: P('neurotendrils').summary, role: 'Founder and CEO', team: 'I lead the teams building the Suite', entry: 'neurotendrils',
+        status: 'Ongoing. Entered in the 2026 Congressional App Challenge (CA-46).',
+        problem: P('neurotendrils').problem, builtLabel: 'What the Suite includes', built: P('neurotendrils').built, mine: P('neurotendrils').mine,
+        figs: ['nt-arch', 'safety-gate'],
+        stats: [['$20,000', 'raised for free, open BCI tools'], ['100+', 'automated tests'], ['Offline', 'data handling: EEG never leaves the user\'s computer']],
+        points: ['At a public demo booth at a community fair, I demonstrated the safety-gated robot arm to visitors.'],
+        links: [{ label: 'Source', url: 'https://github.com/NeuroTendrils/suite', kind: 'source' }],
+        photos: ['neurotendrils-arm.jpg', 'neurotendrils-ryan.jpg', 'neurotendrils-booth-demo.jpg', 'neurotendrils-booth.jpg', 'neurotendrils-dev.jpg'], tools: P('neurotendrils').tools },
+
+      { id: 'robosub', short: 'RoboSub AUV', kicker: 'Underwater robotics · 2025 and 2026', title: 'RoboSub autonomous submarine',
+        line: P('robosub').summary, role: 'Software and build specialist', team: 'Troy High School team', entry: 'robosub', status: 'Complete. Semifinalist in 2025 and 2026.',
+        problem: P('robosub').problem, built: P('robosub').built, mine: P('robosub').mine,
+        figs: ['robosub'], pair: { title: 'The vehicle, earlier and later', files: ['robosub-v1-auv.jpg', 'robosub-vehicle.jpg'] },
+        stats: [['$40,000+', 'autonomous underwater vehicle'], ['2×', 'semifinalist, RoboSub 2025 and 2026']],
+        points: ['Both semifinals are team results; my part was the computer vision software and build work.'],
+        photos: ['robosub-2025-dive.jpg', 'robosub-2025-ryan-pool.jpg', 'robosub-pool-test.jpg', 'robosub-build.jpg', 'robosub-2025-wiring.jpg'], tools: P('robosub').tools },
+
+      { id: 'drone', short: 'Aerial Drone', kicker: 'Autonomous flight', title: P('drone').title,
+        line: P('drone').summary, role: 'Drone programmer', team: 'Troy NJROTC drone team', entry: 'drone', status: 'Complete.',
+        problem: P('drone').problem, built: P('drone').built, mine: P('drone').mine,
+        figs: ['drone'],
+        stats: [['1st', 'National First Place Coding Award, May 2026, for the flight logic I wrote'], ['2', 'mission titles at the City of San Diego aerial drone competition, 2026: Skills and Teamwork'], ['2×', 'National Qualifier']],
+        photos: ['drone-nationals-2025.jpg', 'drone-sd-trophies.jpg', 'drone-practice.jpg', 'drone-rec-flying.jpg', 'drone-course-troy.jpg'], tools: P('drone').tools },
+
+      { id: 'nss', short: 'Ad Astra settlement', kicker: 'Space systems design', title: P('nss').title,
+        line: P('nss').summary, role: 'Co-author; designed docking, launch, and healthcare systems', team: 'Team of co-authors', entry: 'nss', status: 'Complete. First Place.',
+        problem: P('nss').problem, builtLabel: 'Systems I designed', built: P('nss').built, mine: P('nss').mine,
+        figs: ['nss-systems'],
+        stats: [['1st', 'NSS Space Settlement Design Contest'], ['50', 'pages in the co-authored design paper'], ['10,000', 'residents the settlement is designed for']],
+        points: ['Presented at the International Space Development Conference (ISDC), June 4–7, 2026, in McLean, Virginia.'],
+        photos: ['nss-ad-astra-logo.jpg', 'nss-isdc.jpg', 'nss-award-stage.jpg', 'nss-ad-astra-team.jpg'], tools: P('nss').tools },
+
+      { id: 'breathing', short: 'Breathing Ground', kicker: 'NASA Space Apps 2026', title: P('breathing').title,
+        line: P('breathing').summary, role: 'Team lead, integrator, and web app developer', team: 'Team of 6', entry: 'breathing', when: 'Oct–Nov 2026',
+        status: 'Submitted at the Chino Hills local event, Nov 14–15, 2026. Global nomination results pending.',
+        problem: P('breathing').problem, built: P('breathing').built,
+        mine: 'Team lead, integration, and the React/MapLibre web application. The radar and GPS processing was my teammates\' work: {p:avinash-lee}, {p:tsz-liang}, {p:ismail-churaev}, {p:daniel-li}, and {p:pratheek-danam}.',
+        figs: ['breathing'],
+        stats: [['26', 'NISAR radar passes'], ['13', 'GPS stations used for validation'], ['~1.8 cm', 'agreement with the GPS stations']],
+        points: ['These are team results: my teammates processed the radar and GPS data behind them, and I built the map that shows them.'],
+        photos: ['spaceapps-team-call.jpg'], tools: P('breathing').tools },
+
+      { id: 'bioship', short: 'BioShip', kicker: 'Study game', title: 'BioShip',
+        line: P('bioship').summary, role: 'Creator, designer, and lead developer', team: 'Solo, coded with Claude Code', entry: 'bioship', status: 'Live on the web.',
+        problem: P('bioship').problem, built: P('bioship').built, mine: P('bioship').mine,
+        figs: ['bioship-map'],
+        stats: [['1,225', 'original USABO and AP Biology questions, all written by me'], ['30', 'islands in 10 seas']],
+        links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/bioship/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/bioship', kind: 'source' }],
+        photos: ['bioship-gameplay.jpg'], tools: P('bioship').tools },
+
+      { id: 'ocsefhacks', short: 'OCSEFHacks', kicker: 'Hackathon · 2026', title: 'OCSEFHacks project', compact: true,
+        line: 'Our team\'s hackathon build: a dashboard with an indoor and outdoor comparison and a live sensor reading. It won the Grand Prize in the Advanced Category.',
+        role: 'Competitor', team: 'Team entry', entry: 'ocsefhacks', status: 'Complete. Grand Prize, Advanced Category.',
+        video: 'ocsefhacks-demo',
+        stats: [['Grand Prize', 'Advanced Category, OCSEFHacks 2026']],
+        photos: ['ocsefhacks-prizes.jpg', 'ocsefhacks-team.jpg'], tools: ['hackathon'] },
+
+      { id: 'design', short: 'Design and Technology', kicker: 'Coursework', title: 'Design and Technology builds', compact: true,
+        line: 'Cardboard product prototypes and a 3D-printed dog keychain from my A Level Design and Technology class.',
+        role: 'Student', team: 'Class projects', when: '2026–27', status: 'Ongoing coursework.',
+        pair: { title: 'Prototype and print', files: ['design-cardboard-prototypes.jpg', 'design-keychain.jpg'] },
+        tools: ['prototyping', '3D printing'] },
+
+      { id: 'leukemia', short: 'Leukemia classifier', kicker: 'Edge AI · 2024', title: P('leukemia').title, compact: true,
+        line: P('leukemia').summary, role: 'Independent project', team: 'Solo', entry: 'leukemia',
+        status: 'Complete. Earned the NVIDIA Jetson AI Specialist Certification, August 2024.',
+        problem: P('leukemia').problem, built: P('leukemia').built, mine: P('leukemia').mine,
+        figs: ['leukemia'],
+        links: [{ label: 'Source', url: 'https://github.com/RJ2020bro/Jetson-nano-project', kind: 'source' }], tools: P('leukemia').tools }
+    ];
+  })();
+
   /* What is happening now (home page). Each item links to an entry. */
   var currently = [
     { entry: 'coh', label: 'Research', text: 'Mapping CD8 T cells around lung tumor cells at City of Hope. Next: a spillover sensitivity test, then the manuscript.' },
@@ -1262,6 +1376,6 @@
     entries: entries, research: research, projects: projects, currently: currently,
     academics: academics, skills: skills, interests: interests,
     leadership: leadership, awardFields: awardFields,
-    launch: launch, photoSlots: photoSlots, gallery: gallery, photoGroups: photoGroups, videos: videos, life: life, lifeCats: lifeCats
+    launch: launch, portfolio: portfolio, photoSlots: photoSlots, gallery: gallery, photoGroups: photoGroups, videos: videos, life: life, lifeCats: lifeCats
   };
 })();

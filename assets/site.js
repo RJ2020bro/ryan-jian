@@ -30,6 +30,9 @@
       return '<button type="button" class="hc" data-hc="' + k + ':' + id + '">' + esc(tokenLabel(k, id, label && label.replace(/&amp;/g, '&'))) + '</button>';
     });
   }
+  function localizedSearch(s) {
+    return window.RJLanguage ? window.RJLanguage.translate(s) : s;
+  }
   function plain(s) { return String(s == null ? '' : s).replace(TOKEN, function (m, k, id, label) { return tokenLabel(k, id, label); }).replace(/<\/?b>/g, ''); }
   function byId(id) { for (var i = 0; i < RJ.entries.length; i++) if (RJ.entries[i].id === id) return RJ.entries[i]; return null; }
   function projById(id) { for (var i = 0; i < RJ.projects.length; i++) if (RJ.projects[i].id === id) return RJ.projects[i]; return null; }
@@ -69,21 +72,20 @@
   window.RJU = { esc: esc, rich: rich, plain: plain, byId: byId, when: when, href: href };
 
   /* ---------------- Theme ---------------- */
-  function getTheme() { return root.getAttribute('data-theme') || 'light'; }
+  function getTheme() { return root.getAttribute('data-theme') || 'dark'; }
   function setTheme(t, save) {
     root.setAttribute('data-theme', t);
     if (save) { try { localStorage.setItem('rj-theme', t); } catch (err) { /* storage blocked */ } }
-    $$('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false'); b.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme'); });
+    $$('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(t === 'light'));
+      b.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      var label = $('[data-theme-label]', b);
+      if (label) label.textContent = t === 'light' ? 'Dark' : 'Light';
+    });
     D.dispatchEvent(new CustomEvent('rj:theme'));
   }
   setTheme(getTheme(), false);
   $$('[data-theme-toggle]').forEach(function (b) { b.addEventListener('click', function () { setTheme(getTheme() === 'dark' ? 'light' : 'dark', true); }); });
-  try {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
-      var saved = null; try { saved = localStorage.getItem('rj-theme'); } catch (err) { /* ignore */ }
-      if (!saved) setTheme('light', false); /* paper is the default reading theme */
-    });
-  } catch (err) { /* old browsers */ }
 
   /* ---------------- Nav ---------------- */
   $$('.nav a').forEach(function (a) { if (a.getAttribute('data-p') === PAGE) a.setAttribute('aria-current', 'page'); });
@@ -200,7 +202,10 @@
     var ITEMS = paletteItems(), shown = [], active = 0, back = null;
     function score(it, q, words) {
       if (!q) return it.k === 'Page' ? 0 : (it.k === 'Project' ? 1 : 9);
-      var t = it.t.toLowerCase(), all = (it.t + ' ' + (it.s || '') + ' ' + (it.hay || '') + ' ' + it.k).toLowerCase();
+      var t = it.t.toLowerCase();
+      var fields = [it.t, it.s || '', it.hay || '', it.k];
+      var translations = /[\u3400-\u9fff]/.test(q) ? fields.map(localizedSearch) : [];
+      var all = fields.concat(translations).join(' ').toLowerCase();
       for (var i = 0; i < words.length; i++) if (all.indexOf(words[i]) < 0) return 99;
       if (t.indexOf(q) === 0) return 1;
       if ((' ' + t).indexOf(' ' + q) > -1) return 2;
@@ -528,7 +533,14 @@
       $$('#ax-chips .chip').forEach(function (b) { b.setAttribute('aria-pressed', S.cats.indexOf(b.getAttribute('data-cat')) > -1 ? 'true' : 'false'); });
       $$('#ax-view button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === S.view ? 'true' : 'false'); });
     }
-    function hay(e) { return [plain(e.title), plain(e.org), plain(e.role), plain(e.summary), (e.details || []).map(plain).join(' '), (e.tags || []).join(' '), (e.people || []).map(function (p) { return RJ.people[p] ? RJ.people[p].name : ''; }).join(' '), when(e)].join(' ').toLowerCase(); }
+    function hay(e) {
+      var fields = [plain(e.title), plain(e.org), plain(e.role), plain(e.summary)].concat(
+        (e.details || []).map(plain), e.tags || [], (e.people || []).map(function (id) {
+          return RJ.people[id] ? RJ.people[id].name : '';
+        }), when(e));
+      var translations = /[\u3400-\u9fff]/.test(S.q) ? fields.map(localizedSearch) : [];
+      return fields.concat(translations).join(' ').toLowerCase();
+    }
     function filtered() {
       var words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
       var out = RJ.entries.filter(function (e) {

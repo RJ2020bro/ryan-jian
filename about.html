@@ -8,11 +8,12 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&'light'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/refinement.css">
 </head>
 <body data-page="about" data-progress>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +50,7 @@
 </section>
 <section class="sec" aria-label="Bio and contact"><div class="wrap ab">
   <div class="ab-bio rv">
-    <p>I am Ryan Jian, a junior in the Engineering Pathway at Troy High School in Fullerton, California. I want to study bioengineering, and to build medical devices, medical robots, and brain-computer interfaces.</p>
+    <p>I am Ryan Jian, a junior in the Engineering Pathway at Troy High School in SoCal. I want to study bioengineering, and to build medical devices, medical robots, and brain-computer interfaces.</p>
     <p><span data-framing>Most of my work starts with a measurement I do not trust yet.</span> In Project Emotif I found that consumer EEG headsets pick up blinks and jaw tension more strongly than brain activity, so I built the cleaning step before the decoder. At City of Hope I rebuild single cells from spatial gene data of a lung tumor to see where immune cells sit around the cancer.</p>
     <p>I also run things: NeuroTendrils, a 501(c)(3) that raised $20,000 for free, open BCI tools; TWEB, a student web studio with 23 new clients this fall; and The Science Club, with 500+ students in California and Washington.</p>
     <p>I have played classical piano for 12 years, and I am preparing the third movement of Rachmaninoff's Second Concerto with orchestra. I swim, hike, travel, and make videos about my projects. I speak English and Mandarin.</p>
@@ -125,5 +126,6 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/heroes.js" defer></script>
 <script src="assets/ux.js" defer></script>
+<script src="assets/refinement.js" defer></script>
 </body>
 </html>

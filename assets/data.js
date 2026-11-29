@@ -16,7 +16,7 @@
     focus: 'I build medical devices, medical robots, and brain-computer interfaces.',
     school: 'Troy High School',
     program: 'Engineering Pathway',
-    city: 'Fullerton, California',
+    city: 'SoCal',
     classOf: '2028',
     field: 'Bioengineering',
     email: 'ryan.huskyboy@gmail.com',
@@ -76,7 +76,7 @@
     'iexplore':     { name: 'iExplore', note: 'Music outreach. Monthly piano concerts at senior living homes.' },
     'tweb':         { name: 'TWEB', note: 'Troy Web Development Club, a student web studio. President since Oct 2025. The club was founded in 2023.' },
     'neurotendrils':{ name: 'NeuroTendrils', note: '501(c)(3) nonprofit I founded in Mar 2025. Raised $20,000 for free, open BCI tools.' },
-    'troy':         { name: 'Troy High School', note: 'Fullerton, California. Engineering Pathway, Class of 2028.' },
+    'troy':         { name: 'Troy High School', note: 'SoCal. Engineering Pathway, Class of 2028.' },
     'ocsef':        { name: 'Orange County Science and Engineering Fair', note: 'Biomedical Engineering Honorable Mention in 2026; competing again in 2027.' },
     'aimi':         { name: 'Stanford AIMI', note: 'Two-week virtual summer research program, Session B, July 6–17, 2026.' }
   };
@@ -224,13 +224,13 @@
     { id: 'neurotendrils', title: 'NeuroTendrils', org: '{o:neurotendrils}, 501(c)(3)', role: 'Founder and CEO',
       start: '2025-03', end: 'present', category: ['engineering', 'leadership', 'service'], project: 'neurotendrils', page: 'projects',
       tags: ['nonprofit', 'open source', 'BCI', 'Rust', 'Tauri', 'React', 'TypeScript', 'Python', 'SCCNet'],
-      summary: 'I founded this 501(c)(3) in March 2025 and raised $20,000 for free, open BCI tools. I lead the teams building the NeuroTendrils Suite: EEG cleaning, local model training, a shared data registry, a classroom app, and a safety-gated brain-to-robot-arm demo.',
+      summary: 'I founded this 501(c)(3) in March 2025 and raised $20,000 for free, open BCI tools and received an AWS grant. I lead the teams building the NeuroTendrils Suite: EEG cleaning, local model training, a shared data registry, a classroom app, and a safety-gated brain-to-robot-arm demo.',
       details: [
         'NeuroFlow (EEG cleaning), NeuroStudio (local ML workspace that trains SCCNet), NeuroTendrils Hub (shared data registry), NeuroLearn (education app with classroom kits).',
         'Desktop app: Rust/Tauri shell, React/TypeScript interface, Python sidecar. Data never leaves the user\'s computer.',
         '100+ automated tests.'
       ],
-      numbers: ['$20,000 raised', '100+ automated tests'],
+      numbers: ['$20,000 raised', 'AWS grant', '100+ automated tests'],
       links: [], people: [], featured: true },
 
     { id: 'cac-2026', title: 'Congressional App Challenge 2026 (CA-46)', org: 'Congressional App Challenge', role: 'Entrant',
@@ -505,7 +505,7 @@
     /* ----- Academics ----- */
     { id: 'troy', title: 'Troy High School, Engineering Pathway', org: '{o:troy}', role: 'Student, Class of 2028',
       start: '2024', end: '2028', category: ['academics'], page: 'academics',
-      tags: ['school'], summary: 'I am in Troy High School\'s Engineering Pathway in Fullerton, California, Class of 2028, with a 4.75 weighted and 3.92 unweighted GPA.',
+      tags: ['school'], summary: 'I am in Troy High School\'s Engineering Pathway in SoCal, Class of 2028, with a 4.75 weighted and 3.92 unweighted GPA.',
       details: [], numbers: ['4.75', '3.92'], links: [], people: [], featured: false },
 
     { id: 'sat', title: 'SAT 1510', org: 'College Board', role: '',
@@ -876,7 +876,7 @@
   ];
 
   var academics = {
-    school: 'Troy High School, Fullerton, California',
+    school: 'Troy High School, SoCal',
     program: 'Engineering Pathway',
     classOf: '2028',
     gpa: [{ label: 'Weighted GPA', value: '4.75' }, { label: 'Unweighted GPA', value: '3.92' }],

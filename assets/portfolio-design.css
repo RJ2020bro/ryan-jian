@@ -44,18 +44,6 @@ main .band .btn.line { border-color: #767184; }
   background: radial-gradient(ellipse at 85% 5%, #363147, transparent 58%), #15141c;
 }
 
-.hero-home .pointer-field, .studio-hero .pointer-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: repeating-linear-gradient(90deg, #cfff7c55 0 1px, transparent 1px 22px),
-              repeating-linear-gradient(#cfff7c44 0 1px, transparent 1px 22px),
-              radial-gradient(circle, #9ed56752, transparent 66%);
-  mask-image: radial-gradient(ellipse 240px 195px at var(--pointer-x, 80%) var(--pointer-y, 15%), #000, transparent 95%);
-  opacity: var(--pointer-power, .16);
-  transition: opacity .4s ease;
-}
 body[data-page="home"] .hh-grid { position: relative; z-index: 1; }
 body[data-page="home"] .swap { white-space: normal; }
 body[data-page="home"] .hh-name .it { color: var(--signal); line-height: .78; }
@@ -326,7 +314,6 @@ body[data-dossier] .rs-layout { grid-template-columns: minmax(180px, 22%) minmax
   .orbit-plane { width: 58%; height: 79%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pointer-field { transition: none; }
   .orbit-plane { transform: translate(-50%, -50%) translateX(calc(var(--plane) * 48%)) scale(calc(1 - var(--depth) * .15)); }
 }
 

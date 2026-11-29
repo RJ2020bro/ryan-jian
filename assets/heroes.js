@@ -32,7 +32,7 @@
   }
   /* Wire a hero's "Pause motion" button to any number of loops. */
   function motionButton(hero, targets) {
-    var b = $('[data-motion]', hero); if (!b) return;
+    var b = $('[data-motion]', hero); if (!b && hero.classList.contains('hero-home')) b = $('.signal-controls [data-motion]'); if (!b) return;
     if (RM.matches) { b.hidden = true; return; }
     b.addEventListener('click', function () {
       var p = b.getAttribute('aria-pressed') !== 'true';

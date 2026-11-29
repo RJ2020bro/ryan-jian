@@ -41,110 +41,18 @@
     </div>
   </div>
 </header>
-<main id="main" tabindex="-1">
-<section class="band hero-home" aria-labelledby="hero-name" data-hero-motion>
+<main id="main" tabindex="-1"><section class="band hero-home" aria-labelledby="hero-name" data-hero-motion>
   <div class="wrap hh-grid">
     <div class="hh-copy">
       <p class="hh-kicker"><span>Troy High School</span><span>Engineering Pathway</span><span>Class of 2028</span></p>
       <h1 class="hh-name" id="hero-name">Ryan <span class="it">Jian</span></h1>
       <p class="focus"><span class="sr-only">I build medical devices, medical robots, and brain-computer interfaces.</span><span aria-hidden="true"><span class="focus-a">I build</span><span class="swap"><span class="on">medical devices</span><span>medical robots</span><span>brain-computer interfaces</span></span></span></p>
-      <p class="intro">I'm a student in SoCal interested in bioengineering, music, and making things. <span data-framing>My work runs from single-cell maps of a lung tumor at City of Hope to an EEG system that checks whether it is reading the brain or the face before it trusts a result.</span> I also play classical piano and make videos about my projects.</p>
-      <div class="hero-index"><a href="#world-title">Explore my world ↓</a><a href="research-dossier.html">Selected research ↗</a></div><ul class="linkrow">
-        <li><a href="https://github.com/RJ2020bro" rel="noopener">GitHub</a></li>
-        <li><a href="launch.html">Try my projects</a></li>
-        <li><a href="portfolio.html">Maker portfolio</a></li>
-        <li><a href="https://linkedin.com/in/ryan-jian" rel="noopener">LinkedIn</a></li>
-        <!-- TODO(Ryan): replace these two spans with links to your channels -->
-        
-      </ul>
+      <p class="intro">Bioengineering, classical piano, and everything in between. Based in SoCal.</p>
+      <div class="hero-index"><a href="#selected">Selected work ↓</a><a href="research-dossier.html">Research dossier ↗</a></div>
     </div>
     <figure class="hh-portrait"><img src="assets/photos/portrait.jpg" width="1200" height="1600" alt="Ryan standing in a museum under a domed ceiling projected with stars" decoding="async" fetchpriority="high"><figcaption class="portrait-caption">Museum visit / beneath a projected night sky</figcaption></figure>
   </div>
-  <div class="hh-trace" id="hh-trace"><canvas aria-hidden="true"></canvas></div>
-  <div class="wrap hh-foot"><p class="hh-hint">Simulated EEG. Move across it: inside the pink band, the filter strips the noise.</p>
-  <button type="button" class="motion-toggle" data-motion aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><span>Pause motion</span></button></div>
-</section>
-
-<section class="sec world-section" aria-labelledby="world-title"><div class="wrap"><div class="world-heading"><div><p class="meta">Field notes / 01</p><h2 id="world-title">A life in <em>many dimensions.</em></h2></div><p>Explore the connections between the things I make, study, perform and share.</p></div><div id="world-explorer"></div></div></section><section class="sec photo-story"><div class="wrap"><p class="meta">Through my lens</p><h2>Life, <em>in frames.</em></h2><div id="photo-story"></div></div></section><section class="sec cabinet-section"><div class="wrap"><p class="meta">Field notes / 02</p><h2>Cabinet of <em>milestones.</em></h2><div id="milestone-cabinet"></div></div></section>
-<section class="sec" aria-labelledby="h-now">
-  <div class="wrap now">
-    <div class="rv">
-      <p class="meta">Currently</p>
-      <h2 id="h-now">What I am <em>working on</em> right now</h2>
-      <p class="mono now-date">Updated November 2026</p>
-    </div>
-    <ul class="now-list" id="now-list"></ul>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-res">
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">01</span><div><h2 id="h-res">Research</h2><p class="note" data-framing>Three of the <span data-count="research">10</span> studies. Each one asks a question, builds the tool to answer it, and then tries to break the result.</p></div><a class="more" href="research.html">All research &rarr;</a></header>
-    <div class="home-scope" data-fig="eeg"></div>
-    <ol class="reel" id="reel"></ol>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-try">
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">02</span><div><h2 id="h-try">Try it <em>live</em></h2><p class="note">Projects you can open right now. Emotif runs in the browser with a built-in simulator, so no headset is needed.</p></div><a class="more" href="launch.html">All live links &rarr;</a></header>
-    <div data-launch></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-builds">
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">03</span><div><h2 id="h-builds">Builds</h2><p class="note">Things I designed and shipped. Each has its own case study page. Scroll sideways.</p></div><a class="more" href="projects.html">All projects &rarr;</a></header>
-    <div class="builds" id="builds" tabindex="0" role="region" aria-label="Builds, scrolls sideways"></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-aw">
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">04</span><div><h2 id="h-aw">Recognition</h2><p class="note">Selected awards. Level badges appear only where the level is stated.</p></div><a class="more" href="awards.html">All <span data-count="awards">0</span> awards &rarr;</a></header>
-    <ul class="strip" id="strip"></ul>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-lead">
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">05</span><div><h2 id="h-lead">Leading <em>a studio</em></h2><p class="note">TWEB, the Troy Web Development Club.</p></div><a class="more" href="leadership.html">Leadership &rarr;</a></header>
-    <div class="mu-tease wide-media rv">
-      <div class="mu-tease-copy">
-        <p class="meta">President since Oct 2025 · club founded 2023</p>
-        <p class="mu-tease-place">23</p>
-        <p>New clients in fall 2026 for TWEB, the student web studio I run. The club is picked for the Troy Tech Fair and Food Fest every year, out of 125 clubs, and built a digital archive for the OC High School Wrestling Association.</p>
-        <p><a class="btn line" href="leadership.html#e-tweb">TWEB and more &rarr;</a> <a class="btn line" href="https://troy-clubs.web.app" rel="noopener">Club site &nearr;</a></p>
-      </div>
-      <div data-video="tweb-trailer"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-music">
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">06</span><div><h2 id="h-music">At the <em>piano</em></h2><p class="note">Twelve years of classical piano.</p></div><a class="more" href="music.html">Music &rarr;</a></header>
-    <div class="mu-tease rv">
-      <div class="mu-tease-copy">
-        <p class="meta">Barum Music Foundation competition · 2026</p>
-        <p class="mu-tease-place">2nd</p>
-        <p>Performing on a Steinway at the Barum Music Foundation competition, where I placed second. Next, I play the third movement of Rachmaninoff's Second Piano Concerto as soloist with orchestra.</p>
-        <p><a class="btn line" href="music.html">Competitions, concerts, and teaching &rarr;</a></p>
-      </div>
-      <div data-video="barum"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="h-gal" data-gallery-sec>
-  <div class="wrap">
-    <header class="sec-head rv"><span class="sec-num" aria-hidden="true">07</span><div><h2 id="h-gal">In <em>pictures</em></h2><p class="note">Photos from the lab, the build table, and the stage. Select any frame to open it larger.</p></div><a class="more" href="gallery.html">Gallery &rarr;</a></header>
-    <div data-gallery="all" data-label="Photos"></div>
-  </div>
-</section>
-
-<section class="sec"><div class="wrap"><p class="meta">The complete record</p><h2>There's more <em>to the story.</em></h2><p><a class="btn line" href="dashboard.html">Explore the record &rarr;</a> <a class="btn line" href="research-dossier.html">Selected research dossier &rarr;</a></p></div></section>
-</main>
+  </section><section class="editorial-work wrap" id="selected"><p class="meta">Selected chapters / 01—06</p><h2>Things I <em>care about.</em></h2><div class="editorial-grid"><a class="editorial-tile" href="research.html"><img src="assets/photos/emotif-world.jpg" alt="Emotif running with an EEG headset" loading="lazy"><div><span class="meta">01</span><h3>Research</h3><p>Signals, cells and biological systems</p><span aria-hidden="true">↗</span></div></a><a class="editorial-tile" href="projects.html"><img src="assets/photos/neurotendrils-arm.jpg" alt="NeuroTendrils robot arm and safety-gate screen" loading="lazy"><div><span class="meta">02</span><h3>Engineering</h3><p>Ideas made tangible</p><span aria-hidden="true">↗</span></div></a><a class="editorial-tile" href="music.html"><img src="assets/photos/iexplore-concert.jpg" alt="Piano performance at a senior living home" loading="lazy"><div><span class="meta">03</span><h3>Music</h3><p>A life at the piano</p><span aria-hidden="true">↗</span></div></a><a class="editorial-tile" href="leadership.html"><img src="assets/photos/latw-hackathon.jpg" alt="LA Tech Week hackathon" loading="lazy"><div><span class="meta">04</span><h3>Community</h3><p>Building with other people</p><span aria-hidden="true">↗</span></div></a><a class="editorial-tile" href="awards.html"><img src="assets/photos/ocsef-stage.jpg" alt="OCSEF awards ceremony" loading="lazy"><div><span class="meta">05</span><h3>Recognition</h3><p>Milestones along the way</p><span aria-hidden="true">↗</span></div></a><a class="editorial-tile" href="fun.html"><img src="assets/photos/art-lotus.jpg" alt="Graphite lotus drawing" loading="lazy"><div><span class="meta">06</span><h3>Beyond work</h3><p>Art, friends and everyday life</p><span aria-hidden="true">↗</span></div></a></div></section><section class="sec world-section" aria-labelledby="world-title"><div class="wrap"><div class="world-heading"><div><p class="meta">Field notes / 01</p><h2 id="world-title">A life in <em>many dimensions.</em></h2></div><p>Explore the connections between the things I make, study, perform and share.</p></div><div id="world-explorer"></div></div></section><section class="sec photo-story"><div class="wrap"><p class="meta">Through my lens</p><h2>Life, <em>in frames.</em></h2><div id="photo-story"></div></div></section><section class="wrap editorial-end"><h2>The complete record.</h2><a href="dashboard.html">Achievements, academics and timeline ↗</a><a href="gallery.html">Photo archive ↗</a></section></main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">

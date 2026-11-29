@@ -160,7 +160,7 @@
     { id: 'flexiv', title: 'Robotics internship', org: '{o:flexiv}', role: 'Robotics intern, Silicon Valley',
       start: '2026-07', end: '2026-08', when: 'Jul–Aug 2026', category: ['engineering', 'research'], page: 'research',
       tags: ['robotics', 'sensor characterization', 'MuJoCo', '3D printing', 'SDK'],
-      summary: 'I characterized commercial tactile force sensors for robotic manipulation with repeated load tests (repeatability, drift, hysteresis, uniformity) and wrote a formal characterization report. I also wrote SDK data-logging scripts, 3D-printed custom mounts, and simulated bipedal walking in MuJoCo.',
+      summary: 'I characterized commercial tactile force sensors for robotic manipulation with repeated load tests (repeatability, drift, hysteresis, uniformity) and wrote a formal characterization report. I also wrote SDK data-logging scripts, 3D-printed custom mounts, simulated bipedal walking in MuJoCo, and mounted and tested robots on a gantry alongside interns from Carnegie Mellon and Johns Hopkins.',
       details: [
         'Ran repeated load tests covering repeatability, drift, hysteresis, and uniformity, and wrote a formal characterization report.',
         'Designed and 3D-printed custom sensor mounts.',
@@ -351,7 +351,7 @@
 
     { id: 'aw-turner', title: '1st Place, Robert Turner Concerto Competition', org: 'Robert Turner Concerto Competition', role: 'Pianist',
       start: null, end: null, place: '1st', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'concerto'], summary: 'I won first place in the Robert Turner Concerto Competition, as a piano soloist, one of three concerto competition placements on my record.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'concerto'], summary: 'I won first place in the Robert Turner Concerto Competition as a piano soloist, then rehearsed with a chamber orchestra for the winners concert.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-mtac-oc', title: '2nd Place, MTAC Orange County Concerto Competition', org: 'MTAC Orange County', role: 'Pianist',
       start: null, end: null, place: '2nd', field: 'music', category: ['award', 'music'], page: 'music',
@@ -487,9 +487,9 @@
       start: '2026', end: null, status: 'in preparation', when: 'In preparation', category: ['publication', 'research'], page: 'research',
       tags: ['paper'], summary: 'I am co-authoring a manuscript with my mentor {p:xiwei-wu} on single-cell reconstruction of Visium HD lung adenocarcinoma data and where CD8 T cells sit relative to tumor cells.', details: [], numbers: [], links: [], people: ['xiwei-wu'], featured: false },
 
-    { id: 'pub-jshs', title: 'Junior Science and Humanities Symposium paper', org: 'JSHS, Southern California', role: 'Author',
-      start: '2026', end: null, status: 'submitted', when: 'Fall 2026', category: ['publication', 'research'], page: 'research',
-      tags: ['paper', 'science fair'], summary: 'I submitted a research paper on Project Emotif to the Junior Science and Humanities Symposium, Southern California region, in fall 2026.', details: [], numbers: [], links: [], people: [], featured: false },
+    { id: 'pub-jshs', title: 'Junior Science and Humanities Symposium, Project Emotif', org: 'JSHS, Southern California', role: 'Author',
+      start: '2026', end: null, status: 'in progress', when: 'Fall 2026', category: ['publication', 'research'], page: 'research',
+      tags: ['paper', 'science fair'], summary: 'I registered for the Junior Science and Humanities Symposium, Southern California region, and submitted a research summary on Project Emotif in fall 2026. The full paper is in progress.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'pub-nss', title: 'Space settlement design paper', org: '{o:nss} Space Settlement Design Contest', role: 'Co-author',
       start: '2026', end: null, category: ['publication', 'engineering'], project: 'nss', page: 'projects',

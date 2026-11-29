@@ -956,7 +956,7 @@
 
 
   /* -------------------------------------------------------------------
-     TRY IT: live links (launch.html and the home page carousel).
+     TRY IT: live links (projects.html and the home page carousel).
      preview = id of a schematic drawing in figures.js (RJFig.preview).
      ------------------------------------------------------------------- */
   var launch = [

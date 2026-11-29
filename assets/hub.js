@@ -91,7 +91,7 @@
       evidenceCredit: 'Photograph of the spatial map from the study',
       image: 'assets/photos/coh-immune-context.jpg',
       imageAlt: 'Spatial map of immune cells in a lung tumor tissue section',
-      source: 'research-dossier.html#e-coh'
+      source: 'research.html#e-coh'
     },
     swarm: {
       name: 'Robotic swarm', color: '#ff9b83', faces: buildOrigami(),
@@ -101,7 +101,7 @@
       evidenceCredit: 'Ryan with his OCSEF certificate and medal',
       image: 'assets/photos/ocsef-ryan.jpg',
       imageAlt: 'Ryan holding his OCSEF certificate and medal',
-      source: 'research-dossier.html#e-swarm'
+      source: 'research.html#e-swarm'
     }
   };
 

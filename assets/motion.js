@@ -1,5 +1,5 @@
-/* motion.js: cursor, smooth scroll, page transitions, kinetic hero, reveals,
-   velocity marquee, spotlight cards, the Nearness lab and the manifesto. */
+/* motion.js: nav state, cursor, heading reveals, highlight marquee,
+   spotlight cards and the Nearness lab. Kept light on purpose. */
 (function () {
   'use strict';
   var D = document, W = window, root = D.documentElement;
@@ -11,63 +11,19 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
-  /* ---------- Scroll progress ---------- */
-  var bar = D.createElement('div'); bar.className = 'rj-progress'; bar.setAttribute('aria-hidden', 'true'); D.body.appendChild(bar);
-  function progress() { var h = root.scrollHeight - W.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? clamp(W.scrollY / h, 0, 1) : 0).toFixed(4) + ')'; }
-  W.addEventListener('scroll', progress, { passive: true }); progress();
+  /* ---------- Section highlighting in the main nav ---------- */
+  var GROUP = { research: 'research', projects: 'projects', project: 'projects', portfolio: 'portfolio',
+    fun: 'fun', music: 'fun', gallery: 'fun', leadership: 'fun',
+    about: 'about', awards: 'about', academics: 'about', archive: 'about' };
+  var pg = D.body.getAttribute('data-page'), grp = GROUP[pg];
+  if (grp) $$('.nav a[data-p]').forEach(function (a) { if (a.getAttribute('data-p') === grp) a.setAttribute('aria-current', 'page'); });
 
-  /* ---------- First-visit loader (home only, once per session) ---------- */
-  var seen = false; try { seen = sessionStorage.getItem('rj-loaded') === '1'; } catch (e) {}
-  if (isHome && !seen && !RM) {
-    try { sessionStorage.setItem('rj-loaded', '1'); } catch (e) {}
-    var ld = D.createElement('div'); ld.className = 'rj-loader'; ld.setAttribute('aria-hidden', 'true');
-    ld.innerHTML = '<div class="rj-loader-count">0</div><div class="rj-loader-bar"></div><div class="rj-loader-line"><span>Ryan Jian</span><span>Medical devices · Neural engineering · Piano</span></div>';
-    D.body.appendChild(ld);
-    var cnt = $('.rj-loader-count', ld), lb = $('.rj-loader-bar', ld), t0 = performance.now(), DUR = 1300;
-    (function tick(now) {
-      var p = clamp((now - t0) / DUR, 0, 1), e = 1 - Math.pow(1 - p, 3);
-      cnt.textContent = Math.round(e * 100); lb.style.transform = 'scaleX(' + e.toFixed(3) + ')';
-      if (p < 1) requestAnimationFrame(tick); else { setTimeout(function () { ld.classList.add('done'); setTimeout(function () { ld.remove(); }, 950); }, 180); }
-    })(t0);
-  }
-
-  /* ---------- Page transitions ---------- */
-  var curtain = D.createElement('div'); curtain.className = 'rj-curtain'; curtain.setAttribute('aria-hidden', 'true');
-  curtain.innerHTML = '<div class="rj-curtain-mark">R<i>J</i></div><div class="rj-curtain-sub"></div>';
-  D.body.appendChild(curtain);
-  var arrived = false; try { arrived = sessionStorage.getItem('rj-transit') === '1'; sessionStorage.removeItem('rj-transit'); } catch (e) {}
-  if (arrived && !RM) { curtain.classList.add('out'); setTimeout(function () { curtain.classList.remove('out'); }, 900); }
-  W.addEventListener('pageshow', function (e) { if (e.persisted) curtain.classList.remove('in', 'out'); });
-  D.addEventListener('click', function (e) {
-    if (RM || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    if (a.target && a.target !== '_self') return; if (a.hasAttribute('download')) return;
-    var url; try { url = new URL(a.href, location.href); } catch (er) { return; }
-    if (url.origin !== location.origin) return;
-    if (url.pathname === location.pathname && url.search === location.search) return; /* same page or hash link */
-    if (!/(\.html?$|\/$)/.test(url.pathname)) return;
-    e.preventDefault();
-    var label = (a.textContent || '').replace(/[→↓←↑]/g, '').trim().slice(0, 40);
-    $('.rj-curtain-sub', curtain).textContent = label || 'Loading';
-    curtain.classList.remove('out'); curtain.classList.add('in');
-    try { sessionStorage.setItem('rj-transit', '1'); } catch (er) {}
-    setTimeout(function () { location.href = url.href; }, 520);
-  });
-
-  /* ---------- Smooth scroll (Lenis, loaded on demand) ---------- */
-  if (!RM && FINE) {
-    var s = D.createElement('script');
-    s.src = 'https://unpkg.com/lenis@1.1.20/dist/lenis.min.js'; s.async = true;
-    s.onload = function () {
-      if (!W.Lenis) return;
-      try {
-        var lenis = new W.Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true,
-          prevent: function (node) { return !!(node.closest && node.closest('.studio-window, .palette, dialog, [data-lenis-prevent], .keysheet, .lb, .rj-near-stage, canvas')); } });
-        W.rjLenis = lenis;
-        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-      } catch (er) {}
-    };
-    D.head.appendChild(s);
+  /* ---------- Scroll progress (only where the page has none) ---------- */
+  if (!$('.reading-line')) {
+    var bar = D.createElement('div'); bar.className = 'rj-progress'; bar.setAttribute('aria-hidden', 'true'); D.body.appendChild(bar);
+    var pTick = false;
+    var progress = function () { pTick = false; var h = root.scrollHeight - W.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? clamp(W.scrollY / h, 0, 1) : 0).toFixed(4) + ')'; };
+    W.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(progress); } }, { passive: true }); progress();
   }
 
   /* ---------- Custom cursor ---------- */
@@ -103,11 +59,13 @@
     D.addEventListener('pointerdown', function () { ring.classList.add('down'); });
     D.addEventListener('pointerup', function () { ring.classList.remove('down'); });
     root.addEventListener('mouseleave', function () { ring.classList.remove('on'); dot.classList.remove('on'); });
-    (function follow() {
-      rx = lerp(rx, mx, .18); ry = lerp(ry, my, .18);
+    var cRaf = 0;
+    function follow() {
+      rx = lerp(rx, mx, .22); ry = lerp(ry, my, .22);
       ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px)';
-      requestAnimationFrame(follow);
-    })();
+      cRaf = (Math.abs(rx - mx) + Math.abs(ry - my) > .3) ? requestAnimationFrame(follow) : 0;
+    }
+    D.addEventListener('pointermove', function () { if (!cRaf) cRaf = requestAnimationFrame(follow); }, { passive: true });
   }
 
   /* ---------- Word reveal on headings ---------- */
@@ -156,45 +114,6 @@
 
   if (!isHome) return;
 
-  /* ---------- Kinetic hero name ---------- */
-  var name = $('.hero-home .hh-name');
-  if (name && !RM) {
-    name.setAttribute('aria-label', name.textContent.replace(/\s+/g, ' ').trim());
-    var chars = [];
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = D.createDocumentFragment();
-          n.textContent.split('').forEach(function (ch) {
-            if (/\s/.test(ch)) { frag.appendChild(D.createTextNode(ch)); return; }
-            var s = D.createElement('span'); s.className = 'rj-ch'; s.textContent = ch; s.setAttribute('aria-hidden', 'true');
-            frag.appendChild(s); chars.push(s);
-          });
-          n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    })(name);
-    name.classList.add('rj-kinetic');
-    var hero = $('.hero-home');
-    if (FINE) {
-      hero.addEventListener('pointermove', function (e) {
-        chars.forEach(function (c) {
-          var r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-          var d = Math.hypot(e.clientX - cx, (e.clientY - cy) * .6), k = clamp(1 - d / 260, 0, 1), k2 = k * k;
-          c.style.transform = 'translateY(' + (-k2 * 0.09).toFixed(3) + 'em) scaleY(' + (1 + k2 * .16).toFixed(3) + ') skewX(' + ((e.clientX - cx) / 260 * -8 * k).toFixed(2) + 'deg)';
-          c.classList.toggle('hot', k > .72);
-        });
-      }, { passive: true });
-      hero.addEventListener('pointerleave', function () { chars.forEach(function (c) { c.style.transform = ''; c.classList.remove('hot'); }); });
-    }
-    /* scroll: name drifts and stretches as the hero leaves */
-    W.addEventListener('scroll', function () {
-      var y = W.scrollY, h = hero.offsetHeight || 1, p = clamp(y / h, 0, 1);
-      name.style.transform = 'translate3d(' + (-p * 6).toFixed(2) + 'vw,' + (p * 18).toFixed(2) + 'vh,0)';
-      name.style.letterSpacing = (-0.075 + p * 0.06).toFixed(3) + 'em';
-    }, { passive: true });
-  }
-
   /* ---------- Velocity marquee ---------- */
   var heroSec = $('.hero-home');
   if (heroSec) {
@@ -210,15 +129,18 @@
       var y = W.scrollY, dy = y - lastY; lastY = y;
       if (Math.abs(dy) > 0) { dir = dy > 0 ? -1 : 1; vel = clamp(vel + Math.abs(dy) * 0.9, 0, 60); }
     }, { passive: true });
-    (function loop(now) {
+    var mqOn = false, mqRaf = 0;
+    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { mqOn = es[0].isIntersecting && !RM; if (mqOn && !mqRaf) { lastT = performance.now(); mqRaf = requestAnimationFrame(loop); } }).observe(mq);
+    function loop(now) {
+      if (!mqOn || D.hidden) { mqRaf = 0; return; }
       var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
       var w = firstRow.offsetWidth || 1, speed = RM ? 0 : (55 + vel * 9);
       vel *= 0.92;
       x += dir * speed * dt;
       if (x <= -w) x += w; if (x > 0) x -= w;
       track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
-      requestAnimationFrame(loop);
-    })(lastT);
+      mqRaf = requestAnimationFrame(loop);
+    }
   }
 
   /* ---------- Nearness lab ---------- */
@@ -347,23 +269,4 @@
     W.addEventListener('resize', function () { if (started) { size(); draw(); } });
   }
 
-  /* ---------- Manifesto ---------- */
-  var foot = $('footer.foot') || $('footer');
-  if (foot) {
-    var m = D.createElement('section'); m.className = 'rj-manifesto'; m.setAttribute('aria-labelledby', 'manifesto-title');
-    m.innerHTML = '<div class="wrap"><p class="rj-manifesto-kicker" id="manifesto-title">What I build toward</p>' +
-      '<h2 class="rj-manifesto-lines"><span>Act decisively.</span><span>Doubt honestly.</span><span>Leave no trace.</span></h2>' +
-      '<div class="rj-manifesto-foot"><p>A model never lies. It answers the easiest true question in the data, which is almost never the one you asked.</p><p>A medical device has to know when it doesn’t. If the decoder wavers, the robot waits.</p><p>The best implant is the one the body eventually forgets.</p></div></div>';
-    (D.querySelector('main') || foot.parentNode).appendChild(m);
-    var words = [];
-    $$('.rj-manifesto-lines span', m).forEach(function (line) {
-      var parts = line.textContent.split(' '); line.textContent = '';
-      parts.forEach(function (p, i) { var w = D.createElement('span'); w.className = 'rj-mw'; w.textContent = p + (i < parts.length - 1 ? ' ' : ''); line.appendChild(w); words.push(w); });
-    });
-    function light() {
-      var r = m.getBoundingClientRect(), vh = W.innerHeight, p = clamp((vh * .85 - r.top) / (r.height * .7), 0, 1);
-      var n = Math.round(p * words.length); words.forEach(function (w, i) { w.classList.toggle('lit', i < n); });
-    }
-    W.addEventListener('scroll', light, { passive: true }); light();
-  }
 })();

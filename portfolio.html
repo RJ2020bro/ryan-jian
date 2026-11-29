@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maker portfolio | Ryan Jian</title>
-<meta name="description" content="Ryan Jian's maker portfolio: hands-on projects he designed and built, each with the problem, his part, how it works, and the evidence.">
+<title>Portfolio | Ryan Jian</title>
+<meta name="description" content="Ryan Jian’s selected research, engineering projects, working demonstrations, and résumé.">
+<link rel="canonical" href="https://rj2020bro.github.io/ryan-jian/portfolio.html">
+<meta property="og:title" content="Portfolio | Ryan Jian">
+<meta property="og:description" content="Selected research, working demonstrations, source code, and résumé.">
+<meta property="og:image" content="https://rj2020bro.github.io/ryan-jian/assets/evidence/emotif-hub-cover.webp">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,9 +18,12 @@
 <link rel="stylesheet" href="assets/refinement.css">
 <link rel="stylesheet" href="assets/portfolio-design.css">
 <link rel="stylesheet" href="assets/reading.css?v=rsi">
-<link rel="stylesheet" href="assets/motion.css?v=1">
+<link rel="stylesheet" href="assets/experiences.css">
+<link rel="stylesheet" href="assets/review.css?v=hub">
+<link rel="stylesheet" href="assets/hub.css?v=workbench">
+<link rel="stylesheet" href="assets/motion.css?v=2">
 </head>
-<body data-page="portfolio" data-calm>
+<body data-page="portfolio" data-project-hub>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -25,14 +32,7 @@
       <a href="research.html" data-p="research">Research</a>
       <a href="projects.html" data-p="projects">Projects</a>
       <a href="portfolio.html" data-p="portfolio">Portfolio</a>
-      <a href="launch.html" data-p="launch">Try it</a>
-      <a href="archive.html" data-p="archive">Everything</a>
-      <a href="awards.html" data-p="awards">Awards</a>
-      <a href="leadership.html" data-p="leadership">Leadership</a>
-      <a href="music.html" data-p="music">Music</a>
-      <a href="gallery.html" data-p="gallery">Gallery</a>
       <a href="fun.html" data-p="fun">Life</a>
-      <a href="academics.html" data-p="academics">Academics</a>
       <a href="about.html" data-p="about">About</a>
     </nav>
     <div class="tools">
@@ -48,53 +48,171 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="pf-head" aria-labelledby="pf-title">
-  <div class="wrap">
-    <p class="kicker">Maker portfolio · Ryan Jian</p>
-    <h1 id="pf-title">Things I designed and built</h1>
-    <p class="pf-intro">Hands-on projects I designed and built, with how each one works and the evidence. Each one marks my own part, and every number comes from the project record.</p>
-    <p class="pf-actions no-print"><button type="button" class="btn line" data-print>Print or save as PDF</button><a class="pf-alt" href="projects.html">Project pages</a></p>
-    <nav aria-label="Projects in this portfolio"><ol class="pf-index" id="pf-index"></ol></nav>
+<section class="hub-hero" aria-labelledby="hub-title" id="hub-selector">
+  <div class="wrap hub-hero-inner">
+    <div class="hub-intro">
+      <p class="hub-eyebrow">Ryan Jian · Selected research and engineering</p>
+      <h1 id="hub-title">Research <em>and engineering</em></h1>
+      <p>Three investigations across EEG, spatial biology, and soft robotics.</p>
+      <a class="hub-minor" href="#research-evidence">Read the research</a>
+    </div>
+    <section class="hub-console" aria-label="Interactive research viewer" data-hub-stage>
+      <nav aria-label="Select research project" class="hub-project-list">
+        <a href="#review-emotif" data-hub-choice="emotif" aria-current="true"><small>Neural engineering</small><strong>Emotif</strong></a>
+        <a href="#review-coh" data-hub-choice="coh"><small>Spatial biology</small><strong>City of Hope</strong></a>
+        <a href="#review-swarm" data-hub-choice="swarm"><small>Medical robotics</small><strong>Robotic swarm</strong></a>
+      </nav>
+      <div class="hub-modes" role="group" aria-label="Viewer mode" hidden>
+        <button type="button" data-hub-mode="model" aria-pressed="true">Schematic</button>
+        <button type="button" data-hub-mode="evidence" aria-pressed="false">Source evidence</button>
+      </div>
+      <div class="hub-viewport">
+        <canvas data-hub-canvas tabindex="0" aria-label="Rotatable schematic. Use the arrow keys to rotate." hidden></canvas>
+        <img class="hub-model-fallback" src="assets/evidence/eeg-artifact-audit.webp" alt="Bar chart of balanced accuracy for the MUSE arousal artifact audit" width="1122" height="510">
+        <figure class="hub-evidence" data-hub-evidence hidden>
+          <a data-hub-zoom><img alt=""></a>
+          <figcaption><span data-hub-attribution></span><a data-hub-original>Open source</a></figcaption>
+        </figure>
+      </div>
+      <div class="hub-legend" data-hub-legend hidden>
+        <span>Tumor cell</span><span>CD8 T cell</span><span>Other cell</span>
+      </div>
+      <div class="hub-controls" hidden>
+        <div class="hub-slider">
+          <label for="hub-parameter" data-hub-parameter-label>Artifact strength</label>
+          <output for="hub-parameter" data-hub-value>35%</output>
+          <input id="hub-parameter" data-hub-parameter type="range" min="0" max="100" value="35">
+        </div>
+        <div class="hub-view-actions">
+          <button type="button" data-hub-reset>Reset view</button>
+          <button type="button" data-hub-pause aria-pressed="false" hidden>Pause motion</button>
+        </div>
+      </div>
+      <div class="hub-readout">
+        <div aria-live="polite"><h2 data-hub-title>Emotif</h2><p data-hub-caption>Drag or use the arrow keys to rotate. The EEG traces are simulated.</p></div>
+        <a class="hub-primary" data-hub-link href="#review-emotif">Read the study</a>
+      </div>
+    </section>
   </div>
 </section>
-<div class="wrap pf-layout">
-  <nav class="pf-rail" id="pf-rail" aria-label="Jump to a project"></nav>
-  <div class="pf-body" id="pf-body"><noscript><p>This page needs JavaScript to show the case studies. See the <a href="projects.html">project pages</a> or the <a href="archive.html">full archive</a>.</p></noscript></div>
-</div>
-</main>
-<footer class="foot">
+<section class="review-section" id="research-evidence" aria-labelledby="research-evidence-title">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <h2>Contact</h2>
-        <p class="copy-row"><a href="mailto:ryan.huskyboy@gmail.com">ryan.huskyboy@gmail.com</a><button type="button" class="btn line" data-copy="ryan.huskyboy@gmail.com">Copy email</button></p>
+    <header class="review-section-head">
+      <div><p class="review-kicker">Research</p><h2 id="research-evidence-title">Selected investigations</h2></div>
+      <a href="research.html" class="review-link">Full research dossier →</a>
+    </header>
+    <article class="evidence-card" id="review-emotif">
+      <div class="evidence-copy">
+        <p class="review-kicker">Neural engineering · Independent</p>
+        <h3>Emotif</h3>
+        <p>How much of what an EEG emotion decoder learns comes from the face? I designed the artifact audit, implemented the pipeline in Python and JavaScript, and tested it on participants excluded from training.</p>
+        <dl class="evidence-stat"><div><dt>Decoder output explained by facial activity</dt><dd>29–36% → 6–9%</dd></div><div><dt>Held-out GAMEEMO participants</dt><dd>28</dd></div></dl>
+        <p class="evidence-note">These percentages come from the GAMEEMO leave-one-participant-out evaluation. The browser demo uses simulated EEG.</p>
+        <ul class="review-links">
+          <li><a href="research.html#e-emotif">Methods and figures</a></li>
+          <li><a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/docs/RESULTS.md">Results notebook</a></li>
+          <li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li>
+          <li><a href="https://rj2020bro.github.io/emotif/">Live simulator</a></li>
+        </ul>
       </div>
-      <div><span class="meta">Pages</span><ul>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="portfolio.html">Maker portfolio</a></li>
-        <li><a href="launch.html">Try it</a></li>
-        <li><a href="archive.html">Everything</a></li>
-        <li><a href="awards.html">Awards</a></li>
-        <li><a href="leadership.html">Leadership</a></li>
-        <li><a href="music.html">Music</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="fun.html">Life outside the lab</a></li>
-        <li><a href="academics.html">Academics</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul></div>
-      <div><span class="meta">Elsewhere</span><ul>
-        <li><a href="https://github.com/RJ2020bro" rel="noopener">GitHub</a></li>
-        <li><a href="https://rj2020bro.github.io/emotif/" rel="noopener">Project Emotif (live)</a></li>
-        <li><a href="https://rj2020bro.github.io/bioship/" rel="noopener">BioShip (live)</a></li>
-        <li><a href="https://linkedin.com/in/ryan-jian" rel="noopener">LinkedIn</a></li>
-        <!-- TODO(Ryan): channel links. Also set the url fields in assets/data.js (profile.links). -->
-        <li><span class="muted">YouTube, link soon</span></li>
-        <li><span class="muted">Instagram, link soon</span></li>
-        <li><a href="about.html#cv-section">Printable CV</a></li>
-      </ul></div>
+      <figure class="evidence-figure">
+        <a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/results/audit/fig_audit.png">
+          <img src="assets/evidence/eeg-artifact-audit.webp" width="1122" height="510" loading="lazy" alt="Bar chart of balanced accuracy for the MUSE arousal artifact audit">
+        </a>
+        <figcaption>MUSE arousal artifact audit from the Emotif repository. Select to view the original.</figcaption>
+      </figure>
+    </article>
+    <div class="evidence-grid">
+      <article class="evidence-card evidence-small" id="review-coh">
+        <a class="evidence-image-link" href="research.html#e-coh"><img src="assets/photos/thumbs/coh-immune-context.jpg" loading="lazy" width="600" height="450" alt="Spatial map of immune cells in a lung tumor tissue section"></a>
+        <div class="evidence-copy">
+          <p class="review-kicker">Computational biology · Mentored</p>
+          <h3>City of Hope</h3>
+          <p>I reconstructed cells from Visium HD spatial data using my mentor’s nucleus segmentation and analyzed where CD8 T cells sat relative to tumor cells.</p>
+          <p class="evidence-note">In one tissue section, the median distance from a CD8 T cell to its nearest tumor cell was 14 μm in G2 and 37 μm in G3. These observations generate hypotheses for further study.</p>
+          <ul class="review-links"><li><a href="research.html#e-coh">Methods and figures</a></li><li><a href="research.html#e-coh">Research atlas</a></li></ul>
+        </div>
+      </article>
+      <article class="evidence-card evidence-small" id="review-swarm">
+        <a class="evidence-image-link" href="research.html#e-swarm"><img src="assets/photos/thumbs/ocsef-ryan.jpg" loading="lazy" width="581" height="893" alt="Ryan holding his OCSEF certificate and medal"></a>
+        <div class="evidence-copy">
+          <p class="review-kicker">Medical robotics · Independent</p>
+          <h3>Bioresorbable robotic swarm</h3>
+          <p>I designed a Kresling origami structure with a soybean-oil core and built a finite-element model in SOFA to study radial stiffness.</p>
+          <p class="evidence-note">Biomedical Engineering Honorable Mention at OCSEF 2026. The case study shows the model and the assumptions behind it.</p>
+          <ul class="review-links"><li><a href="research.html#e-swarm">Methods and figures</a></li><li><a href="project.html?id=swarm">Engineering case study</a></li></ul>
+        </div>
+      </article>
     </div>
-    <div class="foot-small"><span>Ryan Jian · Last updated November 2026</span><span>Press <kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search everything, <kbd>?</kbd> for shortcuts</span></div>
+  </div>
+</section>
+<section class="review-section review-demo-section" id="project-demos" aria-labelledby="project-demos-title">
+  <div class="wrap">
+    <header class="review-section-head"><div><p class="review-kicker">Engineering and software</p><h2 id="project-demos-title">Demos and source code</h2></div><a href="projects.html" class="review-link">All engineering projects →</a></header>
+    <div class="review-demos">
+      <article class="demo-card">
+        <a href="https://rj2020bro.github.io/emotif/"><img src="assets/evidence/emotif-hub-cover.webp" width="944" height="590" loading="lazy" alt="Emotif displays a calmer ocean scene during the simulated EEG demo"></a>
+        <div class="demo-copy"><h3>Emotif browser demo</h3><p>Open the simulator or try the signal-filter walkthrough.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/emotif/">Open live demo</a></li><li><a href="index.html#emotif-walkthrough">EEG walkthrough</a></li><li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li></ul></div>
+        <details class="demo-recording">
+          <summary>Watch the simulated state change</summary>
+          <video controls playsinline preload="none" poster="assets/evidence/emotif-hub-cover.webp" aria-label="Silent recording of the Emotif simulation after calibration"><source src="assets/evidence/emotif-hub.mp4" type="video/mp4"><a href="assets/evidence/emotif-hub.mp4">Download recording</a></video>
+          <p>The simulator drives the world after calibration. In the live app, choose Start here, then Watch the demo.</p>
+        </details>
+      </article>
+      <article class="demo-card">
+        <a href="https://rj2020bro.github.io/bioship/"><img src="assets/evidence/bioship-hub-cover.webp" width="960" height="600" loading="lazy" alt="BioShip displays a biology question on the first island"></a>
+        <div class="demo-copy"><h3>BioShip</h3><p>A 3D biology study game with 1,225 original questions. I designed the game and wrote the questions.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/bioship/">Play BioShip</a></li><li><a href="project.html?id=bioship">Case study</a></li><li><a href="https://github.com/RJ2020bro/bioship">Source code</a></li></ul></div>
+        <details class="demo-recording">
+          <summary>Watch the first island encounter</summary>
+          <video controls playsinline preload="none" poster="assets/evidence/bioship-hub-cover.webp" aria-label="Silent recording of BioShip starting its first island encounter"><source src="assets/evidence/bioship-hub.mp4" type="video/mp4"><a href="assets/evidence/bioship-hub.mp4">Download recording</a></video>
+          <p>Choose Set sail and Begin the voyage to reach the first island and open its question.</p>
+        </details>
+      </article>
+      <article class="demo-card">
+        <a href="projects.html#robosub-comparison"><img src="assets/photos/thumbs/robosub-vehicle.jpg" width="600" height="800" loading="lazy" alt="The actual RoboSub competition vehicle with its pressure hull and thrusters"></a>
+        <div class="demo-copy"><h3>RoboSub</h3><p>Two documented competition builds, with a rotatable exploded schematic.</p><ul class="review-links"><li><a href="projects.html#robosub-comparison">Build comparison and 3D assembly</a></li><li><a href="project.html?id=robosub">Case study</a></li></ul></div>
+      </article>
+      <article class="demo-card">
+        <a href="https://github.com/RJ2020bro/Jetson-nano-project"><img src="assets/evidence/jetson-output.webp" width="795" height="256" loading="lazy" alt="Example terminal output from the Jetson Nano blood-smear image classification project"></a>
+        <div class="demo-copy"><h3>Jetson Nano image classifier</h3><p>A learning project that ran a ResNet model on blood-smear images using NVIDIA Jetson Nano.</p><ul class="review-links"><li><a href="project.html?id=leukemia">Case study</a></li><li><a href="https://github.com/RJ2020bro/Jetson-nano-project#how-to-run-the-project">Repository and instructions</a></li></ul></div>
+      </article>
+    </div>
+    <nav class="review-extra" aria-label="More projects and public repositories">
+      <a href="https://github.com/NeuroTendrils/suite"><strong>NeuroTendrils Suite</strong><span>GitHub source for the open BCI tools</span></a>
+      <a href="project.html?id=breathing"><strong>The Breathing Ground</strong><span>NASA Space Apps case study and map figure</span></a>
+      <a href="projects.html"><strong>Project demos</strong><span>Live projects and additional source links</span></a>
+    </nav>
+    <details class="repo-directory">
+      <summary>Public GitHub repositories</summary>
+      <ul class="review-links">
+        <li><a href="https://github.com/RJ2020bro/emotif">Emotif</a></li>
+        <li><a href="https://github.com/RJ2020bro/bioship">BioShip</a></li>
+        <li><a href="https://github.com/RJ2020bro/Jetson-nano-project">Jetson Nano project</a></li>
+        <li><a href="https://github.com/RJ2020bro/ryan-jian">This portfolio</a></li>
+        <li><a href="https://github.com/RJ2020bro/HireME">Earlier portfolio</a></li>
+        <li><a href="https://github.com/RJ2020bro/Speed-Run">Speed-Run repository</a></li>
+        <li><a href="https://github.com/RJ2020bro/capitol">Capitol fork</a></li>
+        <li><a href="https://github.com/RJ2020bro/Chat-Room-server">Chat Room server fork</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+<section class="review-section review-record" id="review-record" aria-labelledby="review-record-title">
+  <div class="wrap">
+    <header class="review-section-head"><div><p class="review-kicker">Background</p><h2 id="review-record-title">Résumé and activity record</h2></div></header>
+    <nav class="review-extra" aria-label="Résumé resources">
+      <a href="about.html#cv-section"><strong>Printable CV</strong><span>Education, experience, and skills</span></a>
+      <a href="archive.html"><strong>Full activity record</strong><span>Searchable entries and timeline</span></a>
+      <a href="https://github.com/RJ2020bro"><strong>GitHub profile</strong><span>Source repositories and project history</span></a>
+    </nav>
+  </div>
+</section>
+</main>
+<footer class="foot review-footer">
+  <div class="wrap">
+    <div><strong>Ryan Jian</strong><p>Troy High School · Class of 2028</p></div>
+    <a href="mailto:ryan.huskyboy@gmail.com">ryan.huskyboy@gmail.com</a>
+    <a href="index.html">Home →</a>
   </div>
 </footer>
 <dialog id="palette" class="palette" aria-label="Search everything">
@@ -106,14 +224,14 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button type="button" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-<script src="assets/data.js" defer></script>
+<script src="assets/data.js?v=nav" defer></script>
 <script src="assets/photos/thumbs/manifest.js" defer></script>
 <script src="assets/figures.js" defer></script>
-<script src="assets/site.js?v=hub" defer></script>
-<script src="assets/heroes.js?v=unified" defer></script>
+<script src="assets/site.js?v=nav" defer></script>
 <script src="assets/ux.js" defer></script>
-<script src="assets/refinement.js?v=hub" defer></script>
-<script src="assets/language.js?v=hub" defer></script>
-<script src="assets/motion.js?v=1" defer></script>
+<script src="assets/review.js?v=hub" defer></script>
+<script src="assets/hub.js?v=nav" defer></script>
+<script src="assets/language.js?v=workbench" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
 </body>
 </html>

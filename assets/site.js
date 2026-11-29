@@ -304,12 +304,17 @@
 
   /* ---------- Research ---------- */
   R.research = function () {
+    var available = window.RJ_THUMBS || {};
+    var researchPhotos = photos().filter(function (ph) { return available[ph.file]; });
     mount('rs-toc', '<ol>' + RJ.research.map(function (s, i) { return '<li><a href="#e-' + s.id + '" data-spy="' + s.id + '"><span>' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(s.short) + '</a></li>'; }).join('') + '<li><a href="#publications" data-spy="publications"><span>+</span>Papers and talks</a></li></ol>');
     mount('rs-body', RJ.research.map(function (s, i) {
       var e = byId(s.id), n = (i < 9 ? '0' : '') + (i + 1);
       var WIDE = ['emotif-pipeline', 'swarm-workflow', 'nss-systems', 'flexiv-rig', 'renata', 'aimi', 'leukemia', 'breathing', 'nt-arch', 'safety-gate', 'bioship-map', 'robosub', 'drone', 'tweb-flow'];
       var halves = s.figures.filter(function (f) { return WIDE.indexOf(f) < 0; });
       var figs = s.figures.map(function (f) { var full = WIDE.indexOf(f) > -1 || (halves.length % 2 === 1 && f === halves[halves.length - 1]); return fig(f, { full: full }); }).join('');
+      var images = researchPhotos.filter(function (ph) {
+        return ph.entry === s.id || (e.project && ph.project === e.project);
+      });
       return '<section class="rs-sec" id="e-' + s.id + '" aria-labelledby="h-' + s.id + '">' +
         '<div class="rs-top rv"><span class="rs-n" aria-hidden="true">' + n + '</span><div><p class="meta">' + esc(s.field) + '</p><h2 id="h-' + s.id + '">' + esc(plain(e.title)) + '</h2>' +
         '<div class="rs-meta"><span class="mono">' + esc(when(e)) + '</span><span class="mono">' + rich(e.org) + '</span>' + statusPill(e.status) + (e.project && projById(e.project) ? '<a class="mono" href="project.html?id=' + e.project + '">Project page &rarr;</a>' : '') + '</div><p class="rs-sum">' + rich(e.summary) + '</p></div></div>' +
@@ -317,6 +322,7 @@
         (figs ? '<div class="rs-figs rv">' + figs + '</div>' : '') +
         '<div class="rs-cols rv">' + blk('Methods and my part', s.methods) + blk('Results', s.results) + '</div>' +
         '<div class="rs-status rv"><div><h4>Status</h4><p>' + rich(s.status) + (s.next ? ' ' + rich(s.next) : '') + '</p></div><div><h4>Collaborators</h4><p>' + rich(s.collaborators) + '</p></div><div><h4>Role</h4><p>' + rich(e.role) + '</p></div><div><h4>Tools</h4>' + tagsHtml(s.tools) + '</div></div>' +
+        (images.length ? '<div class="rs-photos">' + stripHtml(images, 'Photos and images for ' + plain(e.title)) + '</div>' : '') +
         '</section>';
     }).join(''));
     var pubs = RJ.entries.filter(function (e) { return e.category.indexOf('publication') > -1 || e.category.indexOf('conference') > -1 || ['emotif-study', 'emotif-phase2', 'ocsef-2027'].indexOf(e.id) > -1; });
@@ -759,7 +765,7 @@
   function photos() {
     var out = (RJ.videos || []).map(videoItem).concat(RJ.photoSlots.map(function (s) {
       var e = s.entry ? byId(s.entry) : null;
-      return { src: PHOTO_DIR + s.file, file: s.file, label: s.label, alt: s.alt, caption: s.caption, groups: [].concat(s.group || []), project: s.project || '', pos: s.pos || '', date: e && e.start ? when(e) : '' };
+      return { src: PHOTO_DIR + s.file, file: s.file, label: s.label, alt: s.alt, caption: s.caption, groups: [].concat(s.group || []), project: s.project || '', entry: s.entry || '', pos: s.pos || '', date: e && e.start ? when(e) : '' };
     }));
     (RJ.gallery || []).forEach(function (g) {
       out.push({ src: g.src, file: g.src.split('/').pop(), label: 'Photo: ' + (g.caption || g.alt || ''), alt: g.alt || '', caption: g.caption || '', groups: [].concat(g.group || []), project: g.project || '', pos: g.pos || '', date: g.date ? fmt1(g.date) : '' });

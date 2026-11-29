@@ -1,4 +1,4 @@
-body[data-unified] {
+body:is([data-unified], [data-project-hub]) {
   --review-accent: #ffd29f;
   --review-panel: #10252e;
   --review-edge: #385764;
@@ -8,7 +8,7 @@ body[data-unified] {
   --review-link: #f1be86;
   --review-surface: #142832;
 }
-:root[data-theme="light"] body[data-unified] {
+:root[data-theme="light"] body:is([data-unified], [data-project-hub]) {
   --review-link: #7b460e;
   --review-surface: #f6f0e8;
 }

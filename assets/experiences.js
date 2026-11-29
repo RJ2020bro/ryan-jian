@@ -4,15 +4,6 @@
   const world = window.PortfolioWorld;
   const site = window.RJS;
 
-  const stages = [
-    { title: 'Emotif', photo: 'emotif-world.jpg', link: '#emotif-walkthrough',
-      caption: 'Move a filter across simulated EEG, then see the measured results on held-out participants.' },
-    { title: 'RoboSub', photo: 'robosub-vehicle.jpg', link: '#robosub-comparison',
-      caption: 'Compare two real RoboSub builds and inspect the competition vehicle in 3D.' },
-    { title: 'The Breathing Ground', photo: 'space-spacecraft-illustration.jpg', link: 'project.html?id=breathing',
-      caption: 'See how our NASA Space Apps project separates seasonal ground movement from longer-term subsidence.' }
-  ];
-
   function mountRoboSub(host) {
     const project = window.RJ.portfolio.find(entry => entry.id === 'robosub');
     const photos = project.pair.files.map(site.findPhoto).filter(photo => photo && photo.project === 'robosub');
@@ -113,74 +104,6 @@
     });
   }
 
-  function mountFlythrough(trigger) {
-    if (!world || typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
-    const dialog = document.createElement('dialog');
-    dialog.className = 'project-flythrough';
-    dialog.setAttribute('aria-labelledby', 'flythrough-heading');
-    dialog.innerHTML = `
-      <header>
-        <h2 id="flythrough-heading">Project flythrough</h2>
-        <form method="dialog"><button class="btn line" type="submit">Close</button></form>
-      </header>
-      <canvas tabindex="0" aria-label="Project preview. Swipe or use the arrow keys to change projects."></canvas>
-      <div class="flythrough-details">
-        <div class="flythrough-copy" aria-live="polite">
-          <p class="mono" data-flythrough-count></p><h3></h3><p data-flythrough-caption></p><a>Open project →</a>
-        </div>
-        <div class="flythrough-controls" role="group" aria-label="Flythrough stops">
-          <button type="button" class="btn line" data-flythrough-prev>← Previous</button>
-          <button type="button" class="btn line" data-flythrough-next>Next →</button>
-        </div>
-      </div>`;
-    document.body.append(dialog);
-    trigger.hidden = false;
-    const detail = dialog.querySelector('.flythrough-copy');
-    const prev = dialog.querySelector('[data-flythrough-prev]');
-    const next = dialog.querySelector('[data-flythrough-next]');
-    const canvas = dialog.querySelector('canvas');
-    let view, current = 0;
-
-    function paint(index) {
-      const stage = stages[index];
-      detail.querySelector('[data-flythrough-count]').textContent = `${index+1} / ${stages.length}`;
-      detail.querySelector('h3').textContent = stage.title;
-      detail.querySelector('[data-flythrough-caption]').textContent = stage.caption;
-      detail.querySelector('a').href = stage.link.startsWith('#') && !document.getElementById(stage.link.slice(1))
-        ? 'index.html' + stage.link : stage.link;
-      prev.disabled = index === 0;
-      next.disabled = index === stages.length - 1;
-    }
-
-    function go(index) {
-      if (index < 0 || index >= stages.length) return;
-      current = index;
-      if (view) view.go(index);
-      // The canvas owns the transition; swapping the caption synchronously keeps rapid input predictable.
-      paint(index);
-    }
-
-    world.scrub(canvas, stages.length, () => view, () => current, go, () => false);
-    trigger.addEventListener('click', () => {
-      dialog.showModal();
-      if (!view) view = world.flythrough(dialog.querySelector('canvas'), stages.map(stage => ({
-        ...stage, photo: site.thumbOf('assets/photos/' + stage.photo)
-      })));
-      if (view) { view.resize(); view.go(current, true); }
-      paint(current);
-    });
-    prev.addEventListener('click', () => go(current - 1));
-    next.addEventListener('click', () => go(current + 1));
-    dialog.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      go(current + (event.key === 'ArrowLeft' ? -1 : 1));
-    });
-    // Fragment links within the same page must leave the dialog before navigation.
-    detail.querySelector('a').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => trigger.focus({preventScroll:true}));
-  }
-
   let host = document.querySelector('[data-robosub-experience]');
   if (!host && document.body.dataset.page === 'project' && new URLSearchParams(location.search).get('id') === 'robosub') {
     host = document.createElement('section');
@@ -190,8 +113,6 @@
   }
   if (host && site) mountRoboSub(host);
 
-  const flythrough = document.querySelector('[data-open-flythrough]');
-  if (flythrough && site) mountFlythrough(flythrough);
 
   const hero = document.querySelector('.hero-home, .studio-hero');
   if (hero && world) world.liquidReveal(hero);

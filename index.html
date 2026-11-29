@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="assets/portfolio-design.css">
 <link rel="stylesheet" href="assets/reading.css?v=rsi">
 <link rel="stylesheet" href="assets/experiences.css">
-<link rel="stylesheet" href="assets/review.css?v=unified">
-<link rel="stylesheet" href="assets/unified.css">
+<link rel="stylesheet" href="assets/review.css?v=hub">
+<link rel="stylesheet" href="assets/unified.css?v=hub">
 </head>
 <body data-page="home" data-unified>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +32,7 @@
       <a href="#walkthroughs">Interactive</a>
       <a href="#review-record">Record</a>
       <a href="#quotes">Quotes</a>
+      <a class="nav-project-hub" href="rsi.html">Project Hub</a>
     </nav>
     <div class="tools">
       <button type="button" class="icon-btn" data-palette aria-label="Search everything (press / or Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="search-label">Search</span><kbd aria-hidden="true">/</kbd></button>
@@ -46,32 +47,16 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="review-hero" aria-labelledby="review-title">
-  <div class="wrap review-hero-grid">
-    <div class="review-intro">
-      <p class="review-kicker">Research &amp; engineering</p>
-      <h1 id="review-title">Ryan <em>Jian</em></h1>
-      <p class="review-lede">I work on a common problem across brain signals, spatial biology, and robotics: how do you know the signal you measured is the one you meant to measure?</p>
-      <p class="review-school">Troy High School · Engineering Pathway · Class of 2028</p>
-      <div class="review-actions">
-        <a class="review-cta" href="#research-evidence">Read selected research <span aria-hidden="true">↓</span></a>
-        <a class="review-link" href="#walkthroughs">Try the interactives <span aria-hidden="true">↓</span></a>
-      </div>
+<section class="band hero-home" aria-labelledby="hero-name" data-hero-motion>
+  <div class="wrap hh-grid">
+    <div class="hh-copy">
+      <p class="hh-kicker"><span>Troy High School</span><span>Engineering Pathway</span><span>Class of 2028</span></p>
+      <h1 class="hh-name" id="hero-name">Ryan <span class="it">Jian</span></h1>
+      <p class="focus"><span class="sr-only">I build medical devices, medical robots, and brain-computer interfaces.</span><span aria-hidden="true"><span class="focus-a">I build</span><span class="swap"><span class="on">medical devices</span><span>medical robots</span><span>brain-computer interfaces</span></span></span></p>
+      <p class="intro">I study engineering in Southern California and play classical piano.</p>
+      <div class="hero-index"><a class="home-hub-link" href="rsi.html">Project Hub →</a><a href="#walkthroughs">Interactive studio ↓</a><a href="#selected">Portfolio ↓</a><a href="projects.html#studio-roll">Project photos →</a><a href="research-dossier.html">Research dossier →</a></div>
     </div>
-    <div class="review-orbit" data-review-orbit>
-      <div class="review-orbit-top"><h2>Research preview</h2><button type="button" class="review-motion" aria-pressed="false" data-review-motion hidden>Pause motion</button></div>
-      <div class="review-orbit-view">
-        <canvas tabindex="0" aria-label="Research preview. Swipe or use the arrow keys to change studies." aria-describedby="review-orbit-caption" hidden></canvas>
-        <img class="review-orbit-fallback" src="assets/evidence/emotif-browser.webp" alt="The live Emotif simulator and its controls" width="1200" height="720">
-      </div>
-      <p class="review-orbit-caption" id="review-orbit-caption" aria-live="polite">Emotif · Neural engineering</p>
-      <div class="review-orbit-tabs" role="group" aria-label="Preview a study">
-        <button type="button" data-preview="0" aria-pressed="true" hidden>Emotif</button>
-        <button type="button" data-preview="1" aria-pressed="false" hidden>City of Hope</button>
-        <button type="button" data-preview="2" aria-pressed="false" hidden>Soft robotics</button>
-      </div>
-      <a class="review-orbit-link" data-review-open href="#review-emotif">Read study <span aria-hidden="true">→</span></a>
-    </div>
+    <figure class="hh-portrait"><img src="assets/photos/portrait.jpg" width="1200" height="1600" alt="Ryan standing in a museum under a domed ceiling projected with stars" decoding="async" fetchpriority="high"><figcaption class="portrait-caption">Museum visit / beneath a projected night sky</figcaption></figure>
   </div>
 </section>
 <section class="review-section" id="research-evidence" aria-labelledby="research-evidence-title">
@@ -129,7 +114,7 @@
   <div class="wrap">
     <header class="review-section-head">
       <h2 id="walkthroughs-title">Interactive studio</h2>
-      <div class="review-actions"><a class="review-link" href="#project-demos">Video demos ↓</a><button class="review-cta" type="button" data-open-flythrough hidden>Open 3D flythrough</button></div>
+      <div class="review-actions"><a class="review-link" href="#project-demos">Video demos ↓</a><a class="review-cta" href="rsi.html#hub-selector">Open project selector →</a></div>
     </header>
     <article class="walkthrough-card" id="emotif-walkthrough" aria-labelledby="emotif-walkthrough-title">
       <div class="walkthrough-story">
@@ -180,20 +165,20 @@
     <header class="review-section-head"><div><p class="review-kicker">Engineering and software</p><h2 id="project-demos-title">Demos and source code</h2></div><a href="projects.html" class="review-link">All engineering projects →</a></header>
     <div class="review-demos">
       <article class="demo-card">
-        <a href="https://rj2020bro.github.io/emotif/"><img src="assets/evidence/emotif-browser.webp" width="1200" height="720" loading="lazy" alt="Emotif running in a browser with the headset and simulator options"></a>
+        <a href="https://rj2020bro.github.io/emotif/"><img src="assets/evidence/emotif-hub-cover.webp" width="944" height="590" loading="lazy" alt="Emotif displays a calmer ocean scene during the simulated EEG demo"></a>
         <div class="demo-copy"><h3>Emotif browser demo</h3><p>Open the simulator or try the signal-filter walkthrough.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/emotif/">Open live demo</a></li><li><a href="#emotif-walkthrough">EEG walkthrough</a></li><li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li></ul></div>
         <details class="demo-recording">
-          <summary>Watch the simulator start</summary>
-          <video controls playsinline preload="none" poster="assets/evidence/emotif-browser.webp" aria-label="Silent recording of the Emotif web simulator starting"><source src="assets/evidence/emotif-demo.mp4" type="video/mp4"><a href="assets/evidence/emotif-demo.mp4">Download recording</a></video>
-          <p>In the live app, choose Start here, then Watch the demo to start the simulated EEG stream.</p>
+          <summary>Watch the simulated state change</summary>
+          <video controls playsinline preload="none" poster="assets/evidence/emotif-hub-cover.webp" aria-label="Silent recording of the Emotif simulation after calibration"><source src="assets/evidence/emotif-hub.mp4" type="video/mp4"><a href="assets/evidence/emotif-hub.mp4">Download recording</a></video>
+          <p>The simulator drives the world after calibration. In the live app, choose Start here, then Watch the demo.</p>
         </details>
       </article>
       <article class="demo-card">
-        <a href="https://rj2020bro.github.io/bioship/"><img src="assets/evidence/bioship-browser.webp" width="1200" height="720" loading="lazy" alt="BioShip browser game showing the voyage interface"></a>
+        <a href="https://rj2020bro.github.io/bioship/"><img src="assets/evidence/bioship-hub-cover.webp" width="960" height="600" loading="lazy" alt="BioShip displays a biology question on the first island"></a>
         <div class="demo-copy"><h3>BioShip</h3><p>A 3D biology study game with 1,225 original questions. I designed the game and wrote the questions.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/bioship/">Play BioShip</a></li><li><a href="project.html?id=bioship">Case study</a></li><li><a href="https://github.com/RJ2020bro/bioship">Source code</a></li></ul></div>
         <details class="demo-recording">
           <summary>Watch the first island encounter</summary>
-          <video controls playsinline preload="none" poster="assets/evidence/bioship-browser.webp" aria-label="Silent recording of BioShip starting its first island encounter"><source src="assets/evidence/bioship-demo.mp4" type="video/mp4"><a href="assets/evidence/bioship-demo.mp4">Download recording</a></video>
+          <video controls playsinline preload="none" poster="assets/evidence/bioship-hub-cover.webp" aria-label="Silent recording of BioShip starting its first island encounter"><source src="assets/evidence/bioship-hub.mp4" type="video/mp4"><a href="assets/evidence/bioship-hub.mp4">Download recording</a></video>
           <p>Choose Set sail and Begin the voyage to reach the first island and open its question.</p>
         </details>
       </article>
@@ -281,13 +266,13 @@
 <script src="assets/data.js" defer></script>
 <script src="assets/photos/thumbs/manifest.js" defer></script>
 <script src="assets/figures.js" defer></script>
-<script src="assets/site.js?v=unified" defer></script>
+<script src="assets/site.js?v=hub" defer></script>
 <script src="assets/ux.js" defer></script>
 <script src="assets/visual-world.js?v=unified" defer></script>
-<script src="assets/review.js?v=unified" defer></script>
+<script src="assets/review.js?v=hub" defer></script>
 <script src="assets/heroes.js?v=unified" defer></script>
 <script src="assets/studio.js?v=unified" defer></script>
 <script src="assets/experiences.js?v=unified" defer></script>
-<script src="assets/language.js?v=unified" defer></script>
+<script src="assets/language.js?v=hub" defer></script>
 </body>
 </html>

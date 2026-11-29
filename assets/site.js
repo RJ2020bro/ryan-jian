@@ -179,6 +179,7 @@
 
   /* ---------------- Search palette ---------------- */
   var PAGES = [
+    ['RSI supplemental portfolio', 'rsi.html'],
     ['Home', 'index.html'], ['Research', 'research.html'], ['Projects', 'projects.html'], ['Maker portfolio: every build as a case study', 'portfolio.html'],['Try it: live projects', 'launch.html'], ['Gallery: photos', 'gallery.html'], ['Life outside the lab', 'fun.html'], ['Everything: the archive', 'archive.html'],
     ['Awards', 'awards.html'], ['Leadership and service', 'leadership.html'], ['Music', 'music.html'], ['Academics and skills', 'academics.html'], ['About and CV', 'about.html']
   ];

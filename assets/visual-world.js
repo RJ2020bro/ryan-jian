@@ -224,7 +224,8 @@
   }
 
   function flythrough(canvas, stops) {
-    let position = 0, target = 0, last = 0, tiltX = 0, tiltY = 0;
+    let position = 0, target = 0, velocity = 0, last = 0, tiltX = 0, tiltY = 0;
+    let motionOn = true;
     let view;
     const images = stops.map(stop => {
       const image = new Image();
@@ -238,8 +239,16 @@
       const centerX = w*.5 + tiltX, centerY = h*.48 + tiltY;
       const now = performance.now(), dt = Math.min(42, now - (last || now - 16));
       last = now;
-      const moving = !reducedMotion.matches && Math.abs(target - position) > .009;
-      position = moving ? position + (target - position) * (1 - Math.exp(-dt/100)) : target;
+      const distance = target - position;
+      const moving = motionOn && !reducedMotion.matches && (Math.abs(distance) > .006 || Math.abs(velocity) > .004);
+      if (moving) {
+        const step = Math.max(.5, Math.min(2, dt / 16));
+        velocity = (velocity + distance * .14 * step) * Math.pow(.71, step);
+        position += velocity * step;
+      } else {
+        position = target;
+        velocity = 0;
+      }
 
       backdrop(ctx, w, h);
       ctx.strokeStyle = '#a4e8ff38';
@@ -281,7 +290,7 @@
     if (!view) return null;
 
     canvas.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      if (!motionOn || event.pointerType !== 'mouse' || reducedMotion.matches) return;
       const box = canvas.getBoundingClientRect();
       tiltX = ((event.clientX-box.left)/box.width-.5)*38;
       tiltY = ((event.clientY-box.top)/box.height-.5)*22;
@@ -292,13 +301,60 @@
     return {
       go(index, immediate) {
         target = index;
-        if (immediate) position = index;
+        if (immediate) { position = index; velocity = 0; }
         last = 0;
         view.queue();
       },
-      resize: view.size
+      resize: view.size,
+      setMotion(enabled) {
+        motionOn = enabled;
+        tiltX = tiltY = 0;
+        view.queue();
+      }
     };
   }
 
-  window.PortfolioWorld = { assembly, flythrough };
+  function liquidReveal(hero) {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || reducedMotion.matches) return;
+    const field = document.createElement('div');
+    field.className = 'liquid-reveal';
+    field.setAttribute('aria-hidden', 'true');
+    hero.prepend(field);
+
+    let x = 0, y = 0, tailX = 0, tailY = 0, goalX = 0, goalY = 0, frame = 0, active = false;
+    function tick() {
+      frame = 0;
+      if (!active || reducedMotion.matches) return;
+      x += (goalX - x) * .27;
+      y += (goalY - y) * .27;
+      tailX += (x - tailX) * .17;
+      tailY += (y - tailY) * .17;
+      field.style.setProperty('--head-x', x + 'px');
+      field.style.setProperty('--head-y', y + 'px');
+      field.style.setProperty('--tail-x', tailX + 'px');
+      field.style.setProperty('--tail-y', tailY + 'px');
+      field.style.setProperty('--reveal-width', Math.min(230, 155 + Math.hypot(x-tailX,y-tailY)*.7) + 'px');
+      if (Math.hypot(goalX - tailX, goalY - tailY) > .7) frame = requestAnimationFrame(tick);
+    }
+
+    hero.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      const rect = hero.getBoundingClientRect();
+      goalX = event.clientX - rect.left;
+      goalY = event.clientY - rect.top;
+      if (!active) {
+        x = tailX = goalX;
+        y = tailY = goalY;
+        active = true;
+      }
+      if (!frame) frame = requestAnimationFrame(tick);
+      field.classList.add('is-visible');
+    });
+    hero.addEventListener('pointerleave', () => {
+      active = false;
+      field.classList.remove('is-visible');
+    });
+  }
+
+  window.PortfolioWorld = { assembly, flythrough, liquidReveal };
 })();

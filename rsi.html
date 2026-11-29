@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Jian | RSI Supplemental Portfolio</title>
+<meta name="description" content="Ryan Jian’s selected research, engineering projects, demonstrations, and résumé for RSI review.">
+<link rel="canonical" href="https://rj2020bro.github.io/ryan-jian/rsi.html">
+<meta property="og:title" content="Ryan Jian | RSI Supplemental Portfolio">
+<meta property="og:description" content="Selected research, working demonstrations, source code, and résumé.">
+<meta property="og:image" content="https://rj2020bro.github.io/ryan-jian/assets/evidence/emotif-scene.webp">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f0d10">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
+<link rel="stylesheet" href="assets/type.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/refinement.css">
+<link rel="stylesheet" href="assets/portfolio-design.css">
+<link rel="stylesheet" href="assets/reading.css?v=rsi">
+<link rel="stylesheet" href="assets/experiences.css">
+<link rel="stylesheet" href="assets/review.css">
+</head>
+<body data-page="rsi">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ryan Jian</a>
+    <nav class="nav review-nav" id="nav" aria-label="Main">
+      <a href="#research-evidence">Research</a>
+      <a href="#project-demos">Demos</a>
+      <a href="#review-record">Résumé</a>
+      <a href="index.html">Full portfolio</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="icon-btn" data-palette aria-label="Search everything (press / or Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="search-label">Search</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" class="icon-btn language-toggle" data-language-toggle aria-label="Switch to Simplified Chinese" translate="no" hidden><span lang="zh-Hans">中文</span></button>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+        <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+        <svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 14.1A8.9 8.9 0 0 1 9.9 3.3 8.9 8.9 0 1 0 20.7 14.1Z"/></svg>
+        <span data-theme-label>Light</span>
+      </button>
+      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="review-hero" aria-labelledby="review-title">
+  <div class="wrap review-hero-grid">
+    <div class="review-intro">
+      <p class="review-kicker">RSI supplemental portfolio</p>
+      <h1 id="review-title">Ryan <em>Jian</em></h1>
+      <p class="review-lede">I study how to recover useful signals from noisy measurements, from consumer EEG to gene expression in lung tumors. I also design and build robots and research software.</p>
+      <p class="review-school">Troy High School · Engineering Pathway · Class of 2028</p>
+      <div class="review-actions">
+        <a class="review-cta" href="#research-evidence">Read selected research <span aria-hidden="true">↓</span></a>
+        <a class="review-link" href="about.html#cv-section">Printable CV <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="review-orbit" data-review-orbit>
+      <div class="review-orbit-top"><h2>Research preview</h2><button type="button" class="review-motion" aria-pressed="false" data-review-motion hidden>Pause motion</button></div>
+      <div class="review-orbit-view">
+        <canvas tabindex="0" aria-label="Research preview. Swipe or use the arrow keys to change studies." aria-describedby="review-orbit-caption" hidden></canvas>
+        <img class="review-orbit-fallback" src="assets/evidence/emotif-browser.webp" alt="The live Emotif simulator and its controls" width="1200" height="720">
+      </div>
+      <p class="review-orbit-caption" id="review-orbit-caption" aria-live="polite">Emotif · Neural engineering</p>
+      <div class="review-orbit-tabs" role="group" aria-label="Preview a study">
+        <button type="button" data-preview="0" aria-pressed="true" hidden>Emotif</button>
+        <button type="button" data-preview="1" aria-pressed="false" hidden>City of Hope</button>
+        <button type="button" data-preview="2" aria-pressed="false" hidden>Soft robotics</button>
+      </div>
+      <a class="review-orbit-link" data-review-open href="#review-emotif">Read study <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<section class="review-section" id="research-evidence" aria-labelledby="research-evidence-title">
+  <div class="wrap">
+    <header class="review-section-head">
+      <div><p class="review-kicker">Research</p><h2 id="research-evidence-title">Selected investigations</h2></div>
+      <a href="research-dossier.html" class="review-link">Full research dossier →</a>
+    </header>
+    <article class="evidence-card" id="review-emotif">
+      <div class="evidence-copy">
+        <p class="review-kicker">Neural engineering · Independent</p>
+        <h3>Emotif</h3>
+        <p>How much of what an EEG emotion decoder learns comes from the face? I designed the artifact audit, implemented the pipeline in Python and JavaScript, and tested it on participants excluded from training.</p>
+        <dl class="evidence-stat"><div><dt>Decoder output explained by facial activity</dt><dd>29–36% → 6–9%</dd></div><div><dt>Held-out GAMEEMO participants</dt><dd>28</dd></div></dl>
+        <p class="evidence-note">These percentages come from a held-out dataset evaluation. The browser demo uses simulated EEG.</p>
+        <ul class="review-links">
+          <li><a href="research-dossier.html#e-emotif">Methods and figures</a></li>
+          <li><a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/docs/RESULTS.md">Results notebook</a></li>
+          <li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li>
+          <li><a href="https://rj2020bro.github.io/emotif/">Live simulator</a></li>
+        </ul>
+      </div>
+      <figure class="evidence-figure">
+        <a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/results/audit/fig_audit.png">
+          <img src="assets/evidence/eeg-artifact-audit.webp" width="1122" height="510" loading="lazy" alt="Emotif repository plot from the EEG artifact audit">
+        </a>
+        <figcaption>EEG artifact audit figure from the Emotif repository. Select to view the original.</figcaption>
+      </figure>
+    </article>
+    <div class="evidence-grid">
+      <article class="evidence-card evidence-small" id="review-coh">
+        <a class="evidence-image-link" href="research-dossier.html#e-coh"><img src="assets/photos/thumbs/coh-immune-context.jpg" loading="lazy" width="600" height="450" alt="Spatial map of immune cells in a lung tumor tissue section"></a>
+        <div class="evidence-copy">
+          <p class="review-kicker">Computational biology · Mentored</p>
+          <h3>City of Hope</h3>
+          <p>I reconstructed cells from Visium HD spatial data using my mentor’s nucleus segmentation and analyzed where CD8 T cells sat relative to tumor cells.</p>
+          <p class="evidence-note">Median distances were 14 μm in G2 and 37 μm in G3 in one tissue section. These observations generate hypotheses for further study.</p>
+          <ul class="review-links"><li><a href="research-dossier.html#e-coh">Methods and figures</a></li><li><a href="research.html#e-coh">Research atlas</a></li></ul>
+        </div>
+      </article>
+      <article class="evidence-card evidence-small" id="review-swarm">
+        <a class="evidence-image-link" href="research-dossier.html#e-swarm"><img src="assets/photos/thumbs/ocsef-certificates.jpg" loading="lazy" width="600" height="800" alt="Ryan holding his OCSEF certificate and medal"></a>
+        <div class="evidence-copy">
+          <p class="review-kicker">Medical robotics · Independent</p>
+          <h3>Bioresorbable robotic swarm</h3>
+          <p>I designed a Kresling origami structure with a soybean-oil core and built a finite-element model in SOFA to study radial stiffness.</p>
+          <p class="evidence-note">Biomedical Engineering Honorable Mention at OCSEF 2026. The case study shows the model and the assumptions behind it.</p>
+          <ul class="review-links"><li><a href="research-dossier.html#e-swarm">Methods and figures</a></li><li><a href="project.html?id=swarm">Engineering case study</a></li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="review-section review-demo-section" id="project-demos" aria-labelledby="project-demos-title">
+  <div class="wrap">
+    <header class="review-section-head"><div><p class="review-kicker">Engineering and software</p><h2 id="project-demos-title">Demos and source code</h2></div><a href="projects.html" class="review-link">All engineering projects →</a></header>
+    <div class="review-demos">
+      <article class="demo-card">
+        <a href="https://rj2020bro.github.io/emotif/"><img src="assets/evidence/emotif-browser.webp" width="1200" height="720" loading="lazy" alt="Emotif running in a browser with the headset and simulator options"></a>
+        <div class="demo-copy"><h3>Emotif browser demo</h3><p>Open the simulator or try the signal-filter walkthrough.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/emotif/">Open live demo</a></li><li><a href="index.html#emotif-walkthrough">EEG walkthrough</a></li><li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li></ul></div>
+        <details class="demo-recording">
+          <summary>Watch the simulator start</summary>
+          <video controls playsinline preload="none" poster="assets/evidence/emotif-browser.webp" aria-label="Silent recording of the Emotif web simulator starting"><source src="assets/evidence/emotif-demo.mp4" type="video/mp4"><a href="assets/evidence/emotif-demo.mp4">Download recording</a></video>
+          <p>In the live app, choose Start here, then Watch the demo to start the simulated EEG stream.</p>
+        </details>
+      </article>
+      <article class="demo-card">
+        <a href="https://rj2020bro.github.io/bioship/"><img src="assets/evidence/bioship-browser.webp" width="1200" height="720" loading="lazy" alt="BioShip browser game showing the voyage interface"></a>
+        <div class="demo-copy"><h3>BioShip</h3><p>A 3D biology study game with 1,225 original questions. I designed the game and wrote the questions.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/bioship/">Play BioShip</a></li><li><a href="project.html?id=bioship">Case study</a></li><li><a href="https://github.com/RJ2020bro/bioship">Source code</a></li></ul></div>
+        <details class="demo-recording">
+          <summary>Watch the first island encounter</summary>
+          <video controls playsinline preload="none" poster="assets/evidence/bioship-browser.webp" aria-label="Silent recording of BioShip starting its first island encounter"><source src="assets/evidence/bioship-demo.mp4" type="video/mp4"><a href="assets/evidence/bioship-demo.mp4">Download recording</a></video>
+          <p>Choose Set sail and Begin the voyage to reach the first island and open its question.</p>
+        </details>
+      </article>
+      <article class="demo-card">
+        <a href="projects.html#robosub-comparison"><img src="assets/photos/thumbs/robosub-vehicle.jpg" width="600" height="800" loading="lazy" alt="The actual RoboSub competition vehicle with its pressure hull and thrusters"></a>
+        <div class="demo-copy"><h3>RoboSub</h3><p>Two documented competition builds, with a rotatable exploded schematic.</p><ul class="review-links"><li><a href="projects.html#robosub-comparison">Build comparison and 3D assembly</a></li><li><a href="project.html?id=robosub">Case study</a></li></ul></div>
+      </article>
+      <article class="demo-card">
+        <a href="https://github.com/RJ2020bro/Jetson-nano-project"><img src="assets/evidence/jetson-output.webp" width="795" height="256" loading="lazy" alt="Example terminal output from the Jetson Nano blood-smear image classification project"></a>
+        <div class="demo-copy"><h3>Jetson Nano image classifier</h3><p>A learning project that ran a ResNet model on blood-smear images using NVIDIA Jetson Nano.</p><ul class="review-links"><li><a href="project.html?id=leukemia">Case study</a></li><li><a href="https://github.com/RJ2020bro/Jetson-nano-project#how-to-run-the-project">Repository and instructions</a></li></ul></div>
+      </article>
+    </div>
+    <nav class="review-extra" aria-label="More projects and public repositories">
+      <a href="https://github.com/NeuroTendrils/suite"><strong>NeuroTendrils Suite</strong><span>GitHub source for the open BCI tools</span></a>
+      <a href="project.html?id=breathing"><strong>The Breathing Ground</strong><span>NASA Space Apps case study and map figure</span></a>
+      <a href="launch.html"><strong>Project demos</strong><span>Live projects and additional source links</span></a>
+    </nav>
+    <details class="repo-directory">
+      <summary>Public GitHub repositories</summary>
+      <ul class="review-links">
+        <li><a href="https://github.com/RJ2020bro/emotif">Emotif</a></li>
+        <li><a href="https://github.com/RJ2020bro/bioship">BioShip</a></li>
+        <li><a href="https://github.com/RJ2020bro/Jetson-nano-project">Jetson Nano project</a></li>
+        <li><a href="https://github.com/RJ2020bro/ryan-jian">This portfolio</a></li>
+        <li><a href="https://github.com/RJ2020bro/HireME">Earlier portfolio</a></li>
+        <li><a href="https://github.com/RJ2020bro/Speed-Run">Speed-Run repository</a></li>
+        <li><a href="https://github.com/RJ2020bro/capitol">Capitol fork</a></li>
+        <li><a href="https://github.com/RJ2020bro/Chat-Room-server">Chat Room server fork</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+<section class="review-section review-record" id="review-record" aria-labelledby="review-record-title">
+  <div class="wrap">
+    <header class="review-section-head"><div><p class="review-kicker">Background</p><h2 id="review-record-title">Résumé and activity record</h2></div></header>
+    <nav class="review-extra" aria-label="Résumé resources">
+      <a href="about.html#cv-section"><strong>Printable CV</strong><span>Education, experience, and skills</span></a>
+      <a href="dashboard.html"><strong>Full activity record</strong><span>Searchable entries and timeline</span></a>
+      <a href="https://github.com/RJ2020bro"><strong>GitHub profile</strong><span>Source repositories and project history</span></a>
+    </nav>
+  </div>
+</section>
+</main>
+<footer class="foot review-footer">
+  <div class="wrap">
+    <div><strong>Ryan Jian</strong><p>Troy High School · Class of 2028</p></div>
+    <a href="mailto:ryan.huskyboy@gmail.com">ryan.huskyboy@gmail.com</a>
+    <a href="index.html">Full portfolio →</a>
+  </div>
+</footer>
+<dialog id="palette" class="palette" aria-label="Search everything">
+  <div class="pal-in" role="search">
+    <div class="pal-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="pal-input" class="sr-only">Search every entry, project, and page</label><input id="pal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search projects, awards, people, tools" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"></div>
+    <ul id="pal-list" class="pal-list" role="listbox" aria-label="Results"></ul>
+    <p class="pal-foot" aria-hidden="true"><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script src="assets/data.js" defer></script>
+<script src="assets/photos/thumbs/manifest.js" defer></script>
+<script src="assets/figures.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/ux.js" defer></script>
+<script src="assets/visual-world.js?v=rsi" defer></script>
+<script src="assets/review.js" defer></script>
+<script src="assets/language.js?v=rsi" defer></script>
+</body>
+</html>

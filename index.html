@@ -8,11 +8,12 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&'light'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/refinement.css">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +48,7 @@
       <p class="hh-kicker"><span>Troy High School</span><span>Engineering Pathway</span><span>Class of 2028</span></p>
       <h1 class="hh-name" id="hero-name">Ryan <span class="it">Jian</span></h1>
       <p class="focus"><span class="sr-only">I build medical devices, medical robots, and brain-computer interfaces.</span><span aria-hidden="true"><span class="focus-a">I build</span><span class="swap"><span class="on">medical devices</span><span>medical robots</span><span>brain-computer interfaces</span></span></span></p>
-      <p class="intro">I am a junior in Fullerton, California, and I want to study bioengineering. <span data-framing>My work runs from single-cell maps of a lung tumor at City of Hope to an EEG system that checks whether it is reading the brain or the face before it trusts a result.</span> I also play classical piano and make videos about my projects.</p>
+      <p class="intro">I am a junior in SoCal, and I want to study bioengineering. <span data-framing>My work runs from single-cell maps of a lung tumor at City of Hope to an EEG system that checks whether it is reading the brain or the face before it trusts a result.</span> I also play classical piano and make videos about my projects.</p>
       <ul class="linkrow">
         <li><a href="https://github.com/RJ2020bro" rel="noopener">GitHub</a></li>
         <li><a href="launch.html">Try my projects</a></li>
@@ -65,6 +66,7 @@
   <button type="button" class="motion-toggle" data-motion aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><span>Pause motion</span></button></div>
 </section>
 
+<section class="sec identity-index" aria-labelledby="identity-title"><div class="wrap"><p class="meta">Explore the portfolio</p><h2 id="identity-title">More than one <em>discipline.</em></h2><div class="identity-links"><a href="research.html"><span>01 / Inquiry</span><strong>Research</strong><small>Questions, methods and findings</small></a><a href="projects.html"><span>02 / Making</span><strong>Engineering</strong><small>Hardware, software and experiments</small></a><a href="music.html"><span>03 / Expression</span><strong>Music</strong><small>Performance and repertoire</small></a><a href="leadership.html"><span>04 / Community</span><strong>Leadership</strong><small>Teams, service and impact</small></a><a href="fun.html"><span>05 / Outside the lab</span><strong>Life</strong><small>Art, travel and everyday moments</small></a><a href="dashboard.html"><span>06 / The record</span><strong>Dashboard</strong><small>Explore achievements and milestones</small></a></div><p><a class="btn line" href="research-dossier.html">Selected research dossier &rarr;</a></p></div></section>
 <section class="sec" aria-labelledby="h-now">
   <div class="wrap now">
     <div class="rv">
@@ -209,5 +211,6 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/heroes.js" defer></script>
 <script src="assets/ux.js" defer></script>
+<script src="assets/refinement.js" defer></script>
 </body>
 </html>

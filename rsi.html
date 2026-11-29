@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/reading.css?v=rsi">
 <link rel="stylesheet" href="assets/experiences.css">
 <link rel="stylesheet" href="assets/review.css?v=hub">
-<link rel="stylesheet" href="assets/hub.css">
+<link rel="stylesheet" href="assets/hub.css?v=workbench">
 </head>
 <body data-page="rsi" data-project-hub>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,43 +46,51 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hub-hero" aria-labelledby="hub-title">
+<section class="hub-hero" aria-labelledby="hub-title" id="hub-selector">
   <div class="wrap hub-hero-inner">
     <div class="hub-intro">
       <p class="hub-eyebrow">Ryan Jian · RSI supplemental portfolio</p>
-      <h1 id="hub-title">Research<br><em>and engineering.</em></h1>
-      <p>How much of what we measure is the signal we wanted? Three investigations across EEG, spatial biology, and soft robotics.</p>
-      <div class="hub-hero-actions">
-        <a class="hub-primary" href="#hub-selector">Explore the projects <span aria-hidden="true">↘</span></a>
-        <a class="hub-minor" href="#research-evidence">Go to research evidence <span aria-hidden="true">↓</span></a>
-      </div>
+      <h1 id="hub-title">Research <em>and engineering</em></h1>
+      <p>Three investigations across EEG, spatial biology, and soft robotics.</p>
+      <a class="hub-minor" href="#research-evidence">Read the research</a>
     </div>
-  </div>
-</section>
-<section class="hub-selector-section" id="hub-selector" aria-labelledby="hub-selector-title">
-  <div class="wrap">
-    <header class="hub-section-head">
-      <div><h2 id="hub-selector-title">Explore the research</h2><p>Choose a project. Drag the model or rotate it with the arrow keys.</p></div>
-      <button class="hub-motion" type="button" data-hub-pause aria-pressed="false" hidden>Pause motion</button>
-    </header>
-    <div class="hub-console" data-hub-stage>
+    <section class="hub-console" aria-label="Interactive research viewer" data-hub-stage>
       <nav aria-label="Select research project" class="hub-project-list">
-        <a href="#review-emotif" data-hub-choice="emotif" aria-current="true"><small>Neural engineering</small><strong>Emotif</strong><span aria-hidden="true">↗</span></a>
-        <a href="#review-coh" data-hub-choice="coh"><small>Computational biology</small><strong>City of Hope</strong><span aria-hidden="true">↗</span></a>
-        <a href="#review-swarm" data-hub-choice="swarm"><small>Medical robotics</small><strong>Robotic swarm</strong><span aria-hidden="true">↗</span></a>
+        <a href="#review-emotif" data-hub-choice="emotif" aria-current="true"><small>Neural engineering</small><strong>Emotif</strong></a>
+        <a href="#review-coh" data-hub-choice="coh"><small>Spatial biology</small><strong>City of Hope</strong></a>
+        <a href="#review-swarm" data-hub-choice="swarm"><small>Medical robotics</small><strong>Robotic swarm</strong></a>
       </nav>
-      <div class="hub-display">
-        <figure class="hub-viewport">
-          <canvas data-hub-canvas tabindex="0" aria-label="Rotatable schematic. Use the arrow keys to rotate." hidden></canvas>
-          <img class="hub-model-fallback" src="assets/evidence/emotif-scene.webp" alt="Emotif browser simulation" width="790" height="400">
-          <div class="hub-boot" role="status" hidden><span>Rendering project preview</span><i aria-hidden="true"></i></div>
+      <div class="hub-modes" role="group" aria-label="Viewer mode" hidden>
+        <button type="button" data-hub-mode="model" aria-pressed="true">Schematic</button>
+        <button type="button" data-hub-mode="evidence" aria-pressed="false">Source evidence</button>
+      </div>
+      <div class="hub-viewport">
+        <canvas data-hub-canvas tabindex="0" aria-label="Rotatable schematic. Use the arrow keys to rotate." hidden></canvas>
+        <img class="hub-model-fallback" src="assets/evidence/eeg-artifact-audit.webp" alt="Bar chart of balanced accuracy for the MUSE arousal artifact audit" width="1122" height="510">
+        <figure class="hub-evidence" data-hub-evidence hidden>
+          <a data-hub-zoom><img alt=""></a>
+          <figcaption><span data-hub-attribution></span><a data-hub-original>Open source</a></figcaption>
         </figure>
-        <div class="hub-readout">
-          <div aria-live="polite"><h3 data-hub-title>Emotif</h3><p data-hub-caption>Simulated EEG traces and the filter window.</p></div>
-          <a class="hub-primary" data-hub-link href="#review-emotif">Read the study <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hub-legend" data-hub-legend hidden>
+        <span>Tumor cell</span><span>CD8 T cell</span><span>Other cell</span>
+      </div>
+      <div class="hub-controls" hidden>
+        <div class="hub-slider">
+          <label for="hub-parameter" data-hub-parameter-label>Artifact strength</label>
+          <output for="hub-parameter" data-hub-value>35%</output>
+          <input id="hub-parameter" data-hub-parameter type="range" min="0" max="100" value="35">
+        </div>
+        <div class="hub-view-actions">
+          <button type="button" data-hub-reset>Reset view</button>
+          <button type="button" data-hub-pause aria-pressed="false" hidden>Pause motion</button>
         </div>
       </div>
-    </div>
+      <div class="hub-readout">
+        <div aria-live="polite"><h2 data-hub-title>Emotif</h2><p data-hub-caption>Drag or use the arrow keys to rotate. The EEG traces are simulated.</p></div>
+        <a class="hub-primary" data-hub-link href="#review-emotif">Read the study</a>
+      </div>
+    </section>
   </div>
 </section>
 <section class="review-section" id="research-evidence" aria-labelledby="research-evidence-title">
@@ -97,7 +105,7 @@
         <h3>Emotif</h3>
         <p>How much of what an EEG emotion decoder learns comes from the face? I designed the artifact audit, implemented the pipeline in Python and JavaScript, and tested it on participants excluded from training.</p>
         <dl class="evidence-stat"><div><dt>Decoder output explained by facial activity</dt><dd>29–36% → 6–9%</dd></div><div><dt>Held-out GAMEEMO participants</dt><dd>28</dd></div></dl>
-        <p class="evidence-note">These percentages come from a held-out dataset evaluation. The browser demo uses simulated EEG.</p>
+        <p class="evidence-note">These percentages come from the GAMEEMO leave-one-participant-out evaluation. The browser demo uses simulated EEG.</p>
         <ul class="review-links">
           <li><a href="research-dossier.html#e-emotif">Methods and figures</a></li>
           <li><a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/docs/RESULTS.md">Results notebook</a></li>
@@ -107,9 +115,9 @@
       </div>
       <figure class="evidence-figure">
         <a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/results/audit/fig_audit.png">
-          <img src="assets/evidence/eeg-artifact-audit.webp" width="1122" height="510" loading="lazy" alt="Emotif repository plot from the EEG artifact audit">
+          <img src="assets/evidence/eeg-artifact-audit.webp" width="1122" height="510" loading="lazy" alt="Bar chart of balanced accuracy for the MUSE arousal artifact audit">
         </a>
-        <figcaption>EEG artifact audit figure from the Emotif repository. Select to view the original.</figcaption>
+        <figcaption>MUSE arousal artifact audit from the Emotif repository. Select to view the original.</figcaption>
       </figure>
     </article>
     <div class="evidence-grid">
@@ -119,7 +127,7 @@
           <p class="review-kicker">Computational biology · Mentored</p>
           <h3>City of Hope</h3>
           <p>I reconstructed cells from Visium HD spatial data using my mentor’s nucleus segmentation and analyzed where CD8 T cells sat relative to tumor cells.</p>
-          <p class="evidence-note">Median distances were 14 μm in G2 and 37 μm in G3 in one tissue section. These observations generate hypotheses for further study.</p>
+          <p class="evidence-note">In one tissue section, the median distance from a CD8 T cell to its nearest tumor cell was 14 μm in G2 and 37 μm in G3. These observations generate hypotheses for further study.</p>
           <ul class="review-links"><li><a href="research-dossier.html#e-coh">Methods and figures</a></li><li><a href="research.html#e-coh">Research atlas</a></li></ul>
         </div>
       </article>
@@ -220,7 +228,7 @@
 <script src="assets/site.js?v=hub" defer></script>
 <script src="assets/ux.js" defer></script>
 <script src="assets/review.js?v=hub" defer></script>
-<script src="assets/hub.js" defer></script>
-<script src="assets/language.js?v=hub" defer></script>
+<script src="assets/hub.js?v=workbench" defer></script>
+<script src="assets/language.js?v=workbench" defer></script>
 </body>
 </html>

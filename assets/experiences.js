@@ -182,48 +182,6 @@
     dialog.addEventListener('close', () => { if (transition) transition.skipTransition(); trigger.focus({preventScroll:true}); });
   }
 
-  function liquidReveal(hero) {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || motion.matches) return;
-    const field = document.createElement('div');
-    field.className = 'liquid-reveal';
-    field.setAttribute('aria-hidden', 'true');
-    hero.prepend(field);
-
-    let x = 0, y = 0, tailX = 0, tailY = 0, goalX = 0, goalY = 0, frame = 0, active = false;
-    function tick() {
-      frame = 0;
-      if (!active || motion.matches) return;
-      x += (goalX - x) * .27;
-      y += (goalY - y) * .27;
-      tailX += (x - tailX) * .17;
-      tailY += (y - tailY) * .17;
-      field.style.setProperty('--head-x', x + 'px');
-      field.style.setProperty('--head-y', y + 'px');
-      field.style.setProperty('--tail-x', tailX + 'px');
-      field.style.setProperty('--tail-y', tailY + 'px');
-      field.style.setProperty('--reveal-width', Math.min(230, 155 + Math.hypot(x-tailX,y-tailY)*.7) + 'px');
-      if (Math.hypot(goalX - tailX, goalY - tailY) > .7) frame = requestAnimationFrame(tick);
-    }
-
-    hero.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || motion.matches) return;
-      const rect = hero.getBoundingClientRect();
-      goalX = event.clientX - rect.left;
-      goalY = event.clientY - rect.top;
-      if (!active) {
-        x = tailX = goalX;
-        y = tailY = goalY;
-        active = true;
-      }
-      if (!frame) frame = requestAnimationFrame(tick);
-      field.classList.add('is-visible');
-    });
-    hero.addEventListener('pointerleave', () => {
-      active = false;
-      field.classList.remove('is-visible');
-    });
-  }
-
   let host = document.querySelector('[data-robosub-experience]');
   if (!host && document.body.dataset.page === 'project' && new URLSearchParams(location.search).get('id') === 'robosub') {
     host = document.createElement('section');
@@ -237,5 +195,5 @@
   if (flythrough && site) mountFlythrough(flythrough);
 
   const hero = document.querySelector('.hero-home, .studio-hero');
-  if (hero) liquidReveal(hero);
+  if (hero && world) world.liquidReveal(hero);
 })();

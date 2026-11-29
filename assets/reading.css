@@ -168,3 +168,25 @@ main .signal-lens header p { line-height: 1.5; }
 .sound-toggle { border-color: var(--rule-strong); }
 @media (max-width: 760px) { body[data-page="home"] .hh-name { font-size: clamp(3.1rem, 13.8vw, 6rem); } }
 @media (max-width: 520px) { main .research-index a { padding-inline: 7px; } }
+
+/* Captions and labels may be longer in translation. Let their containers grow. */
+.ph figcaption .mono { white-space: normal; overflow-wrap: anywhere; }
+:is(.ph figcaption, .pf-pair figcaption, .vid figcaption, .lb-cap, .rs-meta, .ax-o) { overflow-wrap: anywhere; }
+.svc { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.foot a[href^="mailto:"] { overflow-wrap: anywhere; }
+.hero-index .review-entry { color: var(--band-ink); border-color: currentColor; font-weight: 650; }
+:lang(zh-Hans) .mono { font-family: var(--display); letter-spacing: normal; }
+@media (max-width: 600px) {
+  .studio-hero .studio-copy h1 { font-size: clamp(2.1rem, 10vw, 3.85rem); overflow-wrap: anywhere; }
+  .hub-tabs { flex-wrap: wrap; row-gap: 5px; }
+  .hub-tabs a { white-space: normal; }
+  .matrix th[scope="row"] { min-width: 135px; max-width: 150px; }
+  .matrix th[scope="row"] button { padding-inline: 8px; }
+  .ph figcaption .mono, .pf-pair figcaption .mono { font-size: .82rem; }
+}
+.motion-toggle[hidden] { display: none; }
+@media (max-width: 560px) {
+  .hero-research > .illus-note, .hero-research > .motion-toggle { position: relative; inset: auto; }
+  .hero-research > .illus-note { margin: 14px var(--gut) 8px; line-height: 1.35; }
+  .hero-research > .motion-toggle { margin-inline: var(--gut); }
+}

@@ -105,6 +105,7 @@
   next.addEventListener('click', () => scrollFrame(1));
   rail.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('resize', sync);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(rail);
   rail.addEventListener('keydown', event => {
     if (event.target !== rail) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

@@ -187,7 +187,7 @@ Each slot starts as a placeholder frame that names the photo that belongs there.
 | `drone-course-troy.jpg` | Drone course at Troy | yes | REC Foundation Aerial Drone page; gallery: Builds |
 | `ocsefhacks-prizes.jpg` | OCSEFHacks prizes | yes | Awards; gallery: Builds |
 | `ocsefhacks-team.jpg` | OCSEFHacks team | yes | Awards; gallery: Builds |
-| `ocsef-certificates.jpg` | OCSEF certificate | yes | Bioresorbable robotic swarm page; Awards; gallery: Research |
+| `ocsef-ryan.jpg` | OCSEF certificate | yes | Bioresorbable robotic swarm page; Awards; gallery: Research |
 | `robosub-auv-table.jpg` | AUV on the workbench | yes | RoboSub page; gallery: Builds |
 | `robosub-config.jpg` | Configuring the AUV | yes | RoboSub page; gallery: Builds |
 | `neurotendrils-booth-demo-2.jpg` | NeuroTendrils booth | yes | NeuroTendrils Suite page; gallery: Builds |

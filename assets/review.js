@@ -16,7 +16,7 @@
   const studies = [
     { title: 'Emotif · Neural engineering', href: '#review-emotif', photo: 'assets/evidence/emotif-scene.webp' },
     { title: 'City of Hope · Computational biology', href: '#review-coh', photo: 'assets/photos/thumbs/coh-immune-context.jpg' },
-    { title: 'Bioresorbable robotic swarm · Medical robotics', href: '#review-swarm', photo: 'assets/photos/thumbs/ocsef-certificates.jpg' }
+    { title: 'Bioresorbable robotic swarm · Medical robotics', href: '#review-swarm', photo: 'assets/photos/thumbs/ocsef-ryan.jpg' }
   ];
   canvas.hidden = false;
   const scene = world.flythrough(canvas, studies);
@@ -28,7 +28,6 @@
 
   let index = 0;
   let paused = false;
-  let drag = null;
 
   function go(i, immediate = paused || reducedMotion.matches) {
     index = Math.min(studies.length - 1, Math.max(0, i));
@@ -39,37 +38,7 @@
     controls.forEach((control, j) => control.setAttribute('aria-pressed', String(index === j)));
   }
 
-  function stop(event) {
-    if (!drag || drag.pointer !== event.pointerId) return;
-    const distance = (drag.start - event.clientX) / Math.max(1, canvas.clientWidth);
-    const momentum = paused || reducedMotion.matches || event.timeStamp - drag.time > 110 ? 0 : drag.velocity;
-    if (event.type === 'pointerup' && Math.abs(distance + momentum) >= .13) go(index + Math.sign(distance + momentum));
-    else go(index);
-    drag = null;
-  }
-
-  canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = { pointer: event.pointerId, start: event.clientX, last: event.clientX, time: event.timeStamp, velocity: 0 };
-    canvas.setPointerCapture(event.pointerId);
-    if (event.pointerType === 'mouse') canvas.focus({preventScroll:true});
-  });
-
-  canvas.addEventListener('pointermove', event => {
-    if (!drag || drag.pointer !== event.pointerId) return;
-    if (!paused && !reducedMotion.matches) {
-      const offset = (drag.start - event.clientX) / Math.max(1, canvas.clientWidth);
-      const target = Math.min(studies.length - .8, Math.max(-.2, index + offset * 1.7));
-      scene.go(target, true);
-      drag.velocity = Math.min(.13, Math.max(-.13, (drag.last - event.clientX) / Math.max(1, event.timeStamp - drag.time) * .085));
-    }
-    drag.last = event.clientX;
-    drag.time = event.timeStamp;
-  });
-
-  canvas.addEventListener('pointerup', stop);
-  canvas.addEventListener('pointercancel', stop);
-  canvas.addEventListener('lostpointercapture', event => { if (drag) stop(event); });
+  world.scrub(canvas, studies.length, () => scene, () => index, go, () => paused);
   canvas.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -82,6 +51,36 @@
     pause.setAttribute('aria-pressed', String(paused));
     scene.setMotion(!paused);
     go(index, true);
+  });
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !link.hash) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (target && target.matches('.lab-panel')) target.open = true;
+  });
+
+  if (typeof IntersectionObserver === 'function') {
+    const links = [...document.querySelectorAll('.review-nav a[href^="#"]')];
+    const sections = new Map(links.map(link => [document.getElementById(link.hash.slice(1)), link]));
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.find(entry => entry.isIntersecting);
+      if (!visible) return;
+      links.forEach(link => {
+        if (link === sections.get(visible.target)) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-18% 0px -62% 0px' });
+    sections.forEach((link, section) => { if (section) observer.observe(section); });
+  }
+
+  const recordings = [...document.querySelectorAll('.demo-recording')];
+  recordings.forEach(details => {
+    const video = details.querySelector('video');
+    details.addEventListener('toggle', () => { if (!details.open) video.pause(); });
+    video.addEventListener('play', () => recordings.forEach(other => {
+      if (other !== details) other.querySelector('video').pause();
+    }));
   });
 
   go(0, true);

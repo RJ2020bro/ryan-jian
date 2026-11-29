@@ -275,7 +275,8 @@
         ctx.fillStyle = '#0b1824';
         ctx.fillRect(-pw/2,-ph/2,pw,ph);
         if (image.complete && image.naturalWidth) {
-          const ratio = Math.max(pw/image.naturalWidth, ph/image.naturalHeight);
+          const fit = image.naturalHeight > image.naturalWidth ? Math.min : Math.max;
+          const ratio = fit(pw/image.naturalWidth, ph/image.naturalHeight);
           const iw = image.naturalWidth*ratio, ih = image.naturalHeight*ratio;
           ctx.beginPath(); ctx.rect(-pw/2,-ph/2,pw,ph); ctx.clip();
           ctx.drawImage(image, -iw/2,-ih/2,iw,ih);
@@ -356,5 +357,38 @@
     });
   }
 
-  window.PortfolioWorld = { assembly, flythrough, liquidReveal };
+  // Shared horizontal gestures keep the embedded preview and fullscreen tour in sync.
+  function scrub(canvas, length, view, selected, go, isPaused) {
+    let drag = null;
+    canvas.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || !view()) return;
+      drag = { pointer: event.pointerId, start: event.clientX, last: event.clientX, time: event.timeStamp, velocity: 0 };
+      canvas.setPointerCapture(event.pointerId);
+      if (event.pointerType === 'mouse') canvas.focus({preventScroll:true});
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!drag || drag.pointer !== event.pointerId) return;
+      if (!isPaused() && !reducedMotion.matches) {
+        const fraction = (drag.start - event.clientX) / Math.max(1, canvas.clientWidth);
+        view().go(clamp(selected() + fraction * 1.7, -.15, length - .85), true);
+        drag.velocity = clamp((drag.last - event.clientX) / Math.max(1, event.timeStamp - drag.time) * .085, -.13, .13);
+      }
+      drag.last = event.clientX;
+      drag.time = event.timeStamp;
+    });
+    function finish(event) {
+      if (!drag || drag.pointer !== event.pointerId) return;
+      const distance = (drag.start - event.clientX) / Math.max(1, canvas.clientWidth);
+      const momentum = isPaused() || reducedMotion.matches || event.timeStamp - drag.time > 110 ? 0 : drag.velocity;
+      const offset = distance + momentum;
+      drag = null;
+      const step = event.type === 'pointerup' && Math.abs(offset) >= .13 ? Math.sign(offset) : 0;
+      go(clamp(selected() + step, 0, length - 1));
+    }
+    canvas.addEventListener('pointerup', finish);
+    canvas.addEventListener('pointercancel', finish);
+    canvas.addEventListener('lostpointercapture', finish);
+  }
+
+  window.PortfolioWorld = { assembly, flythrough, liquidReveal, scrub };
 })();

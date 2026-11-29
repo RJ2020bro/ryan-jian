@@ -23,7 +23,7 @@
   if ('MutationObserver' in window) new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { watch(D); break; } }).observe(D.body, { childList: true, subtree: true });
 
   /* ---------- Tilt on photos (desktop only) ---------- */
-  var TILT = '.ph-open, .film-frame, .hh-portrait, .hab-portrait, .pd-hero.photo';
+  var TILT = '.film-frame, .pd-hero.photo';
   D.addEventListener('pointermove', function (e) {
     if (!fancy() || e.pointerType !== 'mouse') return;
     var el = e.target.closest && e.target.closest(TILT); if (!el || (el.closest('.film') && el.closest('.film').classList.contains('dragging'))) return;
@@ -36,7 +36,7 @@
   });
 
   /* ---------- Magnetic buttons ---------- */
-  var MAG = '.btn, .linkrow a, .sound-toggle, .launch-big .go, .to-top, .sec-head .more';
+  var MAG = '.launch-big .go';
   D.addEventListener('pointermove', function (e) {
     if (!fancy() || e.pointerType !== 'mouse') return;
     var el = e.target.closest && e.target.closest(MAG); if (!el) return;
@@ -48,7 +48,7 @@
   });
 
   /* ---------- Cursor ring ---------- */
-  if (fancy()) {
+  if (false && fancy()) {
     var ring = D.createElement('div'); ring.className = 'cursor'; ring.setAttribute('aria-hidden', 'true'); D.body.appendChild(ring);
     var cx = -100, cy = -100, rx = -100, ry = -100, live = false;
     D.addEventListener('pointermove', function (e) {

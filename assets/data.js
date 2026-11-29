@@ -20,7 +20,7 @@
     classOf: '2028',
     field: 'Bioengineering',
     email: 'ryan.huskyboy@gmail.com',
-    languages: ['English', 'Mandarin'],
+    languages: ['English', 'Mandarin', 'Taiwanese (limited working proficiency)'],
     updated: 'November 2026',
     links: [
       { label: 'GitHub', url: 'https://github.com/RJ2020bro' },
@@ -133,7 +133,11 @@
         'Built the Python analysis environment (Scanpy, TensorFlow, StarDist, bin2cell) and paired my mentor\'s StarDist nucleus segmentation with bin2cell to reconstruct cells.',
         'Ran pathology registration and reference annotation against the LuCA lung cell atlas, which filtered the data to about 172,750 cells.',
         'CD8 T cells sat a median of 14 micrometers from the nearest tumor cell in G2 tumor versus 37 micrometers in G3.',
-        'Traced a cross-platform cell-count mismatch to floating-point drift between operating systems, and flagged a likely signal-spillover artifact.'
+        'At a median of 70 UMIs per cell, exhaustion markers such as PDCD1 and CTLA4 cannot be measured per cell, so I moved that analysis to neighborhood-level pseudobulk.',
+        'Found 2,199 CD8 T cell candidates close to tumor, while most tumor cells had no CD8 cell nearby: focal, not broad, infiltration.',
+        'Traced a cross-platform cell-count mismatch to floating-point drift between operating systems.',
+        'Flagged a likely bin-spillover artifact (the tumor marker CEACAM5 enriched in myeloid cells near tumor) and designed a sensitivity test to separate it from real biology.',
+        'Ran everything on an 8 GB laptop. A manuscript is in preparation with my mentor.'
       ],
       numbers: ['202,312 cells', 'about 172,750 after filtering', 'median 70 UMIs', '14 µm vs 37 µm', '25 µm'],
       links: [], people: ['xiwei-wu'], featured: true },
@@ -200,13 +204,13 @@
       start: '2026-07', end: null, category: ['research', 'academics'], page: 'research',
       tags: ['synthetic biology', 'genetic circuits'],
       summary: 'In the July 2026 Stanford iGEM summer program, I co-wrote a research proposal applying genetic circuit design to a biomedical problem, alongside workshops on AI and synthetic biology with Stanford faculty.',
-      details: ['Heard iGEM co-founder Dr. Drew Endy (Stanford Bioengineering) speak as a guest speaker.'], numbers: [], links: [], people: [], featured: false },
+      details: ['Selected from more than 4,000 applicants.', 'Heard iGEM co-founder Dr. Drew Endy (Stanford Bioengineering) speak as a guest speaker.'], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aimi', title: 'Pneumonia detection and segmentation on chest X-rays', org: '{o:aimi}', role: 'Summer research intern, two-week virtual program',
       start: '2026-07', end: '2026-07', category: ['research'], page: 'research',
       tags: ['medical imaging', 'deep learning', 'ResNet-18', 'Faster R-CNN', 'MedSAM', 'bias audit'],
       summary: 'In Stanford AIMI\'s two-week virtual program (Session B, July 6–17, 2026), I worked on an 8-person team to build a pipeline that finds and outlines pneumonia on chest X-rays (ResNet-18, Faster R-CNN, MedSAM). We audited it for bias by age, sex, and imaging view and presented fixes to our mentors.',
-      details: ['Pipeline: ResNet-18 classification, Faster R-CNN detection, MedSAM segmentation.', 'Presented fixes to our mentors.'],
+      details: ['Pipeline: ResNet-18 classification with data augmentation, Faster R-CNN detection, MedSAM segmentation.', 'Designed a multimodal model pairing ResNet-50 image features with ClinicalBERT radiologist-report features, which raised validation accuracy.', 'Tested vision-language models for zero-shot classification using clinical prompt engineering.', 'Audited bias across age, sex, and imaging view; proposed threshold tuning, subgroup reporting, and hospital-specific fine-tuning, and presented to Stanford mentors and industry experts.'],
       numbers: ['8-person team'], links: [], people: [], featured: false },
 
     { id: 'leukemia', title: 'Leukemia blood smear classifier on NVIDIA Jetson', org: 'NVIDIA Deep Learning Institute project', role: 'Independent project',
@@ -245,14 +249,14 @@
       start: '2026', end: null, category: ['engineering', 'service'], project: 'bioship', page: 'projects',
       tags: ['education', 'three.js', 'Firebase', 'JavaScript', 'game', 'USABO', 'AP Biology'],
       summary: 'I created and designed a free 3D ocean-voyage study game for USABO and AP Biology and wrote all 1,225 original questions across 30 islands. It has 1v1 duels, ranked modes, and a live leaderboard, and is released as an installable web app.',
-      details: ['I created and designed the game and wrote all 1,225 questions, and coded it with Claude Code.'], numbers: ['1,225 questions', '30 islands', '10 seas'],
+      details: ['I created and designed the game and wrote all 1,225 questions, and coded it with Claude Code.', 'Built in three.js: 30 islands across 10 seas, with myth-based guardians, sea bosses, and 120 collectible loot pieces.', 'Easy, Medium, and Hard difficulty, Hardcore and Ranked modes, 1v1 duels by game code, and a Firebase leaderboard.', 'Questions come from per-topic shuffled decks with balanced answer lengths, so the longest option is never a giveaway.', 'Packaged as an installable web app, with Electron, Capacitor, and Steam builds.'], numbers: ['1,225 questions', '30 islands', '10 seas'],
       links: [{ label: 'Play BioShip', url: 'https://rj2020bro.github.io/bioship/' }, { label: 'Source on GitHub', url: 'https://github.com/RJ2020bro/bioship' }], people: [], featured: true },
 
     { id: 'robosub', title: 'RoboSub', org: '{o:robosub}', role: 'Software and build specialist',
       start: '2024-11', end: '2026-07', category: ['engineering'], project: 'robosub', page: 'projects',
       tags: ['computer vision', 'autonomy', 'underwater robotics', 'ZED 2i'],
-      summary: 'As software and build specialist, I programmed computer vision for a $40,000+ autonomous submarine and did build work on the vehicle. Our team was a semifinalist in 2025 and 2026, against teams from Stanford, UC Berkeley, Duke, and Cornell.',
-      details: [], numbers: ['$40,000+ vehicle', '2x semifinalist'], links: [], people: [], featured: true },
+      summary: 'As software and build specialist, I programmed computer vision for a $40,000+ autonomous submarine and did build work on the vehicle. Our team was a semifinalist in 2025 and 2026, against teams from Stanford, UCLA, UC Berkeley, Duke, Carnegie Mellon, Cornell, and IIT Bombay.',
+      details: ['Programmed computer vision with ZED 2i stereo cameras.', 'On the team from November 2024 to July 2026.'], numbers: ['$40,000+ vehicle', '2x semifinalist'], links: [], people: [], featured: true },
 
     { id: 'drone', title: 'REC Foundation Aerial Drone Competition', org: '{o:rec}', role: 'Drone programmer',
       start: '2024-10', end: '2026-05', category: ['engineering'], project: 'drone', page: 'projects',
@@ -410,8 +414,11 @@
       tags: ['web development', 'club', 'student studio', 'teaching'],
       summary: 'As president since Oct 2025, I turned TWEB (founded 2023) into a student web studio that builds paid sites for clubs, nonprofits, and local businesses. We signed 23 new clients in fall 2026, and I wrote the club\'s constitution and curriculum and teach weekly coding lessons.',
       details: [
-        'Built a digital archive for the Orange County High School Wrestling Association.',
-        'Wrote the club\'s constitution and curriculum, and teach weekly coding lessons.',
+        'Current builds: a flipbook digital archive of Orange County High School Wrestling Association history; The Science Club (thescienceclub.org); Roots and Roads, an OCSA club sharing immigrant stories; a local crystal and bracelet shop; and Troy\'s Key Club, Leo Club, Anime Club, Chinese Culture Club, VSA, Car Club, GeoGuessr Club, and Learning League.',
+        'Past sites: Troy Dermatology Club, A Friend in Me, and Act of Kindness.',
+        'Run as a studio: project teams build each commissioned site on a shared Firebase backend, and a Project Lead reviews all code before launch.',
+        'Wrote the club\'s constitution and officer system, a Foundations-to-Builder curriculum, and a levels-and-hours system that takes members from their first HTML page to Developer and Project Lead.',
+        'Teach weekly web development, coding, and AI lessons, and take members to hackathons.',
         'President since Oct 2025. The club was founded in 2023.',
         'Picked for the Troy Tech Fair and Food Fest every year since 2023, out of 125 clubs.',
         'Meets in Room 411 every other Thursday.',
@@ -440,6 +447,9 @@
       tags: ['STEM outreach', 'science bowls', 'mentoring'],
       summary: 'I co-founded The Science Club in Nov 2024 and, as COO, run weekly meetings for 500+ students in California and Washington. I organize the National Biology Bowl and National Astronomy Bowl and lead the Biomedical Engineering Group.',
       details: [
+        'Host weekly national meetings; raised engagement 15%.',
+        'Run regional rounds of the bowls in Seattle and Southern California.',
+        'Oversee the club\'s YouTube channel and member book publishing.',
         'Coach science fair research groups.',
         'Helped members publish books on Amazon and pitch the AI Life Guardian project to VCs.',
         'Gave a TEDx talk in Seattle through the club.'
@@ -516,7 +526,7 @@
 
     { id: 'ap-exams', title: 'AP exams', org: 'College Board', role: '',
       start: null, end: null, category: ['academics'], page: 'academics',
-      tags: ['AP'], summary: '5 in Computer Science A, Computer Science Principles, Precalculus, and World History: Modern. 4 in Music Theory.',
+      tags: ['AP'], summary: '5 in Computer Science A, Computer Science Principles, Precalculus, and World History: Modern.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'courses-2026', title: 'Junior-year courses', org: '{o:troy}', role: '',
@@ -887,8 +897,7 @@
       { exam: 'Computer Science A', score: 5 },
       { exam: 'Computer Science Principles', score: 5 },
       { exam: 'Precalculus', score: 5 },
-      { exam: 'World History: Modern', score: 5 },
-      { exam: 'Music Theory', score: 4 }
+      { exam: 'World History: Modern', score: 5 }
     ],
     current: ['AP Calculus BC', 'AP Physics 1', 'AP Biology', 'AP Chinese Language and Culture', 'AP U.S. History', 'A Level English Language', 'A Level Design and Technology'],
     honors: ['California Scholarship Federation', 'NVIDIA Jetson AI Specialist Certification (2024)'],
@@ -1258,7 +1267,7 @@
        group    gallery filter, one id or a list; entry: entry id for the date */
   var videos = [
     { id: 'barum', w: 540, h: 960,  src: 'assets/video/barum-performance.mp4', poster: 'assets/video/barum-performance-poster.jpg',
-      title: 'Barum Music Foundation competition, 2026', caption: 'Performing on a Steinway at the Barum Music Foundation competition, where I placed 2nd in 2026.',
+      title: 'Barum Music Foundation competition, 2026', caption: 'Performing on a Steinway at the Barum Music Foundation competition, 2026.',
       alt: 'Ryan performing on a Steinway grand piano at the Barum Music Foundation competition', duration: '1:57', group: ['music', 'fun'], entry: 'aw-barum' },
     { id: 'soccer-night', w: 406, h: 720,  src: 'assets/video/fun-soccer-night.mp4', poster: 'assets/video/fun-soccer-night-poster.jpg',
       title: 'Soccer at dusk', caption: 'Soccer for fun at dusk.', alt: 'Playing soccer at dusk on a lit field', duration: '0:30', group: 'fun' },

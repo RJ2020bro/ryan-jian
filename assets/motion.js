@@ -270,16 +270,20 @@
 /* In-page section navigation: highlight the section in view. */
 (function () {
   'use strict';
-  var nav = document.querySelector('.v3-subnav'); if (!nav || !('IntersectionObserver' in window)) return;
+  var nav = document.querySelector('.v3-subnav'); if (!nav) return;
   var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
-  var secs = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }).filter(Boolean);
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { if (a.hash === '#' + e.target.id) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  secs.forEach(function (s) { io.observe(s); });
+  var secs = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  var cur = -1, queued = false;
+  function update() {
+    queued = false;
+    var y = window.innerHeight * .35, k = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) k = i; });
+    if (k === cur) return; cur = k;
+    links.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (k > -1) nav.querySelector('.wrap').scrollTo({ left: links[k].offsetLeft - 20 });
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('load', update); update();
 })();
 
 /* Expandable long lists, such as the full record. */

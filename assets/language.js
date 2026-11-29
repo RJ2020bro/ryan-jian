@@ -6,7 +6,9 @@
   if (!toggle || typeof fetch !== 'function') return;
 
   const locale = 'zh-Hans';
-  const source = new URL('zh-Hans.json', document.currentScript.src);
+  const script = new URL(document.currentScript.src);
+  const source = new URL('zh-Hans.json', script);
+  source.search = script.search;
   const skipped = '[translate="no"], script, style, code, kbd, textarea, .brand, .key .kl';
   const attributes = ['alt', 'aria-label', 'placeholder', 'title'];
   const originals = new WeakMap();

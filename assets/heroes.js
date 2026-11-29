@@ -65,8 +65,9 @@
     else swapRun(true);
 
     var box = $('#hh-trace'), cv = box && $('canvas', box); if (!cv || !cv.getContext) return;
-    var g = canvasSize(cv), now = 4, fx = g.W * .62, target = fx, lastMove = -9, SPAN = 5;
-    var INK = 'rgba(242,234,228,.5)', PINK = '#e8457c';
+    var g = canvasSize(cv), now = 4, fx = g.W * .62, target = fx, SPAN = 5;
+    var INK = 'rgba(242,234,228,.55)', SIGNAL = '#d9f88d';
+    var filter = $('#signal-position'), userPositioned = false;
     function brain(t) { return .55 * Math.sin(2 * Math.PI * 10.2 * t) * (.65 + .35 * Math.sin(2 * Math.PI * .31 * t)) + .25 * Math.sin(2 * Math.PI * 4.3 * t + 1.1); }
     function junk(t) {
       var line = .32 * Math.sin(2 * Math.PI * 60 * t), jitter = 1.1 * vnoise(t * 90) + .5 * vnoise(t * 23 + 7);
@@ -77,8 +78,8 @@
     function draw() {
       var W = g.W, Hh = g.H, c = g.ctx, mid = Hh * .55, amp = Hh * .16, bw = clamp(W * .17, 130, 260);
       c.clearRect(0, 0, W, Hh);
-      c.fillStyle = 'rgba(232,69,124,.09)'; c.fillRect(fx - bw / 2, 0, bw, Hh);
-      c.strokeStyle = 'rgba(232,69,124,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(fx - bw / 2 + .5, 0); c.lineTo(fx - bw / 2 + .5, Hh); c.moveTo(fx + bw / 2 - .5, 0); c.lineTo(fx + bw / 2 - .5, Hh); c.stroke();
+      c.fillStyle = 'rgba(217,248,141,.12)'; c.fillRect(fx - bw / 2, 0, bw, Hh);
+      c.strokeStyle = 'rgba(217,248,141,.65)'; c.lineWidth = 1; c.beginPath(); c.moveTo(fx - bw / 2 + .5, 0); c.lineTo(fx - bw / 2 + .5, Hh); c.moveTo(fx + bw / 2 - .5, 0); c.lineTo(fx + bw / 2 - .5, Hh); c.stroke();
       c.fillStyle = 'rgba(242,234,228,.75)'; c.font = '500 12px ' + getComputedStyle(D.body).getPropertyValue('--display');
       c.fillText('Filter', fx - bw / 2 + 8, 16);
       var ys = [];
@@ -88,19 +89,33 @@
       }
       function path() { c.beginPath(); for (var i = 0; i < ys.length; i++) { var X = i * 1.5; if (i) c.lineTo(X, ys[i]); else c.moveTo(X, ys[i]); } }
       c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 1.3; path(); c.stroke();
-      c.save(); c.beginPath(); c.rect(fx - bw / 2, 0, bw, Hh); c.clip(); c.strokeStyle = PINK; c.lineWidth = 2.2; path(); c.stroke(); c.restore();
+      c.save(); c.beginPath(); c.rect(fx - bw / 2, 0, bw, Hh); c.clip(); c.strokeStyle = SIGNAL; c.lineWidth = 2.2; path(); c.stroke(); c.restore();
     }
-    var L = loop(box, function (dt, ts) {
+    var L = loop(box, function (dt) {
       now += dt;
-      if (ts / 1000 - lastMove > 3) target = g.W * (.5 + .38 * Math.sin(now * .35));
+      if (!userPositioned) target = g.W * (.5 + .30 * Math.sin(now * .35));
       fx += (target - fx) * Math.min(1, dt * 7);
       draw();
     });
-    function point(e) { var r = cv.getBoundingClientRect(); target = clamp(e.clientX - r.left, 0, r.width); lastMove = performance.now() / 1000; if (!L.running()) { fx = target; draw(); } }
-    hero.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') point(e); });
+    function position(percent) {
+      userPositioned = true;
+      if (filter) filter.value = percent;
+      target = g.W * percent / 100;
+      if (!L.running()) { fx = target; draw(); }
+    }
+    function point(e) {
+      var r = cv.getBoundingClientRect();
+      position(clamp(Math.round(100 * (e.clientX - r.left) / r.width), 0, 100));
+    }
+    if (filter) filter.addEventListener('input', function () { position(+filter.value); });
     box.addEventListener('pointerdown', point);
-    box.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') point(e); });
-    window.addEventListener('resize', function () { g = canvasSize(cv); draw(); });
+    box.addEventListener('pointermove', point);
+    window.addEventListener('resize', function () {
+      var relative = g.W ? target / g.W : .62;
+      g = canvasSize(cv);
+      fx = target = g.W * relative;
+      draw();
+    });
     motionButton(hero, [function (p) { L.pause(p); swapRun(!p); }]);
     draw();
   };
@@ -109,7 +124,10 @@
   H.research = function () {
     var hero = $('.hero-research'); if (!hero) return;
     var idx = $('#hr-index');
-    if (idx) idx.innerHTML = RJ.research.map(function (s, i) {
+    var studies = D.body.hasAttribute('data-dossier') ? RJ.research.filter(function (s) {
+      return ['emotif', 'coh', 'swarm'].indexOf(s.id) > -1;
+    }) : RJ.research;
+    if (idx) idx.innerHTML = studies.map(function (s, i) {
       return '<li><a href="#e-' + s.id + '" data-k="' + i + '"><span>' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(s.short) + '<small>' + esc(s.field) + '</small></a></li>';
     }).join('');
     var cv = $('canvas.cells', hero); if (!cv || !cv.getContext) return;
@@ -155,45 +173,10 @@
     draw();
   };
 
-  /* ---------------- Projects: a draggable film strip of real covers ---------------- */
-  var COVERS = [['robosub', 'robosub-2025-auv.jpg'], ['neurotendrils', 'neurotendrils-arm.jpg'], ['nss', 'nss-ad-astra-logo.jpg', 1], ['bioship', 'bioship-gameplay.jpg'], ['drone', 'drone-nationals-2025.jpg'], ['emotif', 'emotif-world.jpg']];
-  function dragScroll(el) {
-    var down = false, moved = false, x0 = 0, s0 = 0, vx = 0, lx = 0, lt = 0, raf = 0;
-    el.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = false; x0 = lx = e.clientX; s0 = el.scrollLeft; lt = performance.now(); vx = 0; cancelAnimationFrame(raf);
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (!down) return; var dx = e.clientX - x0;
-      if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('dragging'); }
-      if (moved) { el.scrollLeft = s0 - dx; var t = performance.now(); vx = (e.clientX - lx) / Math.max(1, t - lt) * 16; lx = e.clientX; lt = t; }
-    });
-    window.addEventListener('pointerup', function () {
-      if (!down) return; down = false;
-      setTimeout(function () { el.classList.remove('dragging'); }, 0);
-      if (moved && !RM.matches) (function glide() { if (Math.abs(vx) < .4) return; el.scrollLeft -= vx; vx *= .93; raf = requestAnimationFrame(glide); })();
-    });
-    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    el.addEventListener('keydown', function (e) {
-      if (e.target !== el) return; var w = (el.querySelector('li') || {}).offsetWidth || 300;
-      if (e.key === 'ArrowRight') { e.preventDefault(); el.scrollBy({ left: w, behavior: RM.matches ? 'auto' : 'smooth' }); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); el.scrollBy({ left: -w, behavior: RM.matches ? 'auto' : 'smooth' }); }
-    });
-  }
-  H.projects = function () {
-    var tr = $('#film-track'); if (!tr) return;
-    tr.innerHTML = COVERS.map(function (c, i) {
-      var p = S.projById(c[0]), sl = slot(c[1]) || {}; if (!p) return '';
-      return '<li><a class="film-frame" href="project.html?id=' + p.id + '"><img src="' + PH + c[1] + '" alt="' + esc(sl.alt || p.title) + '"' + (c[2] ? ' class="contain"' : '') + ' width="600" height="800" decoding="async"' + (i > 2 ? ' loading="lazy"' : '') + ' draggable="false"><span class="film-cap"><b>' + esc(p.title) + '</b><span>' + esc(p.kicker.split(' · ')[0]) + '</span></span></a></li>';
-    }).join('');
-    dragScroll($('#film'));
-    previews();
-  };
   /* Hover preview: the project's video (muted) or photo fades over the schematic. */
   var PREVIEW = { robosub: 'robosub-2025-auv.jpg', neurotendrils: 'neurotendrils-arm.jpg', nss: 'nss-ad-astra-logo.jpg', bioship: 'bioship-gameplay.jpg', drone: 'drone-nationals-2025.jpg', emotif: 'emotif-world.jpg' };
   function previews() {
-    $$('a.ptile, .builds > a').forEach(function (a) {
+    $$('.builds > a').forEach(function (a) {
       var m = /id=([\w-]+)/.exec(a.getAttribute('href') || ''); if (!m) return;
       var id = m[1], art = $('.art, .build-art', a); if (!art || $('.art-ph', art)) return;
       var vid = (RJ.videos || []).filter(function (v) { return v.project === id; })[0];
@@ -238,7 +221,7 @@
     box.innerHTML = '<div class="bc-bars" aria-hidden="true">' + act.map(function (v, i) { return '<i' + (pink[i] ? ' class="p"' : '') + ' style="height:' + Math.max(3, Math.round(v / max * 100)) + '%"></i>'; }).join('') + '<span class="bc-handle"></span></div>' +
       '<div class="bc-years" role="group" aria-label="Filter by year" style="grid-template-columns:' + years.map(function (y) { var s = span(y); return (s[1] - s[0] + 1) + 'fr'; }).join(' ') + '">' +
       years.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + '</button>'; }).join('') + '</div>' +
-      '<p class="bc-note">Each bar is a month; its height is how many things were going on. Pink months include research or an award. Select or drag across a year to filter.</p>';
+      '<p class="bc-note">Each bar represents a month. Highlighted months include research or an award. Select a year to filter.</p>';
     var bars = $$('.bc-bars i', box), handle = $('.bc-handle', box), btns = $$('.bc-years button', box);
     function paint() {
       var y = +sel.value || 0;
@@ -553,5 +536,6 @@
   try {
     if (H[PAGE]) H[PAGE]();
     if (PAGE === 'home') H.home2();
+    if (PAGE === 'dashboard') H.archive();
   } catch (err) { if (window.console) console.error(err); }
 })();

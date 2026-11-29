@@ -9,11 +9,10 @@
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/refinement.css">
+<link rel="stylesheet" href="assets/portfolio-design.css">
 </head>
 <body data-page="projects">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,16 +41,43 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="band hero-projects">
-  <div class="wrap"><p class="kicker">Projects · case studies</p><h1>Things I <em>built</em></h1><p class="lede">Software, robots, hardware, and a space settlement. Each tile opens a case study with the problem, my part, the results, and an interactive figure.</p><p class="pj-port"><a class="btn line" href="portfolio.html">See them all as one maker portfolio &rarr;</a></p></div>
-  <div class="film" id="film" tabindex="0" role="region" aria-label="Project photos. Scrolls sideways; drag, swipe, or use the arrow keys."><ol class="film-track" id="film-track"></ol></div>
-  <div class="wrap"><p class="film-hint">Drag, swipe, or use the arrow keys.</p></div>
+<section class="band studio-hero">
+  <div class="wrap studio-intro">
+    <div class="studio-copy">
+      <p class="kicker">Engineering, software &amp; hardware</p>
+      <h1>Things I <em>built.</em></h1>
+      <p class="lede">Projects from the workbench, the pool, and the lab. Browse the photographs, then open a case study to see what I made and how it worked.</p>
+      <div class="studio-actions">
+        <a class="btn" href="#studio-roll">Explore the photo roll ↓</a>
+        <a class="btn line" href="#case-studies">Case studies</a>
+        <a class="btn line" href="portfolio.html">Maker portfolio</a>
+      </div>
+    </div>
+    <figure class="studio-hero-photo">
+      <img src="assets/photos/robosub-2025-auv.jpg" alt="An underwater robot with its exposed frame and electronics" width="1200" height="1600" fetchpriority="high">
+      <figcaption><a href="project.html?id=robosub">RoboSub autonomous underwater vehicle <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+  </div>
 </section>
-<section class="sec"><div class="wrap"><div class="pgrid" id="pgrid"></div></div></section>
-<section class="sec" aria-labelledby="h-workbench" data-gallery-sec><div class="wrap">
-  <header class="sec-head"><div><h2 id="h-workbench">Hardware and technical visits</h2></div></header>
-  <div data-gallery="group:workbench" data-label="Hardware and technical visits"></div>
-</div></section>
+<section class="sec studio-roll" id="studio-roll" aria-labelledby="studio-roll-heading">
+  <div class="wrap">
+    <header class="studio-section-head">
+      <div><h2 id="studio-roll-heading">The photo <em>roll.</em></h2><p>Drag or swipe the roll. Open any frame for the full photograph.</p></div>
+      <button class="btn line" type="button" id="open-orbit" hidden>Open 3D viewer <span aria-hidden="true">◎</span></button>
+    </header>
+    <div id="studio-viewer"></div>
+    <noscript><p><a href="gallery.html">Browse the gallery</a></p></noscript>
+  </div>
+</section>
+<section class="sec studio-case-section" id="case-studies" aria-labelledby="studio-case-heading">
+  <div class="wrap">
+    <header class="studio-section-head">
+      <div><h2 id="studio-case-heading">Case <em>studies.</em></h2><p>The problem, my part, and what each build did.</p></div>
+      <a class="btn line" href="launch.html">Try the live projects →</a>
+    </header>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -104,5 +130,6 @@
 <script src="assets/heroes.js" defer></script>
 <script src="assets/ux.js" defer></script>
 <script src="assets/refinement.js" defer></script>
+<script src="assets/studio.js" defer></script>
 </body>
 </html>

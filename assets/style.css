@@ -1,6 +1,6 @@
 /* =====================================================================
    Ryan Jian: site styles, v3.
-   Type: Bricolage Grotesque (display and interface) + Newsreader (reading).
+   Type: Space Grotesk for display, Source Sans 3 for reading, Instrument Serif for emphasis.
    Palette: ink, paper, blush, one signature pink, deep plum for depth.
    Light paper is the default reading theme; hero bands are always ink.
    ===================================================================== */
@@ -48,8 +48,8 @@
 
 /* ---------- Type and spacing tokens ---------- */
 :root {
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --text: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --display: "Space Grotesk", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  --text: "Source Sans 3", "DejaVu Sans", system-ui, sans-serif;
   --sans: var(--display);
   --serif: var(--display);  /* figures.js uses --serif for figure numerals */
   --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -108,7 +108,7 @@ a { color: inherit; text-decoration: none;
 a:hover, a:focus-visible { background-size: 100% 2px, 100% 1px; }
 .band a { background-image: linear-gradient(var(--pink), var(--pink)), linear-gradient(var(--band-ink-2), var(--band-ink-2)); }
 /* Block links and controls opt out of the underline */
-.btn, .brand, .nav a, .ptile, .builds > a, .film-frame, .rs-toc a, .now-list a.go, .pd-nav a, .lc-more, .skip, .tl-lab, .tl-undated a, .matrix thead th a, .pal-list a, .hr-index a, .shelf a, .hl-org, .ab-links a, .tw-pin, .map-pin, .foot a, .sec-head .more, .cl-link, .sec-mini a, .linkrow a, .launch-big a {
+.btn, .brand, .nav a, .builds > a, .rs-toc a, .now-list a.go, .pd-nav a, .lc-more, .skip, .tl-lab, .tl-undated a, .matrix thead th a, .pal-list a, .hr-index a, .shelf a, .hl-org, .ab-links a, .tw-pin, .map-pin, .foot a, .sec-head .more, .cl-link, .sec-mini a, .linkrow a, .launch-big a {
   background-image: none; padding-bottom: 0;
 }
 
@@ -295,9 +295,9 @@ a:hover, a:focus-visible { background-size: 100% 2px, 100% 1px; }
 /* Hover preview on project cards (photo or muted video over the schematic) */
 .art-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s var(--ease), transform .8s var(--ease); transform: scale(1.04); pointer-events: none; }
 .art-ph.contain { object-fit: contain; background: #fff; }
-.ptile:hover .art-ph, .ptile:focus-visible .art-ph, .builds > a:hover .art-ph, .builds > a:focus-visible .art-ph { opacity: 1; transform: none; }
+.builds > a:hover .art-ph, .builds > a:focus-visible .art-ph { opacity: 1; transform: none; }
 .art-tag { position: absolute; left: 10px; bottom: 10px; z-index: 2; font: 550 .8rem/1 var(--display); background: var(--band); color: var(--band-ink); padding: 6px 9px; border-radius: 999px; opacity: 0; transition: opacity .3s; }
-.ptile:hover .art-tag, .ptile:focus-visible .art-tag, .builds > a:hover .art-tag, .builds > a:focus-visible .art-tag { opacity: 1; }
+.builds > a:hover .art-tag, .builds > a:focus-visible .art-tag { opacity: 1; }
 
 /* ---------- Awards strip (home) ---------- */
 .strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px; }
@@ -468,45 +468,6 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 .rs-pubs b { font-family: var(--display); font-weight: 650; }
 @media (max-width: 1000px) { .rs-layout { grid-template-columns: 1fr; } .rs-toc { position: static; max-height: none; } .rs-toc ol { display: flex; flex-wrap: wrap; gap: 6px; } .rs-toc li a { border: 1px solid var(--rule-strong); border-radius: 999px; padding: 7px 12px; display: inline-flex; gap: 6px; } .rs-toc li a.on { border-color: var(--pink); } }
 @media (max-width: 760px) { .rs-cols, .rs-status, .rs-figs { grid-template-columns: 1fr; } .rs-pubs li { grid-template-columns: 1fr; } }
-
-/* ---------- Projects: film strip hero ---------- */
-.hero-projects { padding: clamp(52px, 8vw, 104px) 0 clamp(40px, 5vw, 64px); }
-.hero-projects .wrap { position: relative; z-index: 2; }
-.film { position: relative; z-index: 2; margin-top: clamp(36px, 5vw, 64px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; padding: 0 var(--gut); scroll-padding: 0 var(--gut); overscroll-behavior-x: contain; }
-.film::-webkit-scrollbar { display: none; }
-.film.dragging { cursor: grabbing; }
-.film.dragging .film-frame { pointer-events: none; }
-.film-track { list-style: none; display: flex; gap: 0; width: max-content; background: #050405; padding: 30px 0; position: relative; border-radius: 4px; }
-.film-track::before, .film-track::after { content: ""; position: absolute; left: 0; right: 0; height: 12px;
-  background: radial-gradient(closest-side, transparent 0) ; background-image: linear-gradient(90deg, transparent 8px, #050405 8px); }
-.film-track::before { top: 9px; background: repeating-linear-gradient(90deg, #2b2229 0 14px, transparent 14px 30px); border-radius: 2px; height: 11px; }
-.film-track::after { bottom: 9px; background: repeating-linear-gradient(90deg, #2b2229 0 14px, transparent 14px 30px); border-radius: 2px; height: 11px; }
-.film-track li { padding: 0 9px; }
-.film-frame { display: block; position: relative; width: clamp(210px, 21vw, 300px); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; color: var(--band-ink); background: #1d171c; }
-.film-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease), filter .4s; filter: saturate(.85); -webkit-user-drag: none; user-select: none; }
-.film-frame img.contain { object-fit: contain; background: #fff; padding: 12%; }
-.film-frame:hover img, .film-frame:focus-visible img { transform: scale(1.04); filter: none; }
-.film-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 16px; background: linear-gradient(transparent, rgba(5,4,5,.88)); display: grid; gap: 4px; }
-.film-cap b { font: 680 1.35rem/1.05 var(--display); letter-spacing: -.02em; }
-.film-cap span { font: 450 .9rem/1.3 var(--display); color: var(--band-ink-2); }
-.film-frame:focus-visible { outline-offset: -4px; }
-.film-hint { position: relative; z-index: 2; margin: 14px 0 0; font: 500 .9rem/1.2 var(--display); color: var(--band-ink-2); }
-
-.pgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) 28px; }
-.ptile { grid-column: span 4; display: flex; flex-direction: column; color: inherit; }
-.ptile.xl { grid-column: span 7; }
-.ptile.lg { grid-column: span 5; }
-.ptile:nth-child(3n+2) { margin-top: clamp(0px, 4vw, 56px); }
-.ptile .art { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); margin: 12px 0 18px; overflow: hidden; display: grid; place-items: center; order: -1; }
-.ptile.xl .art { aspect-ratio: 16 / 10; }
-.ptile .art svg { width: 100%; height: 100%; }
-.ptile h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -.03em; transition: color .2s; margin-top: 6px; }
-.ptile:hover h3 { color: var(--pink-ink); }
-.ptile > p:not(.meta) { color: var(--ink-2); margin: 10px 0 0; max-width: 34em; }
-.ptile .top { display: flex; justify-content: space-between; gap: 10px; order: -2; }
-.ptile .top .meta:first-child { display: none; }
-@media (max-width: 900px) { .ptile, .ptile.xl, .ptile.lg { grid-column: span 6; } .ptile:nth-child(3n+2) { margin-top: 0; } }
-@media (max-width: 620px) { .ptile, .ptile.xl, .ptile.lg { grid-column: 1 / -1; } }
 
 /* ---------- Project detail ---------- */
 .hero-project { padding: clamp(48px, 7vw, 96px) 0 clamp(44px, 6vw, 80px); }
@@ -1062,7 +1023,6 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
    An engineering-notebook page per project: a facts margin on the left,
    a pink margin rule, then Problem, What I built, How it works, Evidence.
    Calm by design: no reveals, wipes, tilt or cursor effects (data-calm). */
-.pj-port { margin: 26px 0 0; }
 @media (prefers-reduced-motion: no-preference) { html:has(body[data-page="portfolio"]) { scroll-behavior: smooth; } }
 .pf-head { padding: clamp(48px, 7vw, 96px) 0 clamp(44px, 5vw, 72px); border-bottom: 1px solid var(--rule); }
 .pf-head h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 680; line-height: .98; letter-spacing: -.035em; font-variation-settings: "wdth" 84; max-width: 13em; }

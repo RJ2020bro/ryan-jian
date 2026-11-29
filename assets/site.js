@@ -306,8 +306,11 @@
   R.research = function () {
     var available = window.RJ_THUMBS || {};
     var researchPhotos = photos().filter(function (ph) { return available[ph.file]; });
-    mount('rs-toc', '<ol>' + RJ.research.map(function (s, i) { return '<li><a href="#e-' + s.id + '" data-spy="' + s.id + '"><span>' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(s.short) + '</a></li>'; }).join('') + '<li><a href="#publications" data-spy="publications"><span>+</span>Papers and talks</a></li></ol>');
-    mount('rs-body', RJ.research.map(function (s, i) {
+    var dossier = D.body.hasAttribute('data-dossier');
+    var selected = ['emotif', 'coh', 'swarm'];
+    var studies = dossier ? RJ.research.filter(function (s) { return selected.indexOf(s.id) > -1; }) : RJ.research;
+    mount('rs-toc', '<ol>' + studies.map(function (s, i) { return '<li><a href="#e-' + s.id + '" data-spy="' + s.id + '"><span>' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(s.short) + (dossier ? '' : '<small>' + esc(s.field) + '</small>') + '</a></li>'; }).join('') + '<li><a href="#publications" data-spy="publications"><span>+</span>Papers and talks</a></li></ol>');
+    mount('rs-body', studies.map(function (s, i) {
       var e = byId(s.id), n = (i < 9 ? '0' : '') + (i + 1);
       var WIDE = ['emotif-pipeline', 'swarm-workflow', 'nss-systems', 'flexiv-rig', 'renata', 'aimi', 'leukemia', 'breathing', 'nt-arch', 'safety-gate', 'bioship-map', 'robosub', 'drone', 'tweb-flow'];
       var halves = s.figures.filter(function (f) { return WIDE.indexOf(f) < 0; });
@@ -319,18 +322,53 @@
         '<div class="rs-top rv"><span class="rs-n" aria-hidden="true">' + n + '</span><div><p class="meta">' + esc(s.field) + '</p><h2 id="h-' + s.id + '">' + esc(plain(e.title)) + '</h2>' +
         '<div class="rs-meta"><span class="mono">' + esc(when(e)) + '</span><span class="mono">' + rich(e.org) + '</span>' + statusPill(e.status) + (e.project && projById(e.project) ? '<a class="mono" href="project.html?id=' + e.project + '">Project page &rarr;</a>' : '') + '</div><p class="rs-sum">' + rich(e.summary) + '</p></div></div>' +
         '<p class="rs-q rv"><span class="sr-only">Question: </span>' + rich(s.question) + '</p>' +
-        (figs ? '<div class="rs-figs rv">' + figs + '</div>' : '') +
         '<div class="rs-cols rv">' + blk('Methods and my part', s.methods) + blk('Results', s.results) + '</div>' +
         '<div class="rs-status rv"><div><h4>Status</h4><p>' + rich(s.status) + (s.next ? ' ' + rich(s.next) : '') + '</p></div><div><h4>Collaborators</h4><p>' + rich(s.collaborators) + '</p></div><div><h4>Role</h4><p>' + rich(e.role) + '</p></div><div><h4>Tools</h4>' + tagsHtml(s.tools) + '</div></div>' +
-        (images.length ? '<div class="rs-photos">' + stripHtml(images, 'Photos and images for ' + plain(e.title)) + '</div>' : '') +
+        (figs ? '<div class="rs-evidence"><h3>Figures and demonstrations</h3><div class="rs-figs">' + figs + '</div></div>' : '') +
+        (images.length ? '<div class="rs-photos"><h3>Photographs and images</h3>' + stripHtml(images, 'Photos and images for ' + plain(e.title)) + '</div>' : '') +
         '</section>';
     }).join(''));
     var pubs = RJ.entries.filter(function (e) { return e.category.indexOf('publication') > -1 || e.category.indexOf('conference') > -1 || ['emotif-study', 'emotif-phase2', 'ocsef-2027'].indexOf(e.id) > -1; });
+    if (dossier) pubs = pubs.filter(function (e) {
+      return selected.indexOf(e.project) > -1 || ['pub-coh', 'pub-jshs'].indexOf(e.id) > -1;
+    });
     mount('rs-pubs', pubs.map(function (e) {
       return '<li id="e-' + e.id + '" class="rv"><span class="mono">' + esc(e.status || catLabel(e.category[0])) + '</span><div><b>' + esc(plain(e.title)) + '</b> <span class="muted">' + rich(e.org) + '</span><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></div></li>';
     }).join(''));
-    spy($$('.rs-toc a[data-spy]'), $$('.rs-sec, #publications'));
+    if (dossier) spy($$('.rs-toc a[data-spy]'), $$('.rs-sec, #publications'));
+    else researchIndex(studies);
   };
+  function researchIndex(studies) {
+    var publications = $('#publications');
+    var sections = $$('#rs-body .rs-sec').concat([publications]);
+    var links = $$('#rs-toc a');
+    var reader = $('#rs-body');
+    var pager = D.createElement('nav');
+    pager.className = 'research-pager';
+    pager.setAttribute('aria-label', 'Previous or next study');
+    publications.after(pager);
+
+    function update() {
+      var target = D.getElementById(location.hash.slice(1));
+      var active = target && target.closest('.rs-sec');
+      if (sections.indexOf(active) === -1) active = sections[0];
+
+      sections.forEach(function (section) { section.hidden = section !== active; });
+      reader.hidden = active === publications;
+      links.forEach(function (link) {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      var current = sections.indexOf(active);
+      pager.innerHTML = [current - 1, current + 1].map(function (i, direction) {
+        if (!sections[i]) return '<span></span>';
+        var label = studies[i] ? studies[i].short : 'Papers and talks';
+        return '<a href="#' + sections[i].id + '">' + (direction ? '' : '← ') + esc(label) + (direction ? ' →' : '') + '</a>';
+      }).join('');
+    }
+    window.addEventListener('hashchange', update);
+    update();
+  }
   function spy(links, secs) {
     if (!('IntersectionObserver' in window) || !links.length) return;
     var io = new IntersectionObserver(function (es) {
@@ -345,9 +383,20 @@
 
   /* ---------- Projects ---------- */
   R.projects = function () {
-    var sizes = ['xl', 'lg', '', '', '', 'lg', 'xl', '', '', ''];
-    mount('pgrid', RJ.projects.map(function (p, i) {
-      return '<a class="ptile rv ' + sizes[i % sizes.length] + '" href="project.html?id=' + p.id + '" style="--i:' + (i % 3) + '"><div class="top"><span class="meta">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="meta">' + esc(p.tools.slice(0, 3).join(' · ')) + '</span></div><div class="art" aria-hidden="true">' + (window.RJFig ? window.RJFig.art(p.id) : '') + '</div><p class="meta">' + esc(p.kicker) + '</p><h3>' + esc(p.title) + '</h3><p>' + rich(p.summary) + '</p></a>';
+    var covers = {
+      neurotendrils: 'neurotendrils-arm.jpg', emotif: 'emotif-world.jpg', bioship: 'bioship-gameplay.jpg',
+      breathing: 'space-spacecraft-illustration.jpg', swarm: 'ocsef-certificates.jpg', nss: 'nss-ad-astra-team.jpg',
+      robosub: 'robosub-2025-auv.jpg', drone: 'drone-course-obstacle-arches.jpg', tweb: 'tweb-club-fair.jpg'
+    };
+    var photoByFile = new Map(photos().map(function (ph) { return [ph.file, ph]; }));
+    mount('pgrid', RJ.projects.map(function (p) {
+      var cover = photoByFile.get(covers[p.id]);
+      var media = cover
+        ? '<img src="' + esc(thumbOf(cover.src)) + '" alt="' + esc(cover.alt) + '" loading="lazy" decoding="async">'
+        : '<div class="case-diagram" aria-hidden="true">' + (window.RJFig ? window.RJFig.art(p.id) : '') + '</div>';
+      return '<article class="case-card"><div class="case-media">' + media + '</div><div class="case-copy">' +
+        '<p class="meta">' + esc(p.kicker) + '</p><h3><a href="project.html?id=' + p.id + '">' + esc(p.title) + ' <span aria-hidden="true">↗</span></a></h3>' +
+        '<p>' + rich(p.summary) + '</p>' + tagsHtml(p.tools.slice(0, 3)) + '</div></article>';
     }).join(''));
   };
 
@@ -562,6 +611,17 @@
     list.addEventListener('pointerover', info); list.addEventListener('focusin', info);
     window.addEventListener('popstate', function () { read(); sync(); render(); });
     read(); sync(); render();
+  };
+
+  R.dashboard = function () {
+    var metrics = [
+      [RJ.entries.length, 'record entries'], [RJ.research.length, 'research studies'],
+      [RJ.projects.length, 'project case studies'], [RJ.entries.filter(function (e) { return e.category.indexOf('award') > -1; }).length, 'awards and recognitions']
+    ];
+    mount('record-stats', metrics.map(function (pair) {
+      return '<div><dt>' + esc(pair[1]) + '</dt><dd>' + esc(pair[0]) + '</dd></div>';
+    }).join(''));
+    R.archive();
   };
 
   /* ---------- Awards ---------- */

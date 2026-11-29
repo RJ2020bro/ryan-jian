@@ -23,10 +23,10 @@
   if ('MutationObserver' in window) new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { watch(D); break; } }).observe(D.body, { childList: true, subtree: true });
 
   /* ---------- Tilt on photos (desktop only) ---------- */
-  var TILT = '.film-frame, .pd-hero.photo';
+  var TILT = '.pd-hero.photo';
   D.addEventListener('pointermove', function (e) {
     if (!fancy() || e.pointerType !== 'mouse') return;
-    var el = e.target.closest && e.target.closest(TILT); if (!el || (el.closest('.film') && el.closest('.film').classList.contains('dragging'))) return;
+    var el = e.target.closest && e.target.closest(TILT); if (!el) return;
     var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     el.classList.add('tilt'); el.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
   });
@@ -54,7 +54,7 @@
     D.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') { ring.classList.remove('on'); return; }
       cx = e.clientX; cy = e.clientY; ring.classList.add('on');
-      var t = e.target.closest && e.target.closest('a, button, [role="slider"], summary, label, select, input, .pola, .film, .hh-trace, .bc-bars');
+      var t = e.target.closest && e.target.closest('a, button, [role="slider"], summary, label, select, input, .pola, .studio-window, .hh-trace, .bc-bars');
       ring.classList.toggle('big', !!t);
       if (!live) { live = true; requestAnimationFrame(follow); }
     });

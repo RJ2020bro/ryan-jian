@@ -78,7 +78,7 @@
     'neurotendrils':{ name: 'NeuroTendrils', note: '501(c)(3) nonprofit I founded in Mar 2025. Raised $20,000 for free, open BCI tools.' },
     'troy':         { name: 'Troy High School', note: 'Fullerton, California. Engineering Pathway, Class of 2028.' },
     'ocsef':        { name: 'Orange County Science and Engineering Fair', note: 'Biomedical Engineering Honorable Mention in 2026; competing again in 2027.' },
-    'aimi':         { name: 'Stanford AIMI', note: 'Two-week virtual summer research program, June 2026.' }
+    'aimi':         { name: 'Stanford AIMI', note: 'Two-week virtual summer research program, Session B, July 6–17, 2026.' }
   };
 
   /* -------------------------------------------------------------------
@@ -203,9 +203,9 @@
       details: ['Heard iGEM co-founder Dr. Drew Endy (Stanford Bioengineering) speak as a guest speaker.'], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aimi', title: 'Pneumonia detection and segmentation on chest X-rays', org: '{o:aimi}', role: 'Summer research intern, two-week virtual program',
-      start: '2026-06', end: null, category: ['research'], page: 'research',
+      start: '2026-07', end: '2026-07', category: ['research'], page: 'research',
       tags: ['medical imaging', 'deep learning', 'ResNet-18', 'Faster R-CNN', 'MedSAM', 'bias audit'],
-      summary: 'In Stanford AIMI\'s two-week virtual program (June 2026), I worked on an 8-person team to build a pipeline that finds and outlines pneumonia on chest X-rays (ResNet-18, Faster R-CNN, MedSAM). We audited it for bias by age, sex, and imaging view and presented fixes to our mentors.',
+      summary: 'In Stanford AIMI\'s two-week virtual program (Session B, July 6–17, 2026), I worked on an 8-person team to build a pipeline that finds and outlines pneumonia on chest X-rays (ResNet-18, Faster R-CNN, MedSAM). We audited it for bias by age, sex, and imaging view and presented fixes to our mentors.',
       details: ['Pipeline: ResNet-18 classification, Faster R-CNN detection, MedSAM segmentation.', 'Presented fixes to our mentors.'],
       numbers: ['8-person team'], links: [], people: [], featured: false },
 

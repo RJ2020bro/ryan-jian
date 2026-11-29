@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal record | Ryan Jian</title>
-<meta name="description" content="Ten research projects by Ryan Jian: EEG brain-computer interfaces, spatial transcriptomics, medical robotics, and more.">
+<meta name="description" content="Ryan Jian’s searchable résumé and timeline covering research, engineering, academics, leadership, music, and athletics.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/refinement.css">
+<link rel="stylesheet" href="assets/portfolio-design.css">
 </head>
-<body data-page="research" data-progress>
+<body data-page="dashboard" data-progress>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -41,7 +40,45 @@
     </div>
   </div>
 </header>
-<main id="main" tabindex="-1"><section class="sec"><div class="wrap"><p class="meta">Personal record / SoCal</p><h1>The <em>record.</em></h1><p class="lede">A searchable record of the things I study, build, perform and contribute to. Counts describe the archive, not my worth.</p><div id="record-dashboard"></div></div></section></main>
+<main id="main" tabindex="-1">
+<section class="band page-head record-hero">
+  <div class="wrap record-intro">
+    <div>
+      <p class="kicker">Troy High School · Engineering Pathway · Class of 2028</p>
+      <h1>The <em>record.</em></h1>
+      <p class="lede">Research, engineering, school, leadership, music, and athletics in one searchable record.</p>
+      <div class="studio-actions"><a class="btn" href="#record-browser">Browse the record ↓</a><a class="btn line" href="about.html#cv-section">Printable CV →</a></div>
+    </div>
+    <div class="record-summary">
+      <dl id="record-stats" aria-label="Record overview"></dl>
+      <h2>Activity by <em>year</em></h2>
+      <div id="barcode" class="barcode"></div>
+    </div>
+  </div>
+</section>
+<nav class="wrap record-paths" aria-label="Résumé sections">
+  <a href="academics.html"><strong>Academics &amp; skills</strong><span>Coursework, AP exams, and technical skills →</span></a>
+  <a href="awards.html"><strong>Awards</strong><span>Placements and recognition by field →</span></a>
+  <a href="leadership.html"><strong>Leadership &amp; service</strong><span>Organizations, teams, and outreach →</span></a>
+  <a href="music.html"><strong>Music</strong><span>Piano, performances, and repertoire →</span></a>
+</nav>
+<section id="record-browser" aria-labelledby="record-heading">
+  <div class="wrap record-browser-head"><h2 id="record-heading">Browse every <em>entry.</em></h2><p>Search by topic, collaborator, organization, or tool. Switch to Timeline to see what overlapped.</p></div>
+<div class="ax-bar" role="search">
+  <div class="wrap">
+    <div class="ax-row1">
+      <label class="ax-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Search the record</span><input id="ax-q" type="search" placeholder="Search titles, people, tools, places" autocomplete="off"></label>
+      <label class="sr-only" for="ax-year">Year</label><select id="ax-year" class="ax-sel"></select>
+      <label class="sr-only" for="ax-sort">Sort</label><select id="ax-sort" class="ax-sel"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select>
+      <div class="seg" id="ax-view" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="timeline" aria-pressed="false">Timeline</button></div>
+    </div>
+    <div class="ax-chips" id="ax-chips" role="group" aria-label="Categories, choose any"></div>
+    <div class="ax-row3"><p class="ax-count" id="ax-count" aria-live="polite"></p><div class="ax-actions"><button type="button" class="linkbtn" id="ax-link">Copy link to this view</button><button type="button" class="linkbtn" id="ax-clear">Clear filters</button></div></div>
+  </div>
+</div>
+<div class="wrap" style="padding-top:28px;padding-bottom:96px"><div id="ax-out"></div></div>
+</section>
+</main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">

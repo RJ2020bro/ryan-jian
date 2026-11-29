@@ -1206,7 +1206,7 @@
     { file: 'misc-dog-plush.jpg', label: 'Photo: dog with a plush', alt: 'A dog lying with a dragon plush toy', caption: 'My dog and the dragon plush.', group: 'fun' },
     { file: 'community-indoor-gathering.jpg', label: 'Photo: Group gathering', alt: 'A group posing together indoors', caption: 'Group gathering.', group: 'leadership' },
     { file: 'travel-architectural-model.jpg', label: 'Photo: Architectural display', alt: 'An architectural model seen from above', caption: 'Architectural display.', group: 'fun' },
-    { file: 'tech-aws-event-space.jpg', label: 'Photo: AWS event space', alt: 'Two people seated beneath a large AWS logo', caption: 'AWS event space.', group: ['builds', 'workbench'] },
+    { file: 'tech-aws-event-space.jpg', label: 'Photo: AWS event space', alt: 'Ryan seated beneath the illuminated AWS logo', caption: 'Under the AWS sign.', group: ['builds', 'workbench'] },
     { file: 'community-outdoor-gathering.jpg', label: 'Photo: Group outing', alt: 'A group posing in front of an arched entrance', caption: 'Group outing.', group: ['leadership', 'fun'] },
     { file: 'space-spacecraft-illustration.jpg', label: 'Image: The Breathing Ground', alt: 'A satellite above Earth alongside a painted figure and covered wagons', caption: 'Illustration for The Breathing Ground, our NASA Space Apps project.', group: ['builds', 'research'], project: 'breathing', entry: 'breathing' },
     { file: 'community-table-gathering.jpg', label: 'Photo: Around the table', alt: 'People gathered around a table, seen from above', caption: 'Around the table.', group: 'leadership' },

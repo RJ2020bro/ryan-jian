@@ -9,11 +9,10 @@
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/refinement.css">
+<link rel="stylesheet" href="assets/portfolio-design.css">
 </head>
 <body data-page="research" data-progress>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,19 +44,27 @@
 <section class="band page-head hero-research" data-hero-motion>
   <canvas class="cells" aria-hidden="true"></canvas>
   <div class="wrap hr-grid">
-    <div class="hr-copy"><p class="kicker">Research · 10 projects</p><h1>Research, <em>in full</em></h1><p class="lede"><span data-framing>Each project with its question, what I did, what I found, and where it stands.</span> Figures are interactive; anything marked illustration or schematic is a drawing, not data.</p></div>
-    <nav class="hr-index" aria-label="Research index"><ol id="hr-index"></ol></nav>
+    <div class="hr-copy">
+      <p class="kicker">Neural engineering · Computation · Robotics</p>
+      <h1>Research <em>atlas.</em></h1>
+      <p class="lede">Ten studies, with the question, my contribution, results, and the figures behind them.</p>
+      <div class="studio-actions"><a class="btn" href="#research-atlas">Browse the studies ↓</a><a class="btn line" href="research-dossier.html">Selected research dossier →</a></div>
+    </div>
+    <div class="research-feature">
+      <figure><img src="assets/photos/coh-domains.jpg" alt="Colored tissue domains across a lung tumor section" width="1600" height="1200" fetchpriority="high"><figcaption><a href="#e-coh">Tissue domains · City of Hope <span aria-hidden="true">↓</span></a></figcaption></figure>
+    </div>
   </div>
   <p class="illus-note">Illustration of cells clustering, not data</p>
   <button type="button" class="motion-toggle" data-motion aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><span>Pause motion</span></button>
 </section>
-<div class="wrap sec" style="padding-top:56px">
+<div class="wrap sec research-atlas" id="research-atlas">
+  <div class="studio-section-head"><div><h2>Research <em>studies.</em></h2><p>Choose a study to see its full write-up, figures, and photographs.</p></div></div>
   <div class="rs-layout">
-    <nav class="rs-toc" id="rs-toc" aria-label="Research projects"></nav>
+    <aside class="research-index"><h3>Study index</h3><nav id="rs-toc" aria-label="Research studies"></nav></aside>
     <div>
       <div id="rs-body"></div>
       <section class="rs-sec" id="publications" aria-labelledby="h-pubs">
-        <div class="rs-top"><span class="rs-n" aria-hidden="true">+</span><div><p class="meta">Papers, talks, and next steps</p><h2 id="h-pubs">On paper</h2><p class="muted" style="margin-top:12px">Nothing here is published yet. This is the honest status of each.</p></div></div>
+        <div class="rs-top"><span class="rs-n" aria-hidden="true">+</span><div><p class="meta">Research output</p><h2 id="h-pubs">Papers and talks</h2><p class="muted" style="margin-top:12px">Publication, presentation, and submission status for each item.</p></div></div>
         <ul class="rs-pubs" id="rs-pubs"></ul>
       </section>
     </div>

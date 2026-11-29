@@ -127,3 +127,10 @@ main p { line-height: 1.62; }
 :root[data-theme="dark"] .v3-now-list .go { color: #ff9cc2; }
 @media (max-width: 760px) { .v3-row3 { grid-template-columns: 1fr; } }
 .v3-now-list .go { justify-self: start; }
+.mu-pics, #mu-ph .mu-pics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.mu-pic { width: 180px; margin: 0; }
+.mu-pic figcaption { font-size: .78rem; line-height: 1.35; color: var(--ink-3); margin-top: 6px; }
+.mu-pic .ph-open { aspect-ratio: 4 / 3; }
+#mu-ph .mu-pic { width: 240px; }
+.v3-sub { font: 650 1.2rem/1.2 var(--display); margin: 40px 0 4px; }
+.mu-list > li > .mu-pics { grid-column: 2 / -1; margin-top: 4px; }

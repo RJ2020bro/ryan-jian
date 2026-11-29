@@ -683,6 +683,15 @@
     mount('mu-up', '<p class="meta">' + esc(up.status) + ' · ' + esc(when(up)) + '</p><p class="mu-piece">Rachmaninoff<br><em>Piano Concerto No. 2</em></p><p class="muted" style="margin:0">' + rich(up.summary) + '</p>');
     var perf = ['cbu', 'piano-teaching', 'iexplore-competition'].map(byId);
     mount('mu-perf', perf.map(function (e) { return '<li id="e-' + e.id + '" class="rv"><span class="meta">' + esc(when(e)) + '</span><b>' + esc(plain(e.title)) + '</b><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></li>'; }).join(''));
+    function pics(id) {
+      var l = photos().filter(function (p) { return p.type !== 'video' && p.entry === id; });
+      if (!l.length) return '';
+      var set = registerSet(l);
+      return '<div class="mu-pics">' + l.map(function (p, i) { return frame(p, i, set, 'mu-pic'); }).join('') + '</div>';
+    }
+    $$('#mu-comp > li[id], #mu-perf > li[id]').forEach(function (li) { li.insertAdjacentHTML('beforeend', pics(li.id.slice(2))); });
+    mount('mu-ph', pics('piano'));
+    ['#mu-comp', '#mu-perf', '#mu-ph'].forEach(function (s) { var el = $(s); if (el) loadFrames(el); });
   };
 
   /* ---------- Academics ---------- */

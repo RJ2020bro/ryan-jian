@@ -32,7 +32,7 @@
   }
   /* Wire a hero's "Pause motion" button to any number of loops. */
   function motionButton(hero, targets) {
-    var b = $('[data-motion]', hero); if (!b && hero.classList.contains('hero-home')) b = $('.signal-controls [data-motion]'); if (!b) return;
+    var b = $('[data-motion]', hero); if (!b && PAGE === 'home') b = $('.signal-controls [data-motion]'); if (!b) return;
     if (RM.matches) { b.hidden = true; return; }
     b.addEventListener('click', function () {
       var p = b.getAttribute('aria-pressed') !== 'true';
@@ -53,7 +53,7 @@
 
   /* ---------------- Home: word swap + EEG trace that cleans inside a filter band ---------------- */
   H.home = function () {
-    var hero = $('.hero-home'); if (!hero) return;
+    var hero = $('.review-hero, .hero-home'); if (!hero) return;
     var swap = $('.swap', hero), words = swap ? $$('span', swap) : [], wi = 0, swapT = 0;
     function step() {
       var cur = words[wi]; cur.classList.remove('on'); cur.classList.add('out');
@@ -65,7 +65,8 @@
     else swapRun(true);
 
     var box = $('#hh-trace'), cv = box && $('canvas', box); if (!cv || !cv.getContext) return;
-    var g = canvasSize(cv), now = 4, fx = g.W * .62, target = fx, SPAN = 5;
+    var g = canvasSize(cv); if (!g.ctx) return;
+    var now = 4, fx = g.W * .62, target = fx, SPAN = 5;
     var INK = 'rgba(242,234,228,.55)', SIGNAL = '#d9f88d';
     var filter = $('#signal-position'), userPositioned = false;
     function brain(t) { return .55 * Math.sin(2 * Math.PI * 10.2 * t) * (.65 + .35 * Math.sin(2 * Math.PI * .31 * t)) + .25 * Math.sin(2 * Math.PI * 4.3 * t + 1.1); }
@@ -105,11 +106,11 @@
     }
     function point(e) {
       var r = cv.getBoundingClientRect();
-      position(clamp(Math.round(100 * (e.clientX - r.left) / r.width), 0, 100));
+      if (r.width) position(clamp(Math.round(100 * (e.clientX - r.left) / r.width), 0, 100));
     }
     if (filter) filter.addEventListener('input', function () { position(+filter.value); });
     box.addEventListener('pointerdown', point);
-    box.addEventListener('pointermove', point);
+    box.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) point(e); });
     window.addEventListener('resize', function () {
       var relative = g.W ? target / g.W : .62;
       g = canvasSize(cv);
@@ -552,7 +553,7 @@
 
   try {
     if (H[PAGE]) H[PAGE]();
-    if (PAGE === 'home') H.home2();
+    if (PAGE === 'home') { H.home2(); H.music(); }
     if (PAGE === 'dashboard') H.archive();
   } catch (err) { if (window.console) console.error(err); }
 })();

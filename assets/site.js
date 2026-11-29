@@ -92,6 +92,11 @@
   var menuBtn = $('.menu-btn'), nav = $('.nav');
   if (menuBtn && nav) {
     menuBtn.addEventListener('click', function () { var o = !nav.classList.contains('open'); nav.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    nav.addEventListener('click', function (event) {
+      if (!event.target.closest('a[href]')) return;
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); } });
   }
 
@@ -179,7 +184,7 @@
 
   /* ---------------- Search palette ---------------- */
   var PAGES = [
-    ['RSI supplemental portfolio', 'rsi.html'],
+    ['Selected investigations', 'index.html#research-evidence'],
     ['Home', 'index.html'], ['Research', 'research.html'], ['Projects', 'projects.html'], ['Maker portfolio: every build as a case study', 'portfolio.html'],['Try it: live projects', 'launch.html'], ['Gallery: photos', 'gallery.html'], ['Life outside the lab', 'fun.html'], ['Everything: the archive', 'archive.html'],
     ['Awards', 'awards.html'], ['Leadership and service', 'leadership.html'], ['Music', 'music.html'], ['Academics and skills', 'academics.html'], ['About and CV', 'about.html']
   ];
@@ -260,13 +265,16 @@
 
   function jumpTo(id) {
     var el = D.getElementById(id); if (!el) return;
+    for (var panel = el.closest('details'); panel; panel = panel.parentElement.closest('details')) panel.open = true;
     var det = el.querySelector('details'); if (det) det.open = true;
     el.classList.add('in');
     el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     el.focus({ preventScroll: true });
   }
-  function hashJump() { if (location.hash.length > 1) { var id = decodeURIComponent(location.hash.slice(1)); setTimeout(function () { jumpTo(id); }, 60); } }
+  function hashJump() { if (location.hash.length > 1) { var id = decodeURIComponent(location.hash.slice(1)); if (D.body.hasAttribute('data-unified')) {
+    id = { selected: 'research-evidence', 'photo-story': 'studio-roll', 'world-title': 'review-record' }[id] || id;
+  } setTimeout(function () { jumpTo(id); }, 60); } }
   window.addEventListener('hashchange', hashJump);
 
   /* =====================================================================
@@ -391,7 +399,7 @@
   R.projects = function () {
     var covers = {
       neurotendrils: 'neurotendrils-arm.jpg', emotif: 'emotif-world.jpg', bioship: 'bioship-gameplay.jpg',
-      breathing: 'space-spacecraft-illustration.jpg', swarm: 'ocsef-certificates.jpg', nss: 'nss-ad-astra-team.jpg',
+      breathing: 'space-spacecraft-illustration.jpg', swarm: 'ocsef-ryan.jpg', nss: 'nss-ad-astra-team.jpg',
       robosub: 'robosub-2025-auv.jpg', drone: 'drone-course-obstacle-arches.jpg', tweb: 'tweb-club-fair.jpg'
     };
     var photoByFile = new Map(photos().map(function (ph) { return [ph.file, ph]; }));

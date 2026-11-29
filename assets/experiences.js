@@ -3,12 +3,11 @@
 
   const world = window.PortfolioWorld;
   const site = window.RJS;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const stages = [
-    { title: 'Emotif', photo: 'emotif-world.jpg', link: 'index.html#emotif-walkthrough',
+    { title: 'Emotif', photo: 'emotif-world.jpg', link: '#emotif-walkthrough',
       caption: 'Move a filter across simulated EEG, then see the measured results on held-out participants.' },
-    { title: 'RoboSub', photo: 'robosub-vehicle.jpg', link: 'projects.html#robosub-comparison',
+    { title: 'RoboSub', photo: 'robosub-vehicle.jpg', link: '#robosub-comparison',
       caption: 'Compare two real RoboSub builds and inspect the competition vehicle in 3D.' },
     { title: 'The Breathing Ground', photo: 'space-spacecraft-illustration.jpg', link: 'project.html?id=breathing',
       caption: 'See how our NASA Space Apps project separates seasonal ground movement from longer-term subsidence.' }
@@ -124,7 +123,7 @@
         <h2 id="flythrough-heading">Project flythrough</h2>
         <form method="dialog"><button class="btn line" type="submit">Close</button></form>
       </header>
-      <canvas aria-hidden="true"></canvas>
+      <canvas tabindex="0" aria-label="Project preview. Swipe or use the arrow keys to change projects."></canvas>
       <div class="flythrough-details">
         <div class="flythrough-copy" aria-live="polite">
           <p class="mono" data-flythrough-count></p><h3></h3><p data-flythrough-caption></p><a>Open project →</a>
@@ -139,14 +138,16 @@
     const detail = dialog.querySelector('.flythrough-copy');
     const prev = dialog.querySelector('[data-flythrough-prev]');
     const next = dialog.querySelector('[data-flythrough-next]');
-    let view, current = 0, transition;
+    const canvas = dialog.querySelector('canvas');
+    let view, current = 0;
 
     function paint(index) {
       const stage = stages[index];
       detail.querySelector('[data-flythrough-count]').textContent = `${index+1} / ${stages.length}`;
       detail.querySelector('h3').textContent = stage.title;
       detail.querySelector('[data-flythrough-caption]').textContent = stage.caption;
-      detail.querySelector('a').href = stage.link;
+      detail.querySelector('a').href = stage.link.startsWith('#') && !document.getElementById(stage.link.slice(1))
+        ? 'index.html' + stage.link : stage.link;
       prev.disabled = index === 0;
       next.disabled = index === stages.length - 1;
     }
@@ -155,13 +156,11 @@
       if (index < 0 || index >= stages.length) return;
       current = index;
       if (view) view.go(index);
-      if (!motion.matches && typeof document.startViewTransition === 'function') {
-        if (transition) transition.skipTransition();
-        transition = document.startViewTransition(() => paint(current));
-        transition.ready.catch(() => { /* rapid navigation may skip the animation */ });
-      } else paint(index);
+      // The canvas owns the transition; swapping the caption synchronously keeps rapid input predictable.
+      paint(index);
     }
 
+    world.scrub(canvas, stages.length, () => view, () => current, go, () => false);
     trigger.addEventListener('click', () => {
       dialog.showModal();
       if (!view) view = world.flythrough(dialog.querySelector('canvas'), stages.map(stage => ({
@@ -179,7 +178,7 @@
     });
     // Fragment links within the same page must leave the dialog before navigation.
     detail.querySelector('a').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { if (transition) transition.skipTransition(); trigger.focus({preventScroll:true}); });
+    dialog.addEventListener('close', () => trigger.focus({preventScroll:true}));
   }
 
   let host = document.querySelector('[data-robosub-experience]');

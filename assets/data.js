@@ -793,7 +793,7 @@
         stats: [['+1,600%', 'structural rigidity from the soybean oil core'], ['0.841 N', 'radial force against the vessel wall'], ['HM', 'Biomedical Engineering Honorable Mention, OCSEF 2026']],
         points: ['The SOFA digital twin was validated against the Stanford EchoNet-Dynamic dataset.'],
         links: [{ label: 'Research write-up', url: 'research.html#e-swarm', kind: 'page' }],
-        photos: ['ocsef-certificates.jpg', 'ocsef-stage.jpg', 'ocsef-medal.jpg', 'ocsef-group.jpg'], tools: P('swarm').tools },
+        photos: ['ocsef-ryan.jpg', 'ocsef-stage.jpg', 'ocsef-medal.jpg', 'ocsef-group.jpg'], tools: P('swarm').tools },
 
       { id: 'neurotendrils', short: 'NeuroTendrils Suite', kicker: 'Open BCI software and robotics', title: 'NeuroTendrils Suite',
         line: P('neurotendrils').summary, role: 'Founder and CEO', team: 'I lead the teams building the Suite', entry: 'neurotendrils',
@@ -1088,7 +1088,7 @@
     { file: 'drone-course-troy.jpg', label: 'Photo: drone course at Troy', alt: 'An REC Aerial Drone competition course set up in the Troy High gym', caption: 'An REC Aerial Drone course in the Troy High gym.', group: 'builds', project: 'drone', entry: 'drone' },
     { file: 'ocsefhacks-prizes.jpg', label: 'Photo: OCSEFHacks prizes', alt: 'The team at the OCSEF banner holding prize keyboards', caption: 'OCSEFHacks 2026 Grand Prize team.', group: ['builds', 'awards'], entry: 'ocsefhacks' },
     { file: 'ocsefhacks-team.jpg', label: 'Photo: OCSEFHacks team', alt: 'A team selfie at the OCSEFHacks venue', caption: 'OCSEFHacks 2026 Grand Prize team.', group: ['builds', 'awards'], entry: 'ocsefhacks' },
-    { file: 'ocsef-certificates.jpg', label: 'Photo: OCSEF certificate', alt: 'Ryan holding his OCSEF certificate and medal at the 71st annual OCSEF, March 2026', caption: 'My OCSEF 2026 certificate and medal.', group: ['research', 'awards'], project: 'swarm', entry: 'aw-ocsef' },
+    { file: 'ocsef-ryan.jpg', label: 'Photo: OCSEF certificate', alt: 'Ryan holding his OCSEF certificate and medal at the 71st annual OCSEF, March 2026', caption: 'My OCSEF 2026 certificate and medal.', group: ['research', 'awards'], project: 'swarm', entry: 'aw-ocsef' },
     { file: 'robosub-auv-table.jpg', label: 'Photo: AUV on the workbench', alt: 'The AUV on a workbench, showing the pressure hull, thrusters, and aluminum frame', caption: 'The AUV on the workbench: pressure hull, thrusters, and aluminum frame.', group: 'builds', project: 'robosub', entry: 'robosub' },
     { file: 'robosub-config.jpg', label: 'Photo: configuring the AUV', alt: 'Configuring the AUV control software on a laptop next to the vehicle', caption: 'Configuring the AUV\'s control software.', group: 'builds', project: 'robosub', entry: 'robosub' },
     { file: 'neurotendrils-booth-demo-2.jpg', label: 'Photo: NeuroTendrils booth', alt: 'A visitor at the NeuroTendrils booth at a community fair', caption: 'NeuroTendrils public demo booth at a community fair.', group: 'builds', project: 'neurotendrils', entry: 'neurotendrils' },

@@ -114,3 +114,22 @@ body[data-unified] .review-footer { border-top: 1px solid var(--rule); }
 .review-nav a[aria-current="location"] { color: var(--ink); background: var(--surface-2); }
 .project-flythrough { overscroll-behavior: contain; }
 .project-flythrough :is(a, button) { touch-action: manipulation; }
+
+/* The portfolio retains its portrait-led homepage and pink accent. */
+body[data-unified] { --review-accent: #ffa3ca; --review-link: #ffa3ca; --review-surface: #211825; }
+:root[data-theme="light"] body[data-unified] { --review-link: #8b2559; --review-surface: #f4ecf2; }
+body[data-unified] .hero-home {
+  --signal: #ffa3ca;
+  --pink: #ffa3ca;
+  --pink-ink: #ffa3ca;
+  background: radial-gradient(ellipse at 82% 32%, #432337, transparent 66%), #100c13;
+}
+:root[data-theme="light"] body[data-unified] .hero-home {
+  --signal: #8b2559;
+  --pink: #8b2559;
+  --pink-ink: #8b2559;
+  background: radial-gradient(ellipse at 82% 32%, #efcfdf, transparent 65%), #f6edf3;
+}
+body[data-unified] .hero-home .home-hub-link,
+.nav a.nav-project-hub { font-weight: 700; }
+body[data-unified] .hero-home .home-hub-link { border-color: var(--signal); }

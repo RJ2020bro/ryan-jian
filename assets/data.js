@@ -836,7 +836,7 @@
         figs: ['breathing'],
         stats: [['26', 'NISAR radar passes'], ['13', 'GPS stations used for validation'], ['~1.8 cm', 'agreement with the GPS stations']],
         points: ['These are team results: my teammates processed the radar and GPS data behind them, and I built the map that shows them.'],
-        photos: ['spaceapps-team-call.jpg'], tools: P('breathing').tools },
+        photos: ['space-spacecraft-illustration.jpg', 'spaceapps-team-call.jpg'], tools: P('breathing').tools },
 
       { id: 'bioship', short: 'BioShip', kicker: 'Study game', title: 'BioShip',
         line: P('bioship').summary, role: 'Creator, designer, and lead developer', team: 'Solo, coded with Claude Code', entry: 'bioship', status: 'Live on the web.',
@@ -1208,7 +1208,7 @@
     { file: 'travel-architectural-model.jpg', label: 'Photo: Architectural display', alt: 'An architectural model seen from above', caption: 'Architectural display.', group: 'fun' },
     { file: 'tech-aws-event-space.jpg', label: 'Photo: AWS event space', alt: 'Two people seated beneath a large AWS logo', caption: 'AWS event space.', group: ['builds', 'workbench'] },
     { file: 'community-outdoor-gathering.jpg', label: 'Photo: Group outing', alt: 'A group posing in front of an arched entrance', caption: 'Group outing.', group: ['leadership', 'fun'] },
-    { file: 'space-spacecraft-illustration.jpg', label: 'Image: Spaceflight illustration', alt: 'A spacecraft above Earth alongside a painted figure and covered wagons', caption: 'Spaceflight illustration.', group: ['builds', 'workbench'] },
+    { file: 'space-spacecraft-illustration.jpg', label: 'Image: The Breathing Ground', alt: 'A satellite above Earth alongside a painted figure and covered wagons', caption: 'Illustration for The Breathing Ground, our NASA Space Apps project.', group: ['builds', 'research'], project: 'breathing', entry: 'breathing' },
     { file: 'community-table-gathering.jpg', label: 'Photo: Around the table', alt: 'People gathered around a table, seen from above', caption: 'Around the table.', group: 'leadership' },
     { file: 'robotics-chassis-floats.jpg', label: 'Photo: Underwater robot chassis', alt: 'An underwater robot chassis with yellow floats and propellers', caption: 'Underwater robot chassis.', group: ['builds', 'workbench'] },
     { file: 'robotics-sensor-electronics.jpg', label: 'Photo: Robot sensor and electronics', alt: 'A close-up of a mounted sensor with two round openings and wiring behind it', caption: 'Robot sensor and electronics.', group: ['builds', 'workbench'] },

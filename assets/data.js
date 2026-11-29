@@ -233,6 +233,8 @@
       numbers: ['$20,000 raised', 'AWS grant', '100+ automated tests'],
       links: [], people: [], featured: true },
 
+    { id: 'aw-aws', title: 'AWS grant, NeuroTendrils', org: 'Amazon Web Services', role: 'Founder and CEO', start: '2026', end: null, category: ['award','engineering','leadership'], page: 'awards', tags: ['grant','nonprofit'], summary: 'NeuroTendrils received an AWS grant supporting its work on accessible brain-computer interface tools. Exact grant program and amount are not listed.', details: [], numbers: [], links: [], people: [], featured: false },
+
     { id: 'cac-2026', title: 'Congressional App Challenge 2026 (CA-46)', org: 'Congressional App Challenge', role: 'Entrant',
       start: '2026', end: null, when: 'Fall 2026', category: ['engineering'], project: 'neurotendrils', page: 'projects',
       tags: ['competition', 'desktop app'],

@@ -52,7 +52,7 @@ Open `assets/data.js` and add an object to the `entries` array. It shows up in t
                                    // research engineering leadership service music athletics
                                    // award publication academics conference travel
   tags: ['EEG', 'Python'],
-  summary: 'One or two sentences.',
+  summary: 'One to three sentences: what it is, my role, what I did, and the concrete result. Shown on every view (one-line clip with expand where space is tight).',
   details: ['Bullet', 'Bullet'],
   numbers: ['28 participants'],    // key figures, shown in archive details
   links: [{ label: 'Repo', url: 'https://...' }],

@@ -1230,3 +1230,31 @@ body[data-calm] .ph-open, body[data-calm] .ph-open img { transition: none; }
   .ph-open img { clip-path: none !important; transform: none !important; }
   .ph-open::after { display: none; }
 }
+
+/* ---------- Entry descriptions in tight spaces ---------- */
+/* One-line clip that opens to the full description (native <details>). */
+.clip { margin: 6px 0 0; max-width: 44em; color: var(--ink-2); font: 400 .98rem/1.45 var(--text); }
+.clip > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; min-width: 0; border-radius: 3px; }
+.clip > summary::-webkit-details-marker { display: none; }
+.clip-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clip-more { flex: none; font: 550 .8rem/1 var(--display); color: var(--pink-ink); }
+.clip > summary:hover .clip-more { text-decoration: underline; }
+.clip[open] .clip-t { white-space: normal; overflow: visible; }
+.clip[open] .clip-more { display: none; }
+.strip li { grid-template-rows: auto auto auto 1fr auto; }
+.strip .clip { margin: 0; font-size: .95rem; }
+.pd-related li > div { min-width: 0; }
+.pd-related .clip { font-size: .95rem; }
+.rs-sum { margin: 16px 0 0; max-width: 42em; color: var(--ink-2); font: 400 1.12rem/1.5 var(--text); }
+.mu-s { display: block; margin-top: 6px; color: var(--ink-2); font: 400 .98rem/1.45 var(--text); max-width: 40em; }
+.pal-list .pd { grid-column: 1; color: var(--ink-2); font-size: .9rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-list li[aria-selected="true"] .pd { white-space: normal; }
+.pal-list .pk { grid-row: 1 / span 3; }
+.tl-info { margin: 14px 0 0; padding: 14px 18px; border: 1px solid var(--rule); border-left: 3px solid var(--pink); border-radius: var(--radius); background: var(--surface); min-height: 5.2em; }
+.tl-info p { margin: 0; }
+.tl-info-t { margin-top: 4px !important; font: 600 1.05rem/1.3 var(--display); }
+.tl-info-s { margin-top: 4px !important; color: var(--ink-2); max-width: 48em; }
+.tl-undated ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
+.tl-undated li { min-width: 0; padding: 12px 0; border-top: 1px solid var(--rule); }
+.tl-undated li > a { padding: 0; border: 0; border-radius: 0; font-weight: 600; }
+@media print { .clip-t { white-space: normal; overflow: visible; } .clip-more { display: none; } .tl-info { display: none; } }

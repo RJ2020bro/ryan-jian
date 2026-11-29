@@ -62,6 +62,8 @@
   function statusPill(s) { return s ? '<span class="pill' + (s === 'ongoing' || s === 'upcoming' ? ' on' : '') + '">' + esc(s) + '</span>' : ''; }
   function tagsHtml(t) { return t && t.length ? '<ul class="tags">' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
   function linkHtml(l) { return l.url ? '<a href="' + esc(l.url) + '" rel="noopener">' + esc(l.label) + '</a>' : '<span class="soon" title="Link coming soon">' + esc(l.label) + ', link soon</span>'; }
+  /* One-line description that expands to the full text when activated (used where space is tight). */
+  function clip(text, cls) { var t = plain(text); return t ? '<details class="clip' + (cls ? ' ' + cls : '') + '"><summary><span class="clip-t">' + esc(t) + '</span><span class="clip-more" aria-hidden="true">more</span></summary></details>' : ''; }
   function sortNew(a, b) { var ka = key(a.start), kb = key(b.start); if (ka == null && kb == null) return a.title.localeCompare(b.title); if (ka == null) return 1; if (kb == null) return -1; return kb - ka || (key(b.end, 1) || 0) - (key(a.end, 1) || 0); }
   function reduced() { return RM.matches; }
   window.RJU = { esc: esc, rich: rich, plain: plain, byId: byId, when: when, href: href };
@@ -181,10 +183,10 @@
   function paletteItems() {
     var items = [];
     PAGES.forEach(function (p) { items.push({ t: p[0], s: 'Page', k: 'Page', url: p[1] }); });
-    RJ.projects.forEach(function (p) { items.push({ t: p.title, s: p.kicker, k: 'Project', url: 'project.html?id=' + p.id, hay: p.summary + ' ' + p.tools.join(' ') }); });
+    RJ.projects.forEach(function (p) { items.push({ t: p.title, s: p.kicker, d: plain(p.summary), k: 'Project', url: 'project.html?id=' + p.id, hay: p.summary + ' ' + p.tools.join(' ') }); });
     RJ.launch.forEach(function (L) { if (L.live) items.push({ t: 'Open ' + L.title + ' live', s: L.live.replace(/^https:\/\//, ''), k: 'Live', url: L.live, hay: L.line }); items.push({ t: L.title + ' source code', s: L.source.replace(/^https:\/\//, ''), k: 'Source', url: L.source, hay: L.line }); });
     RJ.entries.forEach(function (e) {
-      items.push({ t: plain(e.title), s: plain(e.org) + ' · ' + when(e), k: catLabel(e.category[0]), url: href(e), hay: [plain(e.role), plain(e.summary), (e.tags || []).join(' '), e.category.join(' '), (e.details || []).map(plain).join(' ')].join(' ') });
+      items.push({ t: plain(e.title), s: [plain(e.role), plain(e.org), when(e)].filter(Boolean).join(' · '), d: plain(e.summary), k: catLabel(e.category[0]), url: href(e), hay: [plain(e.role), plain(e.summary), (e.tags || []).join(' '), e.category.join(' '), (e.details || []).map(plain).join(' ')].join(' ') });
     });
     Object.keys(RJ.people).forEach(function (id) { var p = RJ.people[id]; items.push({ t: p.name, s: p.role, k: 'Person', url: 'archive.html?q=' + encodeURIComponent(p.name.replace(/^(Dr\.|Mrs\.|Ms\.|Mr\.)\s+/, '')) }); });
     items.push({ t: 'Copy email address', s: RJ.profile.email, k: 'Action', act: 'copy' });
@@ -213,7 +215,7 @@
       active = Math.min(active, Math.max(0, shown.length - 1));
       if (!shown.length) { list.innerHTML = '<li class="empty">Nothing matches. Try a tool, a year, or a place.</li>'; input.removeAttribute('aria-activedescendant'); return; }
       list.innerHTML = shown.map(function (it, i) {
-        return '<li role="option" id="po-' + i + '" aria-selected="' + (i === active) + '" data-i="' + i + '"><span class="pt">' + hl(it.t, q) + '</span><span class="ps">' + esc(it.s || '') + '</span><span class="pk">' + esc(it.k) + '</span></li>';
+        return '<li role="option" id="po-' + i + '" aria-selected="' + (i === active) + '" data-i="' + i + '"><span class="pt">' + hl(it.t, q) + '</span><span class="ps">' + esc(it.s || '') + '</span>' + (it.d ? '<span class="pd">' + hl(it.d, q) + '</span>' : '') + '<span class="pk">' + esc(it.k) + '</span></li>';
       }).join('');
       mark();
     }
@@ -295,7 +297,7 @@
 
     var aw = RJ.entries.filter(function (e) { return e.featured && e.category.indexOf('award') > -1; });
     mount('strip', aw.map(function (e) {
-      return '<li class="rv"><span class="place">' + esc(e.place || '') + '</span><span class="t"><a href="' + href(e) + '">' + esc(plain(e.title).replace(/^(First Place|1st Place|2nd Place|Grand Prize|Silver Medal|Semifinalist),?\s*/, '')) + '</a></span><span class="o">' + esc(plain(e.org)) + ' · ' + esc(when(e)) + '</span><span>' + levelBadge(e.level) + '</span></li>';
+      return '<li class="rv"><span class="place">' + esc(e.place || '') + '</span><span class="t"><a href="' + href(e) + '">' + esc(plain(e.title).replace(/^(First Place|1st Place|2nd Place|Grand Prize|Silver Medal|Semifinalist),?\s*/, '')) + '</a></span><span class="o">' + esc(plain(e.org)) + ' · ' + esc(when(e)) + '</span>' + clip(e.summary) + '<span>' + levelBadge(e.level) + '</span></li>';
     }).join(''));
 
   };
@@ -310,7 +312,7 @@
       var figs = s.figures.map(function (f) { var full = WIDE.indexOf(f) > -1 || (halves.length % 2 === 1 && f === halves[halves.length - 1]); return fig(f, { full: full }); }).join('');
       return '<section class="rs-sec" id="e-' + s.id + '" aria-labelledby="h-' + s.id + '">' +
         '<div class="rs-top rv"><span class="rs-n" aria-hidden="true">' + n + '</span><div><p class="meta">' + esc(s.field) + '</p><h2 id="h-' + s.id + '">' + esc(plain(e.title)) + '</h2>' +
-        '<div class="rs-meta"><span class="mono">' + esc(when(e)) + '</span><span class="mono">' + rich(e.org) + '</span>' + statusPill(e.status) + (e.project && projById(e.project) ? '<a class="mono" href="project.html?id=' + e.project + '">Project page &rarr;</a>' : '') + '</div></div></div>' +
+        '<div class="rs-meta"><span class="mono">' + esc(when(e)) + '</span><span class="mono">' + rich(e.org) + '</span>' + statusPill(e.status) + (e.project && projById(e.project) ? '<a class="mono" href="project.html?id=' + e.project + '">Project page &rarr;</a>' : '') + '</div><p class="rs-sum">' + rich(e.summary) + '</p></div></div>' +
         '<p class="rs-q rv"><span class="sr-only">Question: </span>' + rich(s.question) + '</p>' +
         (figs ? '<div class="rs-figs rv">' + figs + '</div>' : '') +
         '<div class="rs-cols rv">' + blk('Methods and my part', s.methods) + blk('Results', s.results) + '</div>' +
@@ -370,7 +372,7 @@
       '<div class="rv"><p class="meta">The problem</p><p class="pd-problem">' + rich(p.problem) + '</p></div>' +
       p.figures.map(function (f) { return '<div class="rv">' + fig(f) + '</div>'; }).join('') +
       '<div class="pd-cols rv">' + blk('What I built', p.built) + blk('Results', p.results) + '</div>' +
-      (related.length ? '<div class="rv"><p class="meta" style="margin-bottom:10px">On the record</p><ul class="pd-related">' + related.map(function (x) { return '<li><span class="mono">' + esc(when(x)) + '</span><a href="archive.html?q=' + encodeURIComponent(plain(x.title)) + '#e-' + x.id + '">' + esc(plain(x.title)) + '</a></li>'; }).join('') + '</ul></div>' : '') +
+      (related.length ? '<div class="rv"><p class="meta" style="margin-bottom:10px">On the record</p><ul class="pd-related">' + related.map(function (x) { return '<li><span class="mono">' + esc(when(x)) + '</span><div><a href="archive.html?q=' + encodeURIComponent(plain(x.title)) + '#e-' + x.id + '">' + esc(plain(x.title)) + '</a>' + clip(x.summary) + '</div></li>'; }).join('') + '</ul></div>' : '') +
       (res ? '<p class="rv"><a class="btn line" href="research.html#e-' + res.id + '">Read the research write-up &rarr;</a></p>' : '') +
       '</div><aside class="pd-side" aria-label="Project facts">' +
       '<div class="pd-mine"><h3>My part</h3><p>' + rich(p.mine) + '</p></div>' +
@@ -512,12 +514,12 @@
         var point = !vague && !e.end, cls = 'tl-bar' + (e.status === 'planned' ? ' planned' : '') + (vague && e.status !== 'planned' ? ' vague' : '') + (point ? ' point' : '') + (!vague && e.status !== 'planned' && (e.category.indexOf('award') > -1 || e.category.indexOf('research') > -1) ? ' pink' : '');
         var L = x(a), Wd = point ? 12 : Math.max(8, x(z + 1) - L), lab = plain(e.title), right = L + Wd + 4;
         var labStyle = right + lab.length * 6.8 > W ? 'right:' + (W - L + 6) + 'px' : 'left:' + (point ? L + 10 : right) + 'px';
-        return '<div class="tl-row"><button type="button" class="' + cls + '" style="left:' + L + 'px;width:' + Wd + 'px" data-go="' + e.id + '" aria-label="' + esc(lab + ', ' + when(e)) + '" title="' + esc(lab + ' · ' + when(e)) + '"></button><a class="tl-lab" style="' + labStyle + '" href="' + href(e) + '">' + esc(lab) + '</a></div>';
+        return '<div class="tl-row"><button type="button" class="' + cls + '" style="left:' + L + 'px;width:' + Wd + 'px" data-go="' + e.id + '" data-info="' + e.id + '" aria-label="' + esc(lab + ', ' + when(e)) + '" title="' + esc(lab + ' · ' + when(e) + '. ' + plain(e.summary)) + '"></button><a class="tl-lab" data-info="' + e.id + '" style="' + labStyle + '" href="' + href(e) + '">' + esc(lab) + '</a></div>';
       }).join('');
       var nowX = x(key(TODAY)) + PX / 2;
       return '<div class="tl-wrap" tabindex="0" role="region" aria-label="Timeline, scrolls in both directions"><div class="tl" style="width:' + W + 'px"><div class="tl-axis">' + axis + '</div><div class="tl-rows">' + bandHtml + rowsHtml + '</div><div class="tl-now" style="left:' + nowX + 'px"><span>Now</span></div></div></div>' +
-        '<ul class="tl-legend"><li><i style="background:var(--pink)"></i>Research or award, month known</li><li><i style="background:var(--ink)"></i>Other, month known</li><li><i style="background:repeating-linear-gradient(135deg,var(--ink-3) 0 4px,transparent 4px 7px);border:1px solid var(--ink-3)"></i>Only the year is known</li><li><i style="border:1.5px dashed var(--pink)"></i>Planned</li><li><i style="background:var(--pink-soft)"></i>Summer</li></ul>' +
-        (und.length ? '<div class="tl-undated"><p class="meta">Undated or ongoing (' + und.length + ')</p><ul>' + und.map(function (e) { return '<li><a href="' + href(e) + '">' + esc(plain(e.title)) + '</a></li>'; }).join('') + '</ul></div>' : '');
+        '<div class="tl-info" aria-live="polite"><p class="meta">Hover or focus a bar or label to read what it was.</p></div>' + '<ul class="tl-legend"><li><i style="background:var(--pink)"></i>Research or award, month known</li><li><i style="background:var(--ink)"></i>Other, month known</li><li><i style="background:repeating-linear-gradient(135deg,var(--ink-3) 0 4px,transparent 4px 7px);border:1px solid var(--ink-3)"></i>Only the year is known</li><li><i style="border:1.5px dashed var(--pink)"></i>Planned</li><li><i style="background:var(--pink-soft)"></i>Summer</li></ul>' +
+        (und.length ? '<div class="tl-undated"><p class="meta">Undated or ongoing (' + und.length + ')</p><ul>' + und.map(function (e) { return '<li><a href="' + href(e) + '">' + esc(plain(e.title)) + '</a>' + clip(e.summary) + '</li>'; }).join('') + '</ul></div>' : '');
     }
     function render() {
       var rows = filtered();
@@ -545,6 +547,13 @@
       S.view = 'list'; update(); var id = 'e-' + b.getAttribute('data-go'); history.replaceState(null, '', location.pathname + location.search + '#' + id); jumpTo(id);
       var el = D.getElementById(id); if (el) { el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600); }
     });
+    function info(ev) {
+      var t = ev.target.closest && ev.target.closest('[data-info]'), box = $('.tl-info', list); if (!t || !box) return;
+      var e = byId(t.getAttribute('data-info')); if (!e || box.getAttribute('data-for') === e.id) return;
+      box.setAttribute('data-for', e.id);
+      box.innerHTML = '<p class="meta">' + esc(when(e)) + (e.role ? ' · ' + esc(plain(e.role)) : '') + '</p><p class="tl-info-t"><a href="' + href(e) + '">' + esc(plain(e.title)) + '</a></p><p class="tl-info-s">' + esc(plain(e.summary)) + '</p>';
+    }
+    list.addEventListener('pointerover', info); list.addEventListener('focusin', info);
     window.addEventListener('popstate', function () { read(); sync(); render(); });
     read(); sync(); render();
   };
@@ -581,10 +590,10 @@
     var order = { '1st': 0, '2nd': 1, 'HM': 2 };
     comp.sort(function (a, b) { var ka = key(a.start), kb = key(b.start); if (ka != null || kb != null) { if (ka == null) return 1; if (kb == null) return -1; if (kb !== ka) return kb - ka; } return (a.place in order ? order[a.place] : 9) - (b.place in order ? order[b.place] : 9); });
     mount('mu-comp', comp.map(function (e) {
-      return '<li id="e-' + e.id + '" class="rv"><span class="p' + (e.place.length > 3 ? ' word' : '') + '">' + esc(e.place) + '</span><span><b>' + esc(plain(e.org)) + '</b><br><span class="muted">' + esc(plain(e.title).replace(/^[^,]+,\s*/, '')) + '</span></span><span class="y">' + esc(e.start ? when(e) : 'Year not listed') + '</span></li>';
+      return '<li id="e-' + e.id + '" class="rv"><span class="p' + (e.place.length > 3 ? ' word' : '') + '">' + esc(e.place) + '</span><span><b>' + esc(plain(e.org)) + '</b><br><span class="muted">' + esc(plain(e.title).replace(/^[^,]+,\s*/, '')) + '</span><span class="mu-s">' + rich(e.summary) + '</span></span><span class="y">' + esc(e.start ? when(e) : 'Year not listed') + '</span></li>';
     }).join(''));
     var up = byId('rach2');
-    mount('mu-up', '<p class="meta">' + esc(up.status) + ' · ' + esc(when(up)) + '</p><p class="mu-piece">Rachmaninoff<br><em>Piano Concerto No. 2</em></p><p class="muted" style="margin:0">Third movement. ' + esc(up.role) + ', ' + esc(up.org.toLowerCase()) + '.</p>');
+    mount('mu-up', '<p class="meta">' + esc(up.status) + ' · ' + esc(when(up)) + '</p><p class="mu-piece">Rachmaninoff<br><em>Piano Concerto No. 2</em></p><p class="muted" style="margin:0">' + rich(up.summary) + '</p>');
     var perf = ['cbu', 'iexplore', 'iexplore-branches', 'piano-teaching', 'iexplore-competition'].map(byId);
     mount('mu-perf', perf.map(function (e) { return '<li id="e-' + e.id + '" class="rv"><span class="meta">' + esc(when(e)) + '</span><b>' + esc(plain(e.title)) + '</b><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></li>'; }).join(''));
   };
@@ -595,7 +604,7 @@
     mount('ac-figs', A.gpa.concat(A.tests).map(function (g) { return '<div><b>' + esc(g.value) + '</b><span>' + esc(g.label) + (g.note ? ', ' + esc(g.note) : '') + '</span></div>'; }).join(''));
     mount('ap-sheet', A.ap.map(function (a) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= a.score ? 'f' : '') + '"></i>'; return '<li><span>AP ' + esc(a.exam) + '</span><span class="ap-score" aria-label="Score ' + a.score + ' of 5">' + s + '<b>' + a.score + '</b></span></li>'; }).join(''));
     mount('courses', A.current.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join(''));
-    mount('ac-honors', A.honors.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join(''));
+    mount('ac-honors', (A.honorEntries ? A.honorEntries.map(byId).filter(Boolean).map(function (e) { return '<li><span class="meta">' + esc(when(e)) + '</span><b>' + esc(plain(e.title)) + '</b><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></li>'; }) : A.honors.map(function (c) { return '<li>' + esc(c) + '</li>'; })).join(''));
     /* skills matrix: columns are every project/research id used by any skill */
     var cols = [];
     RJ.skills.forEach(function (s) { s.projects.forEach(function (p) { if (cols.indexOf(p) < 0) cols.push(p); }); });

@@ -95,7 +95,7 @@
     { id: 'emotif', title: 'Project Emotif', org: 'Independent research', role: 'Independent researcher, brain-computer interface',
       start: '2025', end: 'present', category: ['research', 'engineering'], project: 'emotif', page: 'research',
       tags: ['EEG', 'BCI', 'signal processing', 'machine learning', 'closed loop', 'Unreal Engine 5', 'JavaScript', 'Python'],
-      summary: 'A closed-loop EEG system that reads emotional state from a 5-channel consumer headset, after first measuring and removing the blink and jaw-muscle signals that fool most decoders.',
+      summary: 'I designed and built a closed-loop EEG system that reads emotional state from a 5-channel consumer headset, after measuring and removing the blink and jaw-muscle signals that fool most decoders. I also showed that published claims of 90%+ depression detection fall to chance on people the model has never seen.',
       details: [
         'Per-window cleaning: every 2-second window measures blink and jaw activity at each electrode (AF3, AF4, T7, T8, Pz on an Emotiv Insight) and regresses out what that activity explains.',
         'On 28 held-out GAMEEMO participants, the face\'s share of decoder output fell from 29–36% to 6–9% while valence and arousal stayed above chance.',
@@ -109,7 +109,7 @@
     { id: 'emotif-study', title: 'Emotif human study', org: 'Project Emotif', role: 'Principal investigator (student)',
       start: '2026', end: 'present', when: 'Fall 2026 – present', status: 'ongoing', category: ['research'], project: 'emotif', page: 'research',
       tags: ['IRB-reviewed', 'pre-registered', 'OSF', 'human subjects'],
-      summary: 'A pre-registered (OSF), IRB-reviewed study with 20 participants: a 28-minute personal calibration, a closed-loop session versus sham, and optional 14 days of 3-minute check-ins.',
+      summary: 'I designed and am running a pre-registered (OSF), IRB-reviewed study with 20 participants: a 28-minute personal calibration for six states, a closed-loop session versus sham, and optional 14 days of 3-minute check-ins.',
       details: [
         'Calibration covers six states: calm, stress, anxiety, anger, low mood, and drowsiness.',
         'A state is shown live only if it beats 199 label shuffles on a round it never saw, with a face-only reference as a control.',
@@ -121,14 +121,14 @@
     { id: 'emotif-phase2', title: 'Emotif phase 2: measuring the face directly', org: 'Project Emotif', role: 'Independent researcher',
       start: '2027', end: null, when: 'Planned for 2027', status: 'planned', category: ['research'], project: 'emotif', page: 'research',
       tags: ['EOG', 'EMG', 'hardware', 'stress'],
-      summary: 'Next step: add low-cost EOG (eye) and EMG (jaw) reference channels to the headset so the face\'s share of the decoder is measured against ground truth instead of estimated from the EEG alone, starting with within-person stress.',
-      details: ['Any extra amplifier touching a person will run on battery only, with the laptop unplugged from mains during recording.'],
+      summary: 'Next, I plan to add low-cost EOG (eye) and EMG (jaw) reference channels to the headset so the face\'s share of the decoder is measured against ground truth instead of estimated from the EEG alone, starting with within-person stress.',
+      details: ['Any extra amplifier touching a person will run on battery only, with the laptop unplugged from mains during recording.', 'Research proposal for MIT THINK Scholars, January 2027.'],
       numbers: [], links: [], people: [], featured: false },
 
     { id: 'coh', title: 'Single-cell reconstruction of Visium HD spatial transcriptomics', org: '{o:city-of-hope}', role: 'Research student, mentored by {p:xiwei-wu}',
       start: '2026-07', end: 'present', status: 'ongoing', category: ['research'], page: 'research',
       tags: ['spatial transcriptomics', 'Visium HD', 'Scanpy', 'TensorFlow', 'StarDist', 'bin2cell', 'lung adenocarcinoma', 'CD8 T cells'],
-      summary: 'Rebuilt 202,312 single cells from a Visium HD scan of a human lung adenocarcinoma section to map where cytotoxic CD8 T cells sit relative to tumor cells across tumor grades.',
+      summary: 'I rebuilt 202,312 single cells from a Visium HD scan of a human lung adenocarcinoma section, filtered to about 172,750, to map where cytotoxic CD8 T cells sit relative to tumor cells across tumor grades. Infiltration turned out patchy, not broad, and I flagged a likely signal-spillover artifact that needs a sensitivity test.',
       details: [
         'Built the Python analysis environment (Scanpy, TensorFlow, StarDist, bin2cell) and paired my mentor\'s StarDist nucleus segmentation with bin2cell to reconstruct cells.',
         'Ran pathology registration and reference annotation against the LuCA lung cell atlas, which filtered the data to about 172,750 cells.',
@@ -141,7 +141,7 @@
     { id: 'swarm', title: 'Bioresorbable robotic swarm for intravascular surgery', org: 'Independent research, {o:troy}', role: 'Independent researcher',
       start: '2025-11', end: '2026-03', category: ['research', 'engineering'], project: 'swarm', page: 'research',
       tags: ['medical robotics', 'origami', 'Kresling', 'SOFA', 'finite element', 'bioresorbable'],
-      summary: 'Small origami robots for work inside blood vessels that dissolve after use, so the patient never needs a second procedure to remove them.',
+      summary: 'I designed small Kresling origami robots for work inside blood vessels that dissolve after use, so the patient never needs a second procedure to remove them. I built a SOFA finite element digital twin checked against Stanford\'s EchoNet-Dynamic heart data, and the project earned a Biomedical Engineering Honorable Mention at OCSEF 2026.',
       details: [
         'A Kresling origami frame with a soybean oil core raised structural rigidity 1,600%, to 0.841 N of radial force.',
         'Built a finite element digital twin in SOFA, using matrix vectorization to reduce simulation lag, and validated it against the Stanford EchoNet-Dynamic heart dataset.',
@@ -153,14 +153,14 @@
     { id: 'nss', title: 'The Ad Astra Project: space settlement design', org: '{o:nss} Space Settlement Design Contest', role: 'Co-author; designed docking, launch, and healthcare systems',
       start: '2025-12', end: '2026-07', category: ['engineering', 'research'], project: 'nss', page: 'research',
       tags: ['systems design', 'aerospace', 'technical writing'],
-      summary: 'Co-authored a 50-page design paper for a settlement of 10,000 residents. I designed the docking, launch, and spacecraft storage systems, a dual-arm stabilizer, a magnetic rail launch, and the healthcare and society systems.',
+      summary: 'I co-authored a 50-page design paper for a 10,000-resident settlement and designed its docking, launch, and spacecraft storage systems, a dual-arm stabilizer, a magnetic rail launch, and the healthcare and society systems. It won First Place, and we presented it at ISDC 2026.',
       details: ['First Place. Presented at the International Space Development Conference 2026.'],
       numbers: ['50-page paper', '10,000 residents'], links: [], people: [], featured: true },
 
     { id: 'flexiv', title: 'Robotics internship', org: '{o:flexiv}', role: 'Robotics intern, Silicon Valley',
       start: '2026-07', end: '2026-08', when: 'Jul–Aug 2026', category: ['engineering', 'research'], page: 'research',
       tags: ['robotics', 'sensor characterization', 'MuJoCo', '3D printing', 'SDK'],
-      summary: 'Characterized commercial tactile force sensors for robotic manipulation, wrote SDK data-logging scripts, and simulated bipedal walking in MuJoCo.',
+      summary: 'I characterized commercial tactile force sensors for robotic manipulation with repeated load tests (repeatability, drift, hysteresis, uniformity) and wrote a formal characterization report. I also wrote SDK data-logging scripts, 3D-printed custom mounts, and simulated bipedal walking in MuJoCo.',
       details: [
         'Ran repeated load tests covering repeatability, drift, hysteresis, and uniformity, and wrote a formal characterization report.',
         'Designed and 3D-printed custom sensor mounts.',
@@ -173,11 +173,12 @@
     { id: 'breathing', title: 'The Breathing Ground', org: '{o:space-apps}', role: 'Team lead and owner, team of 6',
       start: '2026-10', end: '2026-11', when: 'Oct–Nov 2026; event Nov 14–15', status: 'pending', category: ['engineering', 'research', 'leadership'], project: 'breathing', page: 'projects',
       tags: ['NISAR', 'radar', 'remote sensing', 'React', 'MapLibre', 'Python', 'hackathon'],
-      summary: 'An interactive map that separates seasonal ground motion from long-term subsidence in California\'s San Joaquin Valley, using the first year of NISAR L-band radar. Built for the "Dancing with the SARs" challenge at the Chino Hills local event.',
+      summary: 'I led a 6-person team that built an interactive map separating seasonal ground motion from long-term subsidence in California\'s San Joaquin Valley, using the first year of NISAR L-band radar. Our results agreed with 13 GPS stations within about 1.8 cm; global nomination results are pending.',
       details: [
         'Processed 26 NISAR passes and validated against 13 GPS stations, agreeing within about 1.8 cm.',
         'I led the team as integrator, set the data formats and team decisions, and built the web application. Teammates processed the radar and GPS data.',
         'Team: {p:avinash-lee}, {p:tsz-liang}, {p:ismail-churaev}, {p:daniel-li}, {p:pratheek-danam}, and me.',
+        'Built for the "Dancing with the SARs" challenge at the Chino Hills local event, Nov 14–15, 2026.',
         'Global nomination results pending.'
       ],
       numbers: ['26 passes', '13 GPS stations', 'about 1.8 cm', '6-person team'],
@@ -186,7 +187,7 @@
     { id: 'renata', title: 'iGEM Team Renata', org: '{o:ulp}, California', role: 'Human Practices',
       start: '2026', end: '2026-11', category: ['research'], page: 'research',
       tags: ['synthetic biology', 'iGEM', 'Human Practices', 'gut microbiome'],
-      summary: 'Led Human Practices outreach for a synthetic biology team that engineered a probiotic expressing a sulfonation operon to detoxify secondary bile acids in post-cholecystectomy syndrome.',
+      summary: 'I did Human Practices for iGEM Team Renata, which engineered a probiotic expressing a sulfonation operon to detoxify secondary bile acids in post-cholecystectomy syndrome. I ran a family science outreach event at Soka University, and the team won an iGEM Silver Medal and the IMPOWER Best Course Research Award.',
       details: [
         'Team Renata earned a Silver Medal at the iGEM Grand Jamboree 2026, and won the IMPOWER Best Course Research Award.',
         'My Human Practices work included a family science outreach event at Soka University and an outreach session at Troy High School.',
@@ -198,32 +199,32 @@
     { id: 'stanford-igem', title: 'Stanford iGEM summer program', org: 'Stanford iGEM', role: 'Student researcher',
       start: '2026-07', end: null, category: ['research', 'academics'], page: 'research',
       tags: ['synthetic biology', 'genetic circuits'],
-      summary: 'Co-wrote a genetic circuit design proposal for a biomedical problem, with workshops on AI and synthetic biology.',
+      summary: 'In the July 2026 Stanford iGEM summer program, I co-wrote a research proposal applying genetic circuit design to a biomedical problem, alongside workshops on AI and synthetic biology with Stanford faculty.',
       details: ['Heard iGEM co-founder Dr. Drew Endy (Stanford Bioengineering) speak as a guest speaker.'], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aimi', title: 'Pneumonia detection and segmentation on chest X-rays', org: '{o:aimi}', role: 'Summer research intern, two-week virtual program',
       start: '2026-06', end: null, category: ['research'], page: 'research',
       tags: ['medical imaging', 'deep learning', 'ResNet-18', 'Faster R-CNN', 'MedSAM', 'bias audit'],
-      summary: 'On an 8-person team, built a pipeline that finds and outlines pneumonia on chest X-rays, then audited it for bias by age, sex, and imaging view.',
+      summary: 'In Stanford AIMI\'s two-week virtual program (June 2026), I worked on an 8-person team to build a pipeline that finds and outlines pneumonia on chest X-rays (ResNet-18, Faster R-CNN, MedSAM). We audited it for bias by age, sex, and imaging view and presented fixes to our mentors.',
       details: ['Pipeline: ResNet-18 classification, Faster R-CNN detection, MedSAM segmentation.', 'Presented fixes to our mentors.'],
       numbers: ['8-person team'], links: [], people: [], featured: false },
 
     { id: 'leukemia', title: 'Leukemia blood smear classifier on NVIDIA Jetson', org: 'NVIDIA Deep Learning Institute project', role: 'Independent project',
       start: '2024-06', end: '2024-08', when: 'Summer 2024, before 9th grade', category: ['research', 'engineering'], project: 'leukemia', page: 'research',
       tags: ['deep learning', 'ResNet', 'NVIDIA Jetson', 'medical imaging', 'edge AI'],
-      summary: 'A ResNet classifier for leukemia blood smear images, deployed on an NVIDIA Jetson. It earned my NVIDIA Jetson AI Specialist certification.',
+      summary: 'Before 9th grade, I trained a ResNet classifier for leukemia blood smear images and deployed it on an NVIDIA Jetson as an NVIDIA Deep Learning Institute project. It earned my NVIDIA Jetson AI Specialist Certification in August 2024.',
       details: [], numbers: [], links: [{ label: 'Source on GitHub', url: 'https://github.com/RJ2020bro/Jetson-nano-project' }], people: [], featured: false },
 
     { id: 'ocsef-2027', title: 'OCSEF 2027 with Project Emotif', org: '{o:ocsef}', role: 'Competitor',
       start: '2027', end: null, status: 'planned', when: '2027, in preparation', category: ['research'], project: 'emotif', page: 'research',
-      tags: ['science fair'], summary: 'Competing again in 2027 with Project Emotif, on the path to the California State Science Fair and ISEF.',
+      tags: ['science fair'], summary: 'After a Biomedical Engineering Honorable Mention in 2026, I am competing at OCSEF again in 2027 with Project Emotif, on the path to the California State Science Fair and ISEF.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Engineering builds ----- */
     { id: 'neurotendrils', title: 'NeuroTendrils', org: '{o:neurotendrils}, 501(c)(3)', role: 'Founder and CEO',
       start: '2025-03', end: 'present', category: ['engineering', 'leadership', 'service'], project: 'neurotendrils', page: 'projects',
       tags: ['nonprofit', 'open source', 'BCI', 'Rust', 'Tauri', 'React', 'TypeScript', 'Python', 'SCCNet'],
-      summary: 'A 501(c)(3) that raised $20,000 for free, open BCI tools. I lead the teams building the NeuroTendrils Suite: EEG cleaning, local model training, a shared data registry, a classroom app, and a safety-gated brain-to-robot-arm demo.',
+      summary: 'I founded this 501(c)(3) in March 2025 and raised $20,000 for free, open BCI tools. I lead the teams building the NeuroTendrils Suite: EEG cleaning, local model training, a shared data registry, a classroom app, and a safety-gated brain-to-robot-arm demo.',
       details: [
         'NeuroFlow (EEG cleaning), NeuroStudio (local ML workspace that trains SCCNet), NeuroTendrils Hub (shared data registry), NeuroLearn (education app with classroom kits).',
         'Desktop app: Rust/Tauri shell, React/TypeScript interface, Python sidecar. Data never leaves the user\'s computer.',
@@ -235,177 +236,177 @@
     { id: 'cac-2026', title: 'Congressional App Challenge 2026 (CA-46)', org: 'Congressional App Challenge', role: 'Entrant',
       start: '2026', end: null, when: 'Fall 2026', category: ['engineering'], project: 'neurotendrils', page: 'projects',
       tags: ['competition', 'desktop app'],
-      summary: 'Entered the NeuroTendrils desktop app, with its safety-gated brain-to-robot-arm demo.',
+      summary: 'I entered the NeuroTendrils desktop app in the 2026 Congressional App Challenge (CA-46). Its demo lets an EEG decoder move a robot arm only when a confidence threshold, prediction agreement, cooldown, and emergency stop all allow it.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'bioship', title: 'BioShip', org: 'Independent build', role: 'Creator, designer, and lead developer',
       start: '2026', end: null, category: ['engineering', 'service'], project: 'bioship', page: 'projects',
       tags: ['education', 'three.js', 'Firebase', 'JavaScript', 'game', 'USABO', 'AP Biology'],
-      summary: 'A free 3D ocean-voyage study game for USABO and AP Biology with 1,225 original questions across 30 islands, 1v1 duels, ranked modes, and a live leaderboard, released as an installable web app.',
+      summary: 'I created and designed a free 3D ocean-voyage study game for USABO and AP Biology and wrote all 1,225 original questions across 30 islands. It has 1v1 duels, ranked modes, and a live leaderboard, and is released as an installable web app.',
       details: ['I created and designed the game and wrote all 1,225 questions, and coded it with Claude Code.'], numbers: ['1,225 questions', '30 islands', '10 seas'],
       links: [{ label: 'Play BioShip', url: 'https://rj2020bro.github.io/bioship/' }, { label: 'Source on GitHub', url: 'https://github.com/RJ2020bro/bioship' }], people: [], featured: true },
 
     { id: 'robosub', title: 'RoboSub', org: '{o:robosub}', role: 'Software and build specialist',
       start: '2024-11', end: '2026-07', category: ['engineering'], project: 'robosub', page: 'projects',
       tags: ['computer vision', 'autonomy', 'underwater robotics', 'ZED 2i'],
-      summary: 'Programmed computer vision for a $40,000+ autonomous submarine and did build work on the vehicle. Semifinalist in 2025 and 2026.',
+      summary: 'As software and build specialist, I programmed computer vision for a $40,000+ autonomous submarine and did build work on the vehicle. Our team was a semifinalist in 2025 and 2026, against teams from Stanford, UC Berkeley, Duke, and Cornell.',
       details: [], numbers: ['$40,000+ vehicle', '2x semifinalist'], links: [], people: [], featured: true },
 
     { id: 'drone', title: 'REC Foundation Aerial Drone Competition', org: '{o:rec}', role: 'Drone programmer',
       start: '2024-10', end: '2026-05', category: ['engineering'], project: 'drone', page: 'projects',
       tags: ['autonomous flight', 'programming', 'drones'],
-      summary: 'Wrote the autonomous flight logic. National First Place Coding Award and two-time National Qualifier.',
+      summary: 'I wrote the autonomous flight logic for the Troy NJROTC competition drone. It earned the National First Place Coding Award (May 2026) and the Skills and Teamwork Mission titles in San Diego (2026), and we were two-time National Qualifiers, including the 2025 National JROTC All-Service Aerial Drone Championship.',
       details: [], numbers: ['2x National Qualifier'], links: [], people: [], featured: true },
 
     { id: 'cyberpatriot', title: 'CyberPatriot, Platinum Division', org: 'CyberPatriot', role: 'Competitor',
       start: '2024', end: '2025', place: 'Semifinalist', field: 'computing', category: ['engineering', 'award'], page: 'awards',
-      tags: ['cybersecurity'], summary: 'Platinum Division Semifinalist in the 2024–2025 season.',
+      tags: ['cybersecurity'], summary: 'I competed in the CyberPatriot cybersecurity competition and reached the Platinum Division semifinals in the 2024–2025 season, my 9th-grade year.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'ocsefhacks', title: 'Grand Prize, OCSEFHacks, Advanced Category', org: 'OCSEFHacks', role: 'Competitor',
       start: '2026', end: null, place: 'Grand Prize', field: 'computing', category: ['award', 'engineering'], page: 'awards',
-      tags: ['hackathon'], summary: 'Grand Prize in the Advanced Category with our team.',
+      tags: ['hackathon'], summary: 'Our team built a dashboard with an indoor and outdoor comparison and a live sensor reading at OCSEFHacks, and it won the Grand Prize in the Advanced Category in 2026.',
       details: [], numbers: [], links: [], people: [], featured: true },
 
     /* ----- Awards ----- */
     { id: 'aw-nss', title: 'First Place, NSS Space Settlement Design Contest', org: '{o:nss}', role: 'Co-author',
       start: '2026', end: null, place: '1st', field: 'engineering', category: ['award', 'engineering'], project: 'nss', page: 'awards',
-      tags: ['aerospace', 'design contest'], summary: 'First Place for our 50-page settlement design paper.',
+      tags: ['aerospace', 'design contest'], summary: 'Our team\'s Ad Astra Project, a 50-page design for a 10,000-resident space settlement, placed first. I designed its docking, launch, and healthcare systems, and we presented it at ISDC 2026 in McLean, Virginia.',
       details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'aw-rec-coding', title: 'National First Place Coding Award', org: '{o:rec} Aerial Drone Competition', role: 'Drone programmer',
       start: '2026-05', end: null, place: '1st', level: 'national', field: 'engineering', category: ['award', 'engineering'], project: 'drone', page: 'awards',
-      tags: ['drones', 'coding'], summary: 'For the autonomous flight logic I wrote.',
+      tags: ['drones', 'coding'], summary: 'A national award for the autonomous flight logic I wrote as drone programmer for the Troy NJROTC team in the REC Foundation Aerial Drone Competition, May 2026.',
       details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'aw-sd-skills', title: 'Skills Mission Champion, City of San Diego Aerial Drone Competition', org: 'City of San Diego aerial drone competition, with Troy NJROTC', role: 'Drone programmer',
       start: '2026', end: null, place: 'Champion', field: 'engineering', category: ['award', 'engineering'], project: 'drone', page: 'awards',
-      tags: ['drones', 'NJROTC'], summary: 'Our Troy NJROTC team won the Skills Mission.',
+      tags: ['drones', 'NJROTC'], summary: 'Our Troy NJROTC drone team won the Skills Mission at the 2026 City of San Diego Aerial Drone Competition. I was the team\'s drone programmer and wrote its autonomous flight logic.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-sd-teamwork', title: 'Teamwork Mission Champion, City of San Diego Aerial Drone Competition', org: 'City of San Diego aerial drone competition, with Troy NJROTC', role: 'Drone programmer',
       start: '2026', end: null, place: 'Champion', field: 'engineering', category: ['award', 'engineering'], project: 'drone', page: 'awards',
-      tags: ['drones', 'NJROTC'], summary: 'Our Troy NJROTC team won the Teamwork Mission.',
+      tags: ['drones', 'NJROTC'], summary: 'Our Troy NJROTC drone team won the Teamwork Mission at the 2026 City of San Diego Aerial Drone Competition. I was the team\'s drone programmer and wrote its autonomous flight logic.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-rec-qual', title: 'National Qualifier, two times', org: '{o:rec} Aerial Drone Competition', role: 'Drone programmer',
       start: '2025', end: '2026', when: 'First in spring 2025', place: '2x', level: 'national', field: 'engineering', category: ['award', 'engineering'], project: 'drone', page: 'awards',
-      tags: ['drones'], summary: 'Qualified for nationals twice.',
+      tags: ['drones'], summary: 'Our Troy NJROTC drone team qualified for nationals twice, first in spring 2025 for the National JROTC All-Service Aerial Drone Championship. I wrote the team\'s autonomous flight logic.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-igem', title: 'Silver Medal, iGEM Grand Jamboree 2026', org: '{o:igem}, with Team Renata', role: 'Human Practices',
       start: '2026', end: null, when: 'Fall 2026', place: 'Silver', level: 'international', field: 'science', category: ['award', 'research'], page: 'awards',
-      tags: ['synthetic biology'], summary: 'Team Renata\'s engineered probiotic, presented at the Grand Jamboree.',
+      tags: ['synthetic biology'], summary: 'Team Renata won a Silver Medal at the 2026 iGEM Grand Jamboree for a probiotic engineered to detoxify secondary bile acids in post-cholecystectomy syndrome. I did the team\'s Human Practices, including a family science outreach event at Soka University.',
       details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'aw-impower', title: 'IMPOWER Best Course Research Award', org: 'IMPOWER program, with Team Renata', role: 'Human Practices',
       start: '2026', end: null, when: '2026', place: 'Winner', field: 'science', category: ['award', 'research'], page: 'awards',
-      tags: ['synthetic biology', 'iGEM'], summary: 'Team Renata won the IMPOWER Best Course Research Award. I did Human Practices for the team, including the family science outreach event at Soka University.',
+      tags: ['synthetic biology', 'iGEM'], summary: 'Team Renata won the IMPOWER Best Course Research Award for its engineered probiotic. I did Human Practices for the team, including the family science outreach event at Soka University.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-ocsef', title: 'Biomedical Engineering Honorable Mention, OCSEF', org: '{o:ocsef}', role: 'Competitor',
       start: '2026-03', end: null, place: 'HM', field: 'science', category: ['award', 'research'], project: 'swarm', page: 'awards',
-      tags: ['science fair'], summary: 'For the bioresorbable robotic swarm for intravascular surgery.',
+      tags: ['science fair'], summary: 'My bioresorbable robotic swarm for intravascular surgery earned a Biomedical Engineering Honorable Mention at the Orange County Science and Engineering Fair in March 2026.',
       details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'aw-robosub-2025', title: 'Semifinalist, RoboSub 2025', org: '{o:robosub}', role: 'Software and build specialist',
       start: '2025', end: null, place: 'Semifinal', field: 'engineering', category: ['award', 'engineering'], project: 'robosub', page: 'awards',
-      tags: ['robotics'], summary: 'First semifinal with the team.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['robotics'], summary: 'Our autonomous submarine reached the RoboSub semifinals in 2025, my first season on the team. My part was the computer vision software and build work.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-robosub-2026', title: 'Semifinalist, RoboSub 2026', org: '{o:robosub}', role: 'Software and build specialist',
       start: '2026', end: null, when: 'Summer 2026', place: 'Semifinal', field: 'engineering', category: ['award', 'engineering'], project: 'robosub', page: 'awards',
-      tags: ['robotics'], summary: 'Second straight semifinal.', details: [], numbers: [], links: [], people: [], featured: true },
+      tags: ['robotics'], summary: 'A second straight RoboSub semifinal in July 2026, against teams from Stanford, UC Berkeley, Duke, and Cornell. I programmed the vehicle\'s computer vision and did build work.', details: [], numbers: [], links: [], people: [], featured: true },
 
-    { id: 'aw-nvidia', title: 'NVIDIA Jetson AI Specialist Certification', org: 'NVIDIA', role: '',
+    { id: 'aw-nvidia', title: 'NVIDIA Jetson AI Specialist Certification', org: 'NVIDIA', role: 'Independent project',
       start: '2024-08', end: null, place: 'Certified', field: 'computing', category: ['award', 'academics'], project: 'leukemia', page: 'awards',
-      tags: ['edge AI', 'certification'], summary: 'Earned with a leukemia blood smear classifier deployed on a Jetson.',
+      tags: ['edge AI', 'certification'], summary: 'I earned the certification in August 2024 by training a ResNet classifier for leukemia blood smear images and deploying it on an NVIDIA Jetson.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-techfair', title: 'Selected for the Troy Tech Fair', org: '{o:tweb}', role: 'President',
       start: '2026', end: null, place: 'Selected', level: 'school', field: 'computing', category: ['award', 'leadership'], project: 'tweb', page: 'awards',
-      tags: ['club'], summary: 'TWEB was chosen out of 125 clubs.',
+      tags: ['club'], summary: 'TWEB is picked for the Troy Tech Fair and Food Fest every year out of 125 clubs. I have led the club as president since October 2025.',
       details: [], numbers: ['125 clubs'], links: [], people: [], featured: false },
 
     { id: 'aw-swim-2025', title: 'Scholar Athlete Award and Athletic Award, 2025', org: 'Troy Swim and Dive', role: 'Swimmer',
       start: '2025', end: null, place: '2 awards', field: 'athletics', category: ['award', 'athletics'], page: 'awards',
-      tags: ['swimming'], summary: 'Both team awards, freshman season.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['swimming'], summary: 'I received both the Scholar Athlete Award and the Athletic Award on the Troy High School Swim and Dive team in my freshman season, 2025.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-swim-2026', title: 'Scholar Athlete Award and Athletic Award, 2026', org: 'Troy Swim and Dive', role: 'Swimmer',
       start: '2026', end: null, place: '2 awards', field: 'athletics', category: ['award', 'athletics'], page: 'awards',
-      tags: ['swimming'], summary: 'Both team awards again, sophomore season.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['swimming'], summary: 'I received the Scholar Athlete Award and the Athletic Award again in my sophomore season, 2026, on the Troy High School Swim and Dive team.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-crestview', title: 'Crestview League winner', org: 'Troy Swim and Dive', role: 'Team member',
       start: null, end: null, when: '2024–2026 seasons', place: 'League', field: 'athletics', category: ['award', 'athletics'], page: 'awards',
-      tags: ['swimming'], summary: 'Crestview League winner with the Troy team.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['swimming'], summary: 'I swam for the Troy High School Swim and Dive team that won the Crestview League, across my 2024–2026 seasons on the team.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-barum', title: '2nd Place, Barum Piano Competition', org: 'Barum Music Foundation', role: 'Pianist',
       start: '2026', end: null, place: '2nd', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'competition'], summary: 'Second place in 2026.', details: [], numbers: [], links: [], people: [], featured: true },
+      tags: ['piano', 'competition'], summary: 'I placed second at the 2026 Barum Piano Competition, run by the Barum Music Foundation, after twelve years of classical piano study.', details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'aw-theme', title: '1st Place, MTAC Orange County Theme Festival 2025', org: 'MTAC Orange County Theme Festival', role: 'Pianist',
       start: '2025', end: null, place: '1st', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'competition'], summary: 'First place in 2025, playing Liebesleid (Kreisler–Rachmaninoff).', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'competition'], summary: 'I won first place at the 2025 MTAC Orange County Theme Festival playing Liebesleid in the Kreisler–Rachmaninoff piano transcription.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-turner', title: '1st Place, Robert Turner Concerto Competition', org: 'Robert Turner Concerto Competition', role: 'Pianist',
       start: null, end: null, place: '1st', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'concerto'], summary: 'First place.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'concerto'], summary: 'I won first place in the Robert Turner Concerto Competition, as a piano soloist, one of three concerto competition placements on my record.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-mtac-oc', title: '2nd Place, MTAC Orange County Concerto Competition', org: 'MTAC Orange County', role: 'Pianist',
       start: null, end: null, place: '2nd', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'concerto'], summary: 'Second place.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'concerto'], summary: 'I placed second as a piano soloist in the Orange County Concerto Competition of the Music Teachers\' Association of California (MTAC).', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-mtac-sd', title: 'Honorable Mention, MTAC San Diego Concerto Competition', org: 'MTAC San Diego', role: 'Pianist',
       start: null, end: null, place: 'HM', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'concerto'], summary: 'Honorable Mention.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'concerto'], summary: 'I earned an Honorable Mention as a piano soloist in the San Diego Concerto Competition of the Music Teachers\' Association of California (MTAC).', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-bach', title: 'Honorable Mention, MTAC Bach Festival', org: 'MTAC', role: 'Pianist',
       start: null, end: null, place: 'HM', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'Bach'], summary: 'Honorable Mention.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'Bach'], summary: 'I earned an Honorable Mention at the Bach Festival of the Music Teachers\' Association of California (MTAC), performing Bach on piano.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'aw-csf', title: 'California Scholarship Federation', org: 'California Scholarship Federation', role: 'Member',
       start: null, end: null, place: 'Member', field: 'academics', category: ['award', 'academics'], page: 'academics',
-      tags: ['academics'], summary: 'Member.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['academics'], summary: 'I am a member of the California Scholarship Federation, the statewide academic honor society, with a 4.75 weighted and 3.92 unweighted GPA.', details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Music ----- */
     { id: 'rach2', title: 'Rachmaninoff Piano Concerto No. 2, third movement', org: 'With orchestra', role: 'Selected soloist',
       start: '2026', end: '2027', when: '2026–27 season', status: 'upcoming', category: ['music'], page: 'music',
       tags: ['piano', 'concerto', 'orchestra', 'Rachmaninoff'],
-      summary: 'Selected as soloist for the third movement of Rachmaninoff\'s Second Piano Concerto with orchestra.',
+      summary: 'I was selected as soloist to perform the third movement of Rachmaninoff\'s Piano Concerto No. 2 with orchestra in the 2026–27 season, and I am preparing it now.',
       details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'piano', title: 'Classical piano', org: 'Private study', role: 'Pianist, 12 years',
       start: null, end: 'present', when: '12 years', category: ['music'], page: 'music',
-      tags: ['piano', 'classical'], summary: 'Twelve years of classical piano: concerto competitions, festivals, solo recitals, and teaching.',
+      tags: ['piano', 'classical'], summary: 'I have studied classical piano for 12 years: concerto competitions (1st Place, Robert Turner; 2nd Place, Barum 2026), festivals, two solo concerts at California Baptist University, and teaching piano at school.',
       details: [], numbers: ['12 years'], links: [], people: [], featured: false },
 
     { id: 'cbu', title: 'Two solo concerts at California Baptist University', org: 'California Baptist University', role: 'Soloist',
       start: null, end: null, category: ['music'], page: 'music',
-      tags: ['piano', 'recital'], summary: 'Gave two solo piano concerts.', details: [], numbers: ['2 solo concerts'], links: [], people: [], featured: false },
+      tags: ['piano', 'recital'], summary: 'I gave two solo piano concerts at California Baptist University, in addition to my competition performances.', details: [], numbers: ['2 solo concerts'], links: [], people: [], featured: false },
 
     { id: 'piano-teaching', title: 'Piano teaching', org: '{o:troy}', role: 'Teacher',
       start: null, end: 'present', category: ['music', 'service'], page: 'music',
-      tags: ['piano', 'teaching'], summary: 'I teach piano at school.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'teaching'], summary: 'I teach piano on campus at Troy High School, passing on what I have learned in 12 years of classical training.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'iexplore', title: 'iExplore', org: '{o:iexplore}, music outreach', role: 'Vice President',
       start: '2025', end: 'present', when: 'Since 2024–25 (9th grade)', category: ['leadership', 'service', 'music'], page: 'leadership',
       tags: ['music outreach', 'senior living', 'concerts'],
-      summary: 'Organize monthly piano concerts at senior living homes in three partner locations, 100+ hours a year.',
+      summary: 'As Vice President of iExplore, I organize monthly piano concerts at senior living homes in three partner locations, 100+ hours a year. I founded branches in Eastvale and at OCSA and am planning Troy\'s first piano competition.',
       details: ['Founded branches in Eastvale and at OCSA.', 'Planning Troy\'s first piano competition.'],
       numbers: ['3 partner locations', '100+ hours a year', 'monthly concerts'], links: [], people: [], featured: false },
 
     { id: 'iexplore-branches', title: 'New iExplore branches in Eastvale and at OCSA', org: '{o:iexplore}', role: 'Founder of both branches',
       start: null, end: null, category: ['leadership', 'service', 'music'], page: 'leadership',
-      tags: ['music outreach'], summary: 'Started two new branches of the concert program.', details: [], numbers: ['2 branches'], links: [], people: [], featured: false },
+      tags: ['music outreach'], summary: 'I founded two new branches of iExplore, the music outreach program that brings monthly piano concerts to senior living homes: one in Eastvale and one at OCSA.', details: [], numbers: ['2 branches'], links: [], people: [], featured: false },
 
     { id: 'iexplore-competition', title: 'Troy\'s first piano competition', org: '{o:iexplore}', role: 'Organizer',
       start: null, end: null, status: 'planned', when: 'In planning', category: ['leadership', 'music'], page: 'music',
-      tags: ['piano', 'competition'], summary: 'Planning the first piano competition at Troy High School.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['piano', 'competition'], summary: 'Through iExplore, I am planning Troy High School\'s first piano competition, building on the monthly senior home concerts I organize as Vice President.', details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Leadership and service ----- */
     { id: 'tweb', title: 'TWEB, Troy Web Development Club', org: '{o:tweb}', role: 'President',
       start: '2025-10', end: 'present', category: ['leadership', 'engineering', 'service'], project: 'tweb', page: 'leadership',
       tags: ['web development', 'club', 'student studio', 'teaching'],
-      summary: 'Turned the club into a student web studio that builds paid sites for clubs, nonprofits, and local businesses. 23 new clients in fall 2026.',
+      summary: 'As president since Oct 2025, I turned TWEB (founded 2023) into a student web studio that builds paid sites for clubs, nonprofits, and local businesses. We signed 23 new clients in fall 2026, and I wrote the club\'s constitution and curriculum and teach weekly coding lessons.',
       details: [
         'Built a digital archive for the Orange County High School Wrestling Association.',
         'Wrote the club\'s constitution and curriculum, and teach weekly coding lessons.',
@@ -419,23 +420,23 @@
     { id: 'tweb-wrestling', title: 'Digital archive for the OC High School Wrestling Association', org: '{o:tweb}', role: 'President and builder',
       start: '2026', end: null, when: 'Fall 2026', category: ['engineering', 'service'], project: 'tweb', page: 'projects',
       tags: ['web development', 'archive', 'client work'],
-      summary: 'A digital archive for the Orange County High School Wrestling Association, one of the club\'s fall 2026 commissions.',
+      summary: 'As TWEB president, I built a digital archive for the Orange County High School Wrestling Association, one of the 23 client commissions the club signed in fall 2026.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'tweb-hack', title: 'Troy Hack', org: '{o:tweb}', role: 'Organizer',
       start: '2026', end: '2027', when: 'Winter 2026–27, in planning', status: 'planned', category: ['leadership'], project: 'tweb', page: 'leadership',
-      tags: ['hackathon'], summary: 'Organizing our first school-wide hackathon (the TWEB Mini-Hack).', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['hackathon'], summary: 'I am organizing Troy Hack (the TWEB Mini-Hack), our first school-wide hackathon, planned for winter 2026–27 through the Troy Web Development Club.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'la-tech-week', title: 'LA Tech Week Hackathon', org: 'LA Tech Week', role: 'Co-organizer and host, with {p:brooke-li} and {p:tsz-steven-liang}',
       start: '2026-10', end: null, category: ['leadership'], page: 'leadership',
       tags: ['hackathon', 'event', 'transportation'],
-      summary: 'We applied to host an official LA Tech Week hackathon and built it around the Los Angeles traffic crisis. Partiful RSVPs hit full capacity.',
+      summary: 'With two classmates, I applied to host an official LA Tech Week hackathon in Oct 2026 and built it around the Los Angeles traffic crisis. We co-hosted the event, and Partiful RSVPs hit full capacity.',
       details: [], numbers: ['full capacity'], links: [], people: ['brooke-li', 'tsz-steven-liang'], featured: false },
 
     { id: 'science-club', title: 'The Science Club', org: '{o:science-club}', role: 'Co-founder, COO, and Biomedical Engineering Group Lead',
       start: '2024-11', end: 'present', category: ['leadership', 'service'], page: 'leadership',
       tags: ['STEM outreach', 'science bowls', 'mentoring'],
-      summary: 'Run weekly meetings for 500+ students in California and Washington, and organize the National Biology Bowl and National Astronomy Bowl.',
+      summary: 'I co-founded The Science Club in Nov 2024 and, as COO, run weekly meetings for 500+ students in California and Washington. I organize the National Biology Bowl and National Astronomy Bowl and lead the Biomedical Engineering Group.',
       details: [
         'Coach science fair research groups.',
         'Helped members publish books on Amazon and pitch the AI Life Guardian project to VCs.',
@@ -445,66 +446,66 @@
 
     { id: 'bowls', title: 'National Biology Bowl and National Astronomy Bowl', org: '{o:science-club}', role: 'Organizer',
       start: null, end: 'present', when: 'Since 2024–25', category: ['leadership', 'service'], page: 'leadership',
-      tags: ['science bowls', 'competition'], summary: 'Organize both national bowls through The Science Club.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['science bowls', 'competition'], summary: 'Through The Science Club, I organize two national student competitions, the National Biology Bowl and the National Astronomy Bowl, since 2024–25.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'tedx', title: 'TEDx talk, Seattle', org: '{o:science-club}', role: 'Speaker',
       start: null, end: null, category: ['conference', 'leadership'], page: 'leadership',
-      tags: ['talk', 'public speaking'], summary: 'Gave a TEDx talk in Seattle through The Science Club.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['talk', 'public speaking'], summary: 'I gave a TEDx talk in Seattle through The Science Club, the student organization I co-founded that runs weekly meetings for 500+ students in California and Washington.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'mentoring', title: 'Mentoring Science Club members', org: '{o:science-club}', role: 'Biomedical Engineering Group Lead',
       start: null, end: 'present', category: ['service', 'leadership'], page: 'leadership',
-      tags: ['mentoring', 'science fair'], summary: 'Coach science fair research groups; helped members publish books on Amazon and pitch the AI Life Guardian project to VCs.',
+      tags: ['mentoring', 'science fair'], summary: 'As Biomedical Engineering Group Lead, I coach Science Club science fair research groups, and I helped members publish books on Amazon and pitch the AI Life Guardian project to VCs.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'njrotc', title: 'NJROTC', org: '{o:troy}', role: 'Petty Officer Second Class',
       start: '2024', end: '2026', category: ['leadership'], page: 'leadership',
-      tags: ['NJROTC'], summary: 'Navy Junior ROTC, reaching Petty Officer Second Class.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['NJROTC'], summary: 'I served in Troy High School\'s Navy Junior ROTC unit from 2024 to 2026, reaching Petty Officer Second Class, and programmed the unit\'s competition drone.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'channel', title: 'YouTube and Instagram channel', org: 'Self-published', role: 'Creator',
       start: '2026', end: 'present', category: ['leadership'], page: 'about',
-      tags: ['video', 'media', 'science communication'], summary: 'Videos documenting my engineering and research projects. Links coming soon.',
+      tags: ['video', 'media', 'science communication'], summary: 'I make YouTube and Instagram videos documenting my engineering and research projects, starting in 2026. Channel links are coming soon.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Athletics ----- */
     { id: 'swim', title: 'Troy High School Swim and Dive', org: '{o:troy}', role: 'Swimmer',
       start: '2024', end: '2026', category: ['athletics'], page: 'about',
-      tags: ['swimming'], summary: 'Scholar Athlete Award and Athletic Award in 2025 and 2026. Crestview League winner.',
+      tags: ['swimming'], summary: 'I swam for Troy High School Swim and Dive from 2024 to 2026 and earned the Scholar Athlete Award and the Athletic Award in both 2025 and 2026. The team won the Crestview League.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Publications and submissions ----- */
     { id: 'pub-embc', title: '"Brain or face?" Emotif artifact audit', org: 'IEEE EMBC 2027', role: 'Author',
       start: '2026', end: null, status: 'in preparation', when: 'In preparation', category: ['publication', 'research'], project: 'emotif', page: 'research',
-      tags: ['paper'], summary: 'Full paper in preparation for IEEE EMBC 2027; arXiv preprint planned.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['paper'], summary: 'My full paper on the Emotif artifact audit, measuring how much consumer-EEG emotion decoding is really blink and jaw-muscle signal, is in preparation for IEEE EMBC 2027, with an arXiv preprint planned.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'pub-jei', title: 'Emotif human study manuscript', org: 'Journal of Emerging Investigators', role: 'Author',
       start: '2026', end: null, status: 'in preparation', when: 'In preparation', category: ['publication', 'research'], project: 'emotif', page: 'research',
-      tags: ['paper'], summary: 'Manuscript in preparation for the Journal of Emerging Investigators.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['paper'], summary: 'I am writing up the pre-registered, IRB-reviewed 20-participant Emotif human study (personal calibration, then closed loop versus sham) for the Journal of Emerging Investigators.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'pub-coh', title: 'City of Hope Visium HD manuscript', org: '{o:city-of-hope}', role: 'Co-author, with my mentor',
       start: '2026', end: null, status: 'in preparation', when: 'In preparation', category: ['publication', 'research'], page: 'research',
-      tags: ['paper'], summary: 'Manuscript in preparation with {p:xiwei-wu}.', details: [], numbers: [], links: [], people: ['xiwei-wu'], featured: false },
+      tags: ['paper'], summary: 'I am co-authoring a manuscript with my mentor {p:xiwei-wu} on single-cell reconstruction of Visium HD lung adenocarcinoma data and where CD8 T cells sit relative to tumor cells.', details: [], numbers: [], links: [], people: ['xiwei-wu'], featured: false },
 
     { id: 'pub-jshs', title: 'Junior Science and Humanities Symposium paper', org: 'JSHS, Southern California', role: 'Author',
       start: '2026', end: null, status: 'submitted', when: 'Fall 2026', category: ['publication', 'research'], page: 'research',
-      tags: ['paper', 'science fair'], summary: 'Research paper submitted.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['paper', 'science fair'], summary: 'I submitted a research paper on Project Emotif to the Junior Science and Humanities Symposium, Southern California region, in fall 2026.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'pub-nss', title: 'Space settlement design paper', org: '{o:nss} Space Settlement Design Contest', role: 'Co-author',
       start: '2026', end: null, category: ['publication', 'engineering'], project: 'nss', page: 'projects',
-      tags: ['design paper'], summary: '50-page design paper for a 10,000-resident settlement. First Place.', details: [], numbers: ['50 pages'], links: [], people: [], featured: false },
+      tags: ['design paper'], summary: 'I co-wrote the 50-page Ad Astra Project design paper for a 10,000-resident space settlement, covering the docking, launch, and healthcare systems I designed. It won First Place in the NSS contest.', details: [], numbers: ['50 pages'], links: [], people: [], featured: false },
 
     /* ----- Conferences ----- */
     { id: 'isdc', title: 'International Space Development Conference 2026', org: 'ISDC, Hilton McLean Tysons Corner, McLean, VA', role: 'Presenter',
       start: '2026-06', end: null, when: 'June 4–7, 2026', category: ['conference'], project: 'nss', page: 'projects',
-      tags: ['aerospace', 'presentation'], summary: 'Presented The Ad Astra Project, our First Place space settlement design, at ISDC 2026 (June 4–7, McLean, Virginia).', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['aerospace', 'presentation'], summary: 'Our team presented The Ad Astra Project, our First Place space settlement design, at the International Space Development Conference, June 4–7, 2026, in McLean, Virginia.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'jamboree', title: 'iGEM Grand Jamboree 2026', org: '{o:igem}', role: 'Team Renata, Human Practices',
       start: '2026', end: null, when: 'Fall 2026', category: ['conference', 'research'], page: 'research',
-      tags: ['synthetic biology'], summary: 'Team Renata presented its proof-of-concept probiotic and earned a Silver Medal.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['synthetic biology'], summary: 'Team Renata presented its proof-of-concept probiotic for detoxifying secondary bile acids at the 2026 iGEM Grand Jamboree and earned a Silver Medal. My part was Human Practices, including outreach at Soka University.', details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Academics ----- */
     { id: 'troy', title: 'Troy High School, Engineering Pathway', org: '{o:troy}', role: 'Student, Class of 2028',
       start: '2024', end: '2028', category: ['academics'], page: 'academics',
-      tags: ['school'], summary: 'GPA 4.75 weighted, 3.92 unweighted. Engineering Pathway in Fullerton, California.',
+      tags: ['school'], summary: 'I am in Troy High School\'s Engineering Pathway in Fullerton, California, Class of 2028, with a 4.75 weighted and 3.92 unweighted GPA.',
       details: [], numbers: ['4.75', '3.92'], links: [], people: [], featured: false },
 
     { id: 'sat', title: 'SAT 1510', org: 'College Board', role: '',
@@ -686,7 +687,7 @@
       tools: ['Python', 'JavaScript', 'Unreal Engine 5', 'OSC', 'Emotiv Insight'], figures: ['eeg', 'emotif-pipeline'], links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/emotif', kind: 'source' }], research: 'emotif' },
 
     { id: 'bioship', entry: 'bioship', title: 'BioShip', kicker: 'Creator and designer · 2026',
-      summary: 'A free 3D ocean-voyage study game for USABO and AP Biology students.',
+      summary: 'A free 3D ocean-voyage study game for USABO and AP Biology students, with 1,225 original questions I wrote across 30 islands, 1v1 duels, and a live leaderboard.',
       problem: 'USABO and AP Biology review is mostly flashcards and long question banks. It is hard to stay with it, and hard to practice against other people.',
       built: ['A three.js voyage across 30 islands in 10 seas.', 'Difficulty modes, a ranked mode, and 1v1 duels joined by game code.', 'A Firebase live leaderboard; the game installs as a web app.'],
       results: ['1,225 original USABO and AP Biology questions.', 'Free and live on the web.'],
@@ -719,7 +720,7 @@
       tools: ['systems design', 'technical writing'], figures: ['nss-systems'], links: [], research: 'nss' },
 
     { id: 'robosub', entry: 'robosub', title: 'RoboSub', kicker: 'Software and build specialist · Nov 2024 – Jul 2026', hero: 'robosub-2025-ryan-pool.jpg', heroPhoto: true,
-      summary: 'Computer vision for a $40,000+ autonomous submarine. Semifinalist in 2025 and 2026.',
+      summary: 'I programmed computer vision for a $40,000+ autonomous submarine and did build work on the vehicle. Semifinalist in 2025 and 2026.',
       problem: 'An autonomous submarine has to find and identify its targets underwater with no one driving it.',
       built: ['Programmed the computer vision, using ZED 2i stereo cameras.', 'Build work on the vehicle.'],
       results: ['Semifinalist in 2025.', 'Semifinalist again in 2026.'],
@@ -727,7 +728,7 @@
       tools: ['computer vision', 'ZED 2i'], figures: ['robosub'], links: [] },
 
     { id: 'drone', entry: 'drone', title: 'REC Foundation Aerial Drone', kicker: 'Drone programmer · Oct 2024 – May 2026', hero: 'drone-nationals-2025.jpg', heroPhoto: true,
-      summary: 'Autonomous flight logic for a competition drone.',
+      summary: 'Autonomous flight logic I wrote for the Troy NJROTC competition drone. National First Place Coding Award (2026) and Skills and Teamwork Mission Champion in San Diego (2026).',
       problem: 'An autonomous drone has to fly on its own code, with no pilot.',
       built: ['Wrote the autonomous flight logic.'],
       results: ['National First Place Coding Award (May 2026).', 'Skills Mission Champion and Teamwork Mission Champion, City of San Diego aerial drone competition (2026).', 'Two-time National Qualifier.'],
@@ -871,7 +872,7 @@
     { entry: 'emotif-study', label: 'Human study', text: 'Running the pre-registered, IRB-reviewed Emotif study with 20 participants.' },
     { entry: 'rach2', label: 'Concerto', text: 'Preparing the third movement of Rachmaninoff\'s Second Concerto as soloist with orchestra.' },
     { entry: 'tweb', label: 'Studio', text: 'Building sites for TWEB\'s 23 new fall clients, including the OC High School Wrestling Association archive.' },
-    { entry: 'breathing', label: 'Waiting on', text: 'Space Apps global nomination results for The Breathing Ground.' }
+    { entry: 'breathing', label: 'Waiting on', text: 'Space Apps global nomination results for The Breathing Ground, the NISAR subsidence map my 6-person team built.' }
   ];
 
   var academics = {
@@ -888,7 +889,8 @@
       { exam: 'Music Theory', score: 4 }
     ],
     current: ['AP Calculus BC', 'AP Physics 1', 'AP Biology', 'AP Chinese Language and Culture', 'AP U.S. History', 'A Level English Language', 'A Level Design and Technology'],
-    honors: ['California Scholarship Federation', 'NVIDIA Jetson AI Specialist Certification (2024)']
+    honors: ['California Scholarship Federation', 'NVIDIA Jetson AI Specialist Certification (2024)'],
+    honorEntries: ['aw-csf', 'aw-nvidia']
   };
 
   /* Skills matrix. projects: ids from `projects` or `research`, where a

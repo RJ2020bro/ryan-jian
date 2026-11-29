@@ -457,6 +457,8 @@ svg .grid { stroke: var(--rule); stroke-width: 1; }
 .rs-cols li, .blk li { padding-left: 20px; position: relative; max-width: 38em; }
 .rs-cols li::before, .blk li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 2px; background: var(--pink); }
 .rs-status { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; padding: 24px; background: var(--surface-2); border-radius: var(--radius); }
+.rs-layout > div { min-width: 0; }
+.rs-photos { margin-top: 36px; }
 .rs-status p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
 .rs-status h4 { font: 650 1rem/1.2 var(--display); margin-bottom: 8px; color: var(--ink); }
 .rs-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }

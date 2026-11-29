@@ -322,37 +322,54 @@
     function ensure() {
       if (!AC) return null;
       if (!ctx) {
-        ctx = new AC(); master = ctx.createGain(); master.gain.value = .2;
-        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
-        var dl = ctx.createDelay(); dl.delayTime.value = .21; var fb = ctx.createGain(); fb.gain.value = .25; var wet = ctx.createGain(); wet.gain.value = .22;
-        master.connect(lp); lp.connect(ctx.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ctx.destination);
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = .3;
+        var limiter = ctx.createDynamicsCompressor();
+        master.connect(limiter);
+        limiter.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') ctx.resume();
       return ctx;
     }
     function setSound(on) {
-      soundOn = on && !!AC; if (soundOn) ensure();
-      if (tog) { tog.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); $('span', tog).textContent = soundOn ? 'Sound on' : 'Sound off'; var w = $('.w', tog); if (w) w.setAttribute('d', soundOn ? 'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11' : 'M17 9l4 6M21 9l-4 6'); }
+      soundOn = on && !!AC;
+      if (soundOn) ensure();
+      if (master) master.gain.setTargetAtTime(soundOn ? .3 : 0, ctx.currentTime, .012);
+      if (tog) { tog.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); $('span', tog).textContent = soundOn ? 'Mute piano' : 'Enable sound'; var w = $('.w', tog); if (w) w.setAttribute('d', soundOn ? 'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11' : 'M17 9l4 6M21 9l-4 6'); }
     }
     function tone(midi) {
       if (!soundOn) return; var c = ensure(); if (!c) return;
-      var f = 440 * Math.pow(2, (midi - 69) / 12), t = c.currentTime, g = c.createGain();
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.8, t + .008); g.gain.exponentialRampToValueAtTime(.22, t + .35); g.gain.exponentialRampToValueAtTime(.0001, t + 1.9);
-      var o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
-      o1.type = 'triangle'; o1.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = .22;
-      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
-      o1.start(t); o2.start(t); o1.stop(t + 2); o2.stop(t + 2);
+      var pitch = 440 * Math.pow(2, (midi - 69) / 12);
+      var time = c.currentTime;
+      var sustain = Math.max(.55, 1.75 * Math.pow(2, (60 - midi) / 30));
+      // The higher partials decay earlier than the fundamental, like a piano strike.
+      [1, .24, .13, .055].forEach(function (amplitude, i) {
+        var envelope = c.createGain(), partial = c.createOscillator();
+        var decay = sustain / (1 + i * .65);
+        partial.type = 'sine';
+        partial.frequency.value = pitch * (i + 1) * (1 + .00055 * i * i);
+        envelope.gain.setValueAtTime(.0001, time);
+        envelope.gain.exponentialRampToValueAtTime(amplitude * .46, time + .006);
+        envelope.gain.exponentialRampToValueAtTime(amplitude * .16, time + .11);
+        envelope.gain.exponentialRampToValueAtTime(.0001, time + .12 + decay);
+        partial.connect(envelope);
+        envelope.connect(master);
+        partial.onended = function () { partial.disconnect(); envelope.disconnect(); };
+        partial.start(time);
+        partial.stop(time + .13 + decay);
+      });
     }
     var NAMES = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'];
-    var BLACK = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 }, btns = [], focusI = 0, span = 0;
+    var BLACK = { 1: -.08, 3: .08, 6: -.10, 8: 0, 10: .10 }, btns = [], focusI = 0, span = 0;
     function build() {
       var want = window.innerWidth < 640 ? 12 : 24; if (want === span) return; span = want;
-      var nw = 0; for (var m = 60; m <= 60 + span; m++) if (!BLACK[m % 12]) nw++;
+      var nw = 0; for (var m = 60; m <= 60 + span; m++) if (!((m % 12) in BLACK)) nw++;
       keys.style.setProperty('--nw', nw);
       var html = '', wi = 0;
       for (var m2 = 60; m2 <= 60 + span; m2++) {
-        var pc = m2 % 12, oct = Math.floor(m2 / 12) - 1, b = !!BLACK[pc], lab = NAMES[pc] + ' ' + oct;
-        html += '<button type="button" class="key ' + (b ? 'b' : 'w') + '" data-m="' + m2 + '" aria-label="' + lab + '" tabindex="-1"' + (b ? ' style="left:' + (wi / nw * 100) + '%"' : '') + '>' + (!b && pc === 0 ? '<span class="kl" aria-hidden="true">C' + oct + '</span>' : '') + '</button>';
+        var pc = m2 % 12, oct = Math.floor(m2 / 12) - 1, b = pc in BLACK, lab = NAMES[pc] + ' ' + oct;
+        html += '<button type="button" class="key ' + (b ? 'b' : 'w') + '" data-m="' + m2 + '" aria-label="' + lab + '" tabindex="-1"' + (b ? ' style="left:' + ((wi + BLACK[pc]) / nw * 100) + '%"' : '') + '>' + (!b && pc === 0 ? '<span class="kl" aria-hidden="true">C' + oct + '</span>' : '') + '</button>';
         if (!b) wi++;
       }
       keys.innerHTML = html;
@@ -368,24 +385,24 @@
     var pressing = false;
     keys.addEventListener('pointerdown', function (e) {
       var b = e.target.closest('.key'); if (!b) return; e.preventDefault();
-      if (!soundOn) setSound(true);
       pressing = true; hit(b, true);
       if (e.pointerType !== 'mouse') keys.setPointerCapture(e.pointerId);
     });
     keys.addEventListener('pointermove', function (e) {
       var el = D.elementFromPoint(e.clientX, e.clientY), b = el && el.closest && el.closest('.key');
       if (!b || !keys.contains(b)) return;
-      if (pressing || e.pointerType === 'mouse') hit(b);
+      if (pressing) hit(b);
     });
     window.addEventListener('pointerup', function () { pressing = false; });
-    keys.addEventListener('click', function (e) { if (e.detail === 0) { var b = e.target.closest('.key'); if (b) { if (!soundOn) setSound(true); hit(b, true); } } });
+    window.addEventListener('pointercancel', function () { pressing = false; });
+    keys.addEventListener('click', function (e) { if (e.detail === 0) { var b = e.target.closest('.key'); if (b) hit(b, true); } });
     var MAP = 'awsedftgyhujk';
     keys.addEventListener('keydown', function (e) {
       var i = Math.max(0, btns.indexOf(D.activeElement)), j = -1;
       if (e.key === 'ArrowRight') j = i + 1; else if (e.key === 'ArrowLeft') j = i - 1; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = btns.length - 1;
       if (j > -1) { e.preventDefault(); j = clamp(j, 0, btns.length - 1); btns[i].tabIndex = -1; btns[j].tabIndex = 0; btns[j].focus(); focusI = j; return; }
       var k = MAP.indexOf((e.key || '').toLowerCase());
-      if (k > -1 && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); if (!soundOn) setSound(true); hit(btns[k], true); }
+      if (k > -1 && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); hit(btns[k], true); }
     });
     if (tog) tog.addEventListener('click', function () { setSound(!soundOn); });
     window.addEventListener('resize', build);

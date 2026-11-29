@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/refinement.css">
 <link rel="stylesheet" href="assets/portfolio-design.css">
+<link rel="stylesheet" href="assets/reading.css">
 </head>
 <body data-page="music">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +36,12 @@
     </nav>
     <div class="tools">
       <button type="button" class="icon-btn" data-palette aria-label="Search everything (press / or Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="search-label">Search</span><kbd aria-hidden="true">/</kbd></button>
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button type="button" class="icon-btn language-toggle" data-language-toggle aria-label="Switch to Simplified Chinese" translate="no" hidden><span lang="zh-Hans">中文</span></button>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+        <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+        <svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 14.1A8.9 8.9 0 0 1 9.9 3.3 8.9 8.9 0 1 0 20.7 14.1Z"/></svg>
+        <span data-theme-label>Light</span>
+      </button>
       <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
   </div>
@@ -52,8 +58,8 @@
     </div>
     <div class="hm-video" data-video="barum"></div>
   </div>
-  <div class="keys-wrap">
-    <div class="keys-bar"><p id="keys-hint">Hover or tap the keys to play. Sound stays off until you tap a key or the switch.</p><button type="button" class="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M17 9l4 6M21 9l-4 6"/></svg><span>Sound off</span></button></div>
+  <div class="wrap keys-wrap">
+    <div class="keys-bar"><div><h2>Play the piano</h2><p id="keys-hint">Enable sound, then tap or click a key. Use the arrow keys to move and Enter to play.</p></div><button type="button" class="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M17 9l4 6M21 9l-4 6"/></svg><span>Enable sound</span></button></div>
     <div class="keys" id="keys" role="group" aria-label="Piano keys" aria-describedby="keys-hint"></div>
   </div>
 </section>
@@ -135,5 +141,6 @@
 <script src="assets/heroes.js" defer></script>
 <script src="assets/ux.js" defer></script>
 <script src="assets/refinement.js" defer></script>
+<script src="assets/language.js" defer></script>
 </body>
 </html>

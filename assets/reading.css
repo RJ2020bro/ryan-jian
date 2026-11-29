@@ -120,7 +120,6 @@ main :is(.rs-status, .research-index, .record-paths a, .case-card, .ab-side, .st
 body[data-page="home"] .hh-name { font-size: clamp(4rem, 10vw, 9rem); }
 body[data-page="home"] .swap { font-size: clamp(1.65rem, 3.15vw, 2.65rem); line-height: 1.15; }
 body[data-page="home"] .editorial-work { padding-block: clamp(44px, 7vw, 90px); }
-:root[data-theme="light"] .hero-home .pointer-field, :root[data-theme="light"] .studio-hero .pointer-field { display: none; }
 main .studio-section-head h2, main .record-browser-head h2 { font-size: clamp(2.4rem, 5.4vw, 4.7rem); }
 main .research-atlas .rs-top h2 { font-size: clamp(1.8rem, 3.25vw, 2.8rem); line-height: 1.16; }
 main .research-index h3 { margin-bottom: 13px; }

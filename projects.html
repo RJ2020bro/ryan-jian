@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/refinement.css">
 <link rel="stylesheet" href="assets/portfolio-design.css">
 <link rel="stylesheet" href="assets/reading.css">
+<link rel="stylesheet" href="assets/experiences.css">
 </head>
 <body data-page="projects">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,11 +52,11 @@
   <div class="wrap studio-intro">
     <div class="studio-copy">
       <p class="kicker">Engineering, software &amp; hardware</p>
-      <h1>Things I <em>built.</em></h1>
+      <h1>Engineering <em>projects</em></h1>
       <p class="lede">Projects from the workbench, the pool, and the lab. Browse the photographs, then open a case study to see what I made and how it worked.</p>
       <div class="studio-actions">
         <a class="btn" href="#studio-roll">Explore the photo roll ↓</a>
-        <a class="btn line" href="#case-studies">Case studies</a>
+        <a class="btn line" href="#robosub-comparison">RoboSub walkthrough</a>
         <a class="btn line" href="portfolio.html">Maker portfolio</a>
       </div>
     </div>
@@ -68,13 +69,14 @@
 <section class="sec studio-roll" id="studio-roll" aria-labelledby="studio-roll-heading">
   <div class="wrap">
     <header class="studio-section-head">
-      <div><h2 id="studio-roll-heading">The photo <em>roll.</em></h2><p>Drag or swipe the roll. Open any frame for the full photograph.</p></div>
+      <div><h2 id="studio-roll-heading">Project photos</h2><p>Drag or swipe the roll. Open any frame for the full photograph.</p></div>
       <button class="btn line" type="button" id="open-orbit" hidden>Open 3D viewer <span aria-hidden="true">◎</span></button>
     </header>
     <div id="studio-viewer"></div>
     <noscript><p><a href="gallery.html">Browse the gallery</a></p></noscript>
   </div>
 </section>
+<section class="sec robosub-experience" id="robosub-comparison" data-robosub-experience></section>
 <section class="sec studio-case-section" id="case-studies" aria-labelledby="studio-case-heading">
   <div class="wrap">
     <header class="studio-section-head">
@@ -84,12 +86,18 @@
     <div class="pgrid" id="pgrid"></div>
   </div>
 </section>
+<section class="sec underwater-designs" aria-labelledby="underwater-designs-title" data-gallery-sec>
+  <div class="wrap">
+    <h2 id="underwater-designs-title">Underwater robot designs</h2>
+    <div data-gallery="group:underwater-designs" data-label="Underwater robot designs"></div>
+  </div>
+</section>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h2>Ask me about <em>any of this.</em></h2>
+        <h2>Contact</h2>
         <p class="copy-row"><a href="mailto:ryan.huskyboy@gmail.com">ryan.huskyboy@gmail.com</a><button type="button" class="btn line" data-copy="ryan.huskyboy@gmail.com">Copy email</button></p>
       </div>
       <div><span class="meta">Pages</span><ul>
@@ -137,6 +145,8 @@
 <script src="assets/ux.js" defer></script>
 <script src="assets/refinement.js" defer></script>
 <script src="assets/studio.js" defer></script>
+<script src="assets/visual-world.js" defer></script>
+<script src="assets/experiences.js" defer></script>
 <script src="assets/language.js" defer></script>
 </body>
 </html>

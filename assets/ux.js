@@ -81,7 +81,7 @@
   }
 
   /* ---------- Keyboard shortcuts sheet ("?") ---------- */
-  var GO = { h: 'index.html', r: 'research.html', p: 'projects.html', e: 'archive.html', a: 'awards.html', m: 'music.html', l: 'fun.html', g: 'gallery.html' };
+  var GO = { h: 'index.html', r: 'portfolio.html#research', p: 'portfolio.html#projects', e: 'about.html#record', a: 'about.html#awards', m: 'fun.html#music', l: 'fun.html', g: 'fun.html#photos' };
   var sheet = null, pendingG = 0;
   function openSheet() {
     if (!sheet) {

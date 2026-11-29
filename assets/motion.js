@@ -12,9 +12,7 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   /* ---------- Section highlighting in the main nav ---------- */
-  var GROUP = { research: 'research', projects: 'projects', project: 'projects', portfolio: 'portfolio',
-    fun: 'fun', music: 'fun', gallery: 'fun', leadership: 'fun',
-    about: 'about', awards: 'about', academics: 'about', archive: 'about' };
+  var GROUP = { home: 'home', research: 'portfolio', projects: 'portfolio', project: 'portfolio', portfolio: 'portfolio', fun: 'fun', music: 'fun', gallery: 'fun', leadership: 'fun', about: 'about', awards: 'about', academics: 'about', archive: 'about' };
   var pg = D.body.getAttribute('data-page'), grp = GROUP[pg];
   if (grp) $$('.nav a[data-p]').forEach(function (a) { if (a.getAttribute('data-p') === grp) a.setAttribute('aria-current', 'page'); });
 
@@ -112,13 +110,11 @@
     }, { passive: true });
   }
 
-  if (!isHome) return;
-
   /* ---------- Velocity marquee ---------- */
-  var heroSec = $('.hero-home');
+  var heroSec = isHome && $('.hero-home');
   if (heroSec) {
     var star = '<svg class="rj-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
-    var items = ['Medical devices', '<em>Brain-computer interfaces</em>', 'NSS First Prize', '<em>iGEM Silver</em>', 'RoboSub semifinalist ×2', '<em>Concerto winner</em>', 'City of Hope research', '<em>23 clients · TWEB</em>'];
+    var items = ['Medical devices', '<em>Brain-computer interfaces</em>', 'NSS First Prize', 'RoboSub semifinalist ×2', '<em>Concerto winner</em>', 'City of Hope research', '<em>23 clients · TWEB</em>'];
     var row = items.map(function (t) { return '<span class="rj-marquee-item">' + t + star + '</span>'; }).join('');
     var mq = D.createElement('section'); mq.className = 'rj-marquee'; mq.setAttribute('aria-label', 'Highlights');
     mq.innerHTML = '<div class="rj-marquee-track"><div class="rj-marquee-row">' + row + '</div><div class="rj-marquee-row" aria-hidden="true">' + row + '</div></div>';
@@ -144,15 +140,15 @@
   }
 
   /* ---------- Nearness lab ---------- */
-  var anchor = $('#research-evidence');
+  var anchor = $('#coh-lab-anchor');
   if (anchor) {
     var sec = D.createElement('section'); sec.className = 'review-section rj-near'; sec.id = 'nearness'; sec.setAttribute('aria-labelledby', 'nearness-title');
     sec.innerHTML =
       '<div class="wrap rj-near-grid">' +
         '<div class="rj-near-copy">' +
-          '<p class="review-kicker">Interactive · From my City of Hope research</p>' +
-          '<h2 id="nearness-title">Distance is symmetric. <span class="rj-dim">Nearness is not.</span></h2>' +
-          '<p>In a lung tumor, I measured how far each killer T cell sat from its nearest tumor cell, then flipped the question. Switch perspectives on the simulated tissue and watch the same cells tell two different stories.</p>' +
+          '<p class="review-kicker">Interactive figure · City of Hope</p>' +
+          '<h2 id="nearness-title">Distance, measured from both sides</h2>' +
+          '<p>In a lung tumor, I measured how far each killer T cell sat from its nearest tumor cell, then flipped the question. Switch perspective on the simulated tissue to compare the two measurements.</p>' +
           '<div class="rj-near-stats"><div><strong data-n="med">–</strong><small data-n="medlab">Median distance, T cell to nearest tumor cell</small></div><div><strong data-n="cov">–</strong><small>Tumor cells with a T cell within 25 µm</small></div></div>' +
           '<div class="rj-near-legend"><span><i style="background:var(--electric,#9be7f3)"></i>Killer T cell</span><span><i style="background:var(--coral,#ffaf98)"></i>Tumor cell</span><span>Click the tissue to add T cells. Hover a cell to trace its nearest neighbor and back.</span></div>' +
           '<p class="rj-near-note">Simulated tissue for illustration. In my real section, median T cell distance was 14 µm in grade 2 regions and 37 µm in grade 3, and most tumor cells had no T cell within 25 µm.</p>' +
@@ -269,4 +265,32 @@
     W.addEventListener('resize', function () { if (started) { size(); draw(); } });
   }
 
+})();
+
+/* In-page section navigation: highlight the section in view. */
+(function () {
+  'use strict';
+  var nav = document.querySelector('.v3-subnav'); if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }).filter(Boolean);
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { if (a.hash === '#' + e.target.id) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function (s) { io.observe(s); });
+})();
+
+/* Expandable long lists, such as the full record. */
+(function () {
+  'use strict';
+  var D = document;
+  function open(id) { var el = D.getElementById(id); if (!el) return; el.classList.add('open'); var b = D.querySelector('[data-expand="' + id + '"]'); if (b) b.parentNode.hidden = true; }
+  D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-expand]'); if (b) open(b.getAttribute('data-expand')); });
+  var clip = D.getElementById('ax-clip'); if (!clip) return;
+  var u = new URLSearchParams(location.search);
+  if (u.toString() || /^#e-/.test(location.hash)) open('ax-clip');
+  D.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('#record')) open('ax-clip'); });
+  D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#ax-chips, #ax-view')) open('ax-clip'); });
 })();

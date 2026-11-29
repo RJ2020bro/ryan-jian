@@ -54,12 +54,12 @@
     return out;
   }
   function catLabel(c) { return (RJ.categories[c] || { label: c }).label; }
-  var PAGE_FILE = { research: 'research.html', projects: 'projects.html', awards: 'awards.html', leadership: 'leadership.html', music: 'music.html', academics: 'academics.html', about: 'about.html' };
+  var PAGE_FILE = { research: 'research.html', projects: 'portfolio.html', awards: 'about.html', leadership: 'fun.html', music: 'fun.html', academics: 'about.html', about: 'about.html' };
   function href(e) {
     if (resById(e.id)) return 'research.html#e-' + e.id;
     if (e.page === 'projects' && e.project) return 'project.html?id=' + e.project;
     if (e.page && PAGE_FILE[e.page]) return PAGE_FILE[e.page] + '#e-' + e.id;
-    return 'archive.html#e-' + e.id;
+    return 'about.html#e-' + e.id;
   }
   function levelBadge(l) { return l ? '<span class="badge l-' + esc(l) + '" title="Level stated in source">' + esc(l) + '</span>' : ''; }
   function statusPill(s) { return s ? '<span class="pill' + (s === 'ongoing' || s === 'upcoming' ? ' on' : '') + '">' + esc(s) + '</span>' : ''; }
@@ -186,8 +186,7 @@
   var PAGES = [
     ['Portfolio', 'portfolio.html'],
     ['Selected investigations', 'index.html#research-evidence'],
-    ['Home', 'index.html'], ['Research', 'research.html'], ['Projects', 'projects.html'],  ['Gallery: photos', 'gallery.html'], ['Life outside the lab', 'fun.html'], ['Everything: the archive', 'archive.html'],
-    ['Awards', 'awards.html'], ['Leadership and service', 'leadership.html'], ['Music', 'music.html'], ['Academics and skills', 'academics.html'], ['About and CV', 'about.html']
+    ['Home', 'index.html'], ['Portfolio: research and engineering', 'portfolio.html'], ['Research write-ups', 'research.html'], ['Engineering projects', 'portfolio.html#projects'], ['Outside the lab', 'fun.html'], ['Music', 'fun.html#music'], ['Leadership and service', 'fun.html#service'], ['Photos', 'fun.html#photos'], ['About and CV', 'about.html'], ['Awards', 'about.html#awards'], ['Academics and skills', 'about.html#academics'], ['Full activity record', 'about.html#record']
   ];
   function paletteItems() {
     var items = [];
@@ -197,7 +196,7 @@
     RJ.entries.forEach(function (e) {
       items.push({ t: plain(e.title), s: [plain(e.role), plain(e.org), when(e)].filter(Boolean).join(' · '), d: plain(e.summary), k: catLabel(e.category[0]), url: href(e), hay: [plain(e.role), plain(e.summary), (e.tags || []).join(' '), e.category.join(' '), (e.details || []).map(plain).join(' ')].join(' ') });
     });
-    Object.keys(RJ.people).forEach(function (id) { var p = RJ.people[id]; items.push({ t: p.name, s: p.role, k: 'Person', url: 'archive.html?q=' + encodeURIComponent(p.name.replace(/^(Dr\.|Mrs\.|Ms\.|Mr\.)\s+/, '')) }); });
+    Object.keys(RJ.people).forEach(function (id) { var p = RJ.people[id]; items.push({ t: p.name, s: p.role, k: 'Person', url: 'about.html?q=' + encodeURIComponent(p.name.replace(/^(Dr\.|Mrs\.|Ms\.|Mr\.)\s+/, '')) }); });
     items.push({ t: 'Copy email address', s: RJ.profile.email, k: 'Action', act: 'copy' });
     items.push({ t: 'Toggle light or dark theme', s: 'Saved on this device', k: 'Action', act: 'theme' });
     items.push({ t: 'Printable CV', s: 'Renders every entry as a resume', k: 'Action', url: 'about.html#cv-section' });
@@ -442,14 +441,14 @@
       '<div class="rv"><p class="meta">The problem</p><p class="pd-problem">' + rich(p.problem) + '</p></div>' +
       p.figures.map(function (f) { return '<div class="rv">' + fig(f) + '</div>'; }).join('') +
       '<div class="pd-cols rv">' + blk('What I built', p.built) + blk('Results', p.results) + '</div>' +
-      (related.length ? '<div class="rv"><p class="meta" style="margin-bottom:10px">On the record</p><ul class="pd-related">' + related.map(function (x) { return '<li><span class="mono">' + esc(when(x)) + '</span><div><a href="archive.html?q=' + encodeURIComponent(plain(x.title)) + '#e-' + x.id + '">' + esc(plain(x.title)) + '</a>' + clip(x.summary) + '</div></li>'; }).join('') + '</ul></div>' : '') +
+      (related.length ? '<div class="rv"><p class="meta" style="margin-bottom:10px">On the record</p><ul class="pd-related">' + related.map(function (x) { return '<li><span class="mono">' + esc(when(x)) + '</span><div><a href="about.html?q=' + encodeURIComponent(plain(x.title)) + '#e-' + x.id + '">' + esc(plain(x.title)) + '</a>' + clip(x.summary) + '</div></li>'; }).join('') + '</ul></div>' : '') +
       (res ? '<p class="rv"><a class="btn line" href="research.html#e-' + res.id + '">Read the research write-up &rarr;</a></p>' : '') +
       '</div><aside class="pd-side" aria-label="Project facts">' +
       '<div class="pd-mine"><h3>My part</h3><p>' + rich(p.mine) + '</p></div>' +
       '<dl><div><dt>When</dt><dd>' + esc(when(e)) + '</dd></div><div><dt>Role</dt><dd>' + rich(e.role) + '</dd></div><div><dt>Where</dt><dd>' + rich(e.org) + '</dd></div>' +
       ((e.people || []).length ? '<div><dt>People</dt><dd>' + e.people.map(function (pid) { return rich('{p:' + pid + '}'); }).join(', ') + '</dd></div>' : '') +
       '<div><dt>Tools</dt><dd>' + tagsHtml(p.tools) + '</dd></div></dl></aside></div>' +
-      '<section class="pd-photos" data-gallery-sec aria-labelledby="h-photos"><div class="sec-mini"><p class="meta" id="h-photos">Photos</p><a class="meta" href="gallery.html">Full gallery &rarr;</a></div><div data-gallery="project:' + p.id + '" data-label="Photos of ' + esc(p.title) + '"></div></section>' +
+      '<section class="pd-photos" data-gallery-sec aria-labelledby="h-photos"><div class="sec-mini"><p class="meta" id="h-photos">Photos</p></div><div data-gallery="project:' + p.id + '" data-label="Photos of ' + esc(p.title) + '"></div></section>' +
       '<nav class="pd-nav" aria-label="More projects"><a href="project.html?id=' + prev.id + '" rel="prev"><span class="meta">&larr; Previous</span><span class="t">' + esc(prev.title) + '</span></a><a href="project.html?id=' + next.id + '" rel="next"><span class="meta">Next &rarr;</span><span class="t">' + esc(next.title) + '</span></a></nav>';
   };
 
@@ -668,8 +667,8 @@
         (e.details && e.details.length ? blk('Details', e.details) : '') + (e.project ? '<p><a class="btn line" href="project.html?id=' + e.project + '">Case study &rarr;</a></p>' : '') + '</div>' +
         (L.scale.length ? '<div class="ld-scale rv" aria-label="Scale">' + L.scale.map(function (s) { return '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' : '<div class="ld-scale rv"><div><b>Soon</b><span>Channel links are on the way.</span></div></div>') + '</section>';
     }).join(''));
-    var rest = RJ.entries.filter(function (e) { return !used[e.id] && (e.category.indexOf('leadership') > -1 || e.category.indexOf('service') > -1); }).sort(sortNew);
-    mount('ld-rest', rest.map(function (e) { return '<li id="e-' + e.id + '" class="rv"><span class="meta">' + esc(when(e)) + ' · ' + esc(e.category.filter(function (c) { return c === 'service' || c === 'leadership'; }).map(catLabel).join(', ')) + '</span><a href="' + (href(e).indexOf('leadership.html') === 0 ? 'archive.html?q=' + encodeURIComponent(plain(e.title)) : href(e)) + '"><b>' + esc(plain(e.title)) + '</b></a><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></li>'; }).join(''));
+    var rest = RJ.entries.filter(function (e) { return !used[e.id] && !D.getElementById('e-' + e.id) && (e.category.indexOf('leadership') > -1 || e.category.indexOf('service') > -1); }).sort(sortNew);
+    mount('ld-rest', rest.map(function (e) { return '<li id="e-' + e.id + '" class="rv"><span class="meta">' + esc(when(e)) + ' · ' + esc(e.category.filter(function (c) { return c === 'service' || c === 'leadership'; }).map(catLabel).join(', ')) + '</span><a href="' + (href(e).indexOf('fun.html') === 0 ? 'about.html?q=' + encodeURIComponent(plain(e.title)) : href(e)) + '"><b>' + esc(plain(e.title)) + '</b></a><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></li>'; }).join(''));
   };
 
   /* ---------- Music ---------- */
@@ -682,7 +681,7 @@
     }).join(''));
     var up = byId('rach2');
     mount('mu-up', '<p class="meta">' + esc(up.status) + ' · ' + esc(when(up)) + '</p><p class="mu-piece">Rachmaninoff<br><em>Piano Concerto No. 2</em></p><p class="muted" style="margin:0">' + rich(up.summary) + '</p>');
-    var perf = ['cbu', 'iexplore', 'iexplore-branches', 'piano-teaching', 'iexplore-competition'].map(byId);
+    var perf = ['cbu', 'piano-teaching', 'iexplore-competition'].map(byId);
     mount('mu-perf', perf.map(function (e) { return '<li id="e-' + e.id + '" class="rv"><span class="meta">' + esc(when(e)) + '</span><b>' + esc(plain(e.title)) + '</b><p class="muted" style="margin:4px 0 0">' + rich(e.summary) + '</p></li>'; }).join(''));
   };
 
@@ -1030,7 +1029,7 @@
         if (t.type === 'text') {
           var e = t.entry ? byId(t.entry) : null;
           html.push('<article class="cl-text' + (k % 7 === 5 ? ' blush' : '') + '"><p class="meta">' + esc(t.kicker) + '</p><h2>' + esc(t.title) + '</h2><p>' + esc(t.body) + '</p>' +
-            (t.link ? '<a class="meta cl-link" href="' + esc(t.link.url) + '">' + esc(t.link.label) + ' &rarr;</a>' : (e ? '<a class="meta cl-link" href="archive.html?q=' + encodeURIComponent(plain(e.title)) + '#e-' + e.id + '">On the record &rarr;</a>' : '')) + '</article>');
+            (t.link ? '<a class="meta cl-link" href="' + esc(t.link.url) + '">' + esc(t.link.label) + ' &rarr;</a>' : (e ? '<a class="meta cl-link" href="about.html?q=' + encodeURIComponent(plain(e.title)) + '#e-' + e.id + '">On the record &rarr;</a>' : '')) + '</article>');
         } else if (t.type === 'album') {
           var al = t.files.map(function (f) { return find(function (p) { return p.type !== 'video' && p.file === f; }); }).filter(Boolean);
           if (!al.length) return;
@@ -1110,7 +1109,7 @@
   $$('[data-count]').forEach(function (el) { var k = el.getAttribute('data-count'); if (counts[k] != null) el.textContent = counts[k]; });
   $$('[data-count-all]').forEach(function (el) { el.textContent = counts.archive; });
   $$('[data-count-awards]').forEach(function (el) { el.textContent = counts.awards; });
-  if (R[PAGE]) { try { R[PAGE](); } catch (err) { if (window.console) console.error(err); } }
+  (D.body.getAttribute('data-render') || PAGE).split(/\s+/).forEach(function (k) { if (R[k]) { try { R[k](); } catch (err) { if (window.console) console.error(err); } } });
   try { mountLaunch(D); mountVideos(D); mountStrips(D); wireCarousels(D); loadFrames(D); mountPortraits(D); } catch (err) { if (window.console) console.error(err); }
   if (window.RJFig) window.RJFig.mountAll(D);
   reveal(D);

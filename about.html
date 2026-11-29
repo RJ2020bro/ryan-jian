@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About and CV | Ryan Jian</title>
-<meta name="description" content="About Ryan Jian, contact, interests, and a printable CV of everything on this site.">
+<title>About | Ryan Jian</title>
+<meta name="description" content="About Ryan Jian: bio, awards, academics and skills, the full activity record, and a printable CV.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://rj2020bro.github.io/ryan-jian/about.html">
 <script>(function(){var t;try{t=localStorage.getItem('rj-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
 <link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -15,18 +16,18 @@
 <link rel="stylesheet" href="assets/portfolio-design.css">
 <link rel="stylesheet" href="assets/reading.css?v=rsi">
 <link rel="stylesheet" href="assets/experiences.css">
-<link rel="stylesheet" href="assets/motion.css?v=2">
+<link rel="stylesheet" href="assets/motion.css?v=3">
+<link rel="stylesheet" href="assets/v3.css?v=1">
 </head>
-<body data-page="about" data-progress>
+<body data-page="about" data-render="about awards academics archive">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Ryan Jian</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="research.html" data-p="research">Research</a>
-      <a href="projects.html" data-p="projects">Projects</a>
+      <a href="index.html" data-p="home">Home</a>
       <a href="portfolio.html" data-p="portfolio">Portfolio</a>
-      <a href="fun.html" data-p="fun">Life</a>
+      <a href="fun.html" data-p="fun">Outside the lab</a>
       <a href="about.html" data-p="about">About</a>
     </nav>
     <div class="tools">
@@ -45,10 +46,10 @@
 <section class="band hero-about">
   <div class="wrap hab-grid">
     <figure class="hab-portrait"><img src="assets/photos/neurotendrils-ryan.jpg" width="1200" height="1600" alt="Ryan at his desk beside a robot arm and a monitor" decoding="async" fetchpriority="high" style="object-position:50% 39%"></figure>
-    <div><p class="kicker">About</p><h1>About <em>me</em></h1><p class="lede">I’m Ryan Jian, a SoCal student building medical devices, robots, and brain-computer interfaces. I also play classical piano, lead student teams, and swim.</p><p class="copy-row"><a class="btn" href="#cv-section">Printable CV</a><a class="btn line" href="#quotes">Favorite quotes</a><button type="button" class="btn line" data-copy="ryan.huskyboy@gmail.com">Copy email</button></p></div>
+    <div><p class="kicker">About</p><h1>About <em>me</em></h1><p class="lede">I’m Ryan Jian, a SoCal student building medical devices, robots, and brain-computer interfaces. I also play classical piano, lead student teams, and swim.</p><p class="copy-row"><a class="btn" href="#cv-section">Printable CV</a><a class="btn line" href="#awards">Awards</a><button type="button" class="btn line" data-copy="ryan.huskyboy@gmail.com">Copy email</button></p></div>
   </div>
 </section>
-<section class="sec" aria-label="Bio and contact"><div class="wrap ab">
+<section class="sec tone-night" aria-label="Bio and contact"><div class="wrap ab">
   <div class="ab-bio rv">
     <p>I am Ryan Jian, a junior in the Engineering Pathway at Troy High School in SoCal. I want to study bioengineering, and to build medical devices, medical robots, and brain-computer interfaces.</p>
     <p><span data-framing>Most of my work starts with a measurement I do not trust yet.</span> In Project Emotif I found that consumer EEG headsets pick up blinks and jaw tension more strongly than brain activity, so I built the cleaning step before the decoder. At City of Hope I rebuild single cells from spatial gene data of a lung tumor to see where immune cells sit around the cancer.</p>
@@ -59,35 +60,43 @@
     <div><p class="meta">Email</p><p class="contact-big"><a href="mailto:ryan.huskyboy@gmail.com">ryan.huskyboy@gmail.com</a></p><p class="copy-row"><button type="button" class="btn" data-copy="ryan.huskyboy@gmail.com">Copy email</button><a class="btn line" href="#cv-section">Printable CV</a></p></div>
     <div><p class="meta">Languages</p><p class="ab-lang">English, Mandarin</p></div>
     <div><p class="meta">Elsewhere</p><ul class="svc" id="ab-links" style="grid-template-columns:1fr;margin-top:8px"></ul></div>
-    <div><p class="meta">Outside the lab</p><ul class="courses" id="ab-interests" style="margin-top:10px"></ul><p style="margin:14px 0 0"><a class="more meta" href="fun.html">Life outside the lab &rarr;</a></p></div>
   </aside>
 </div></section>
-<section class="sec about-expeditions" aria-labelledby="about-paths"><div class="wrap">
-  <header class="studio-section-head"><div><h2 id="about-paths">Work across <em>disciplines.</em></h2></div></header>
-  <div class="about-paths">
-    <article><h3>Research &amp; Engineering</h3><p>Emotif removes artifacts from consumer EEG before decoding. At City of Hope I work with spatial gene data from lung tumors. I have also worked on underwater robots, a bioresorbable origami swarm, and a NASA Space Apps map of ground motion.</p><a href="research.html">Research studies →</a> · <a href="projects.html">Builds →</a></article>
-    <article><h3>Leadership &amp; Service</h3><p>At NeuroTendrils, I work on open brain-computer interface tools. TWEB’s student web studio took on 23 new clients in fall 2026, and The Science Club reaches more than 500 students in California and Washington.</p><a href="leadership.html">Teams and outreach →</a></article>
-    <article><h3>Piano &amp; Athletics</h3><p>I’ve studied classical piano for 12 years and am preparing the third movement of Rachmaninoff’s Second Piano Concerto. I also swim with Troy High School’s Swim and Dive team.</p><a href="music.html">Piano →</a> · <a href="fun.html">Life and swimming →</a></article>
-    <article><h3>School &amp; Skills</h3><p>I’m in Troy High School’s Engineering Pathway, Class of 2028. My coursework includes AP Biology, AP Physics 1, AP Calculus BC, and A Level Design and Technology. My technical work spans Python, JavaScript, spatial analysis, and embedded hardware.</p><a href="academics.html">Academics and skills →</a> · <a href="archive.html">Complete record →</a></article>
+<nav class="v3-subnav" aria-label="On this page"><div class="wrap"><a href="#awards">Awards</a><a href="#academics">Academics</a><a href="#record">Full record</a><a href="#cv-section">CV</a></div></nav><section class="sec tone-plum v3-anchor" id="awards" aria-labelledby="h-awards"><div class="wrap">
+  <header class="sec-head"><div><h2 id="h-awards">Awards</h2><p class="note">Every award, placement, and selection, grouped by field and newest first. A level badge appears only where a source states the level.</p></div></header>
+  <div id="aw-body"></div>
+</div></section><section class="sec tone-teal v3-anchor" id="academics" aria-labelledby="h-acad"><div class="wrap"><header class="sec-head"><div><h2 id="h-acad">Academics and skills</h2><p class="note">Troy High School, Engineering Pathway, Class of 2028.</p></div></header></div><div class="wrap ac-top">
+  <div class="rv" id="e-troy"><p class="meta">Scores</p><h2 id="h-sc" class="sr-only">Scores</h2><div class="ac-figs" id="ac-figs" style="margin-top:12px"></div></div>
+  <div class="rv" id="e-ap-exams"><p class="meta">AP exams</p><ul class="ap-sheet" id="ap-sheet" style="margin-top:12px"></ul></div>
+</div></section>
+<section class="sec tone-teal" aria-labelledby="h-cur"><div class="wrap ac-top">
+  <div class="rv" id="e-courses-2026"><header><p class="meta">2026–27</p><h2 id="h-cur" style="font-size:var(--s-2);font-weight:650;margin:8px 0 20px">Junior-year courses</h2></header><ul class="courses" id="courses"></ul></div>
+  <div class="rv" id="e-aw-csf"><p class="meta">Recognition</p><ul class="svc" id="ac-honors" style="margin-top:12px;grid-template-columns:1fr"></ul><p class="muted" id="e-sat" style="margin-top:16px">SAT 1510, taken August 22, 2026.</p></div>
+</div></section>
+<section class="sec tone-teal" aria-labelledby="h-sk"><div class="wrap">
+  <header class="sec-head rv"><div><h2 id="h-sk">Skills, <em>and where I used them</em></h2><p class="note">Rows are skills, columns are projects. Select a skill to list its projects; select a column to open that project.</p></div></header>
+  <div class="matrix-wrap rv" id="matrix" tabindex="0" role="region" aria-label="Skills matrix, scrolls in both directions"></div>
+  <p class="skill-detail" id="skill-detail" aria-live="polite">Select a skill to see where I used it.</p>
+</div></section>
+<section class="sec tone-warm v3-anchor" id="record" aria-labelledby="h-record"><div class="wrap"><header class="sec-head"><div><h2 id="h-record">Full activity record</h2><p class="note">Every activity, project, award, paper, and performance since summer 2024. Search or filter; the address bar keeps the view so it can be shared.</p></div></header></div><div class="ax-bar" role="search">
+  <div class="wrap">
+    <div class="ax-row1">
+      <label class="ax-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Search the archive</span><input id="ax-q" type="search" placeholder="Search titles, people, tools, places" autocomplete="off"></label>
+      <label class="sr-only" for="ax-year">Year</label><select id="ax-year" class="ax-sel"></select>
+      <label class="sr-only" for="ax-sort">Sort</label><select id="ax-sort" class="ax-sel"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select>
+      <div class="seg" id="ax-view" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="timeline" aria-pressed="false">Timeline</button></div>
+    </div>
+    <div class="ax-chips" id="ax-chips" role="group" aria-label="Categories, choose any"></div>
+    <div class="ax-row3"><p class="ax-count" id="ax-count" aria-live="polite"></p><div class="ax-actions"><button type="button" class="linkbtn" id="ax-link">Copy link to this view</button><button type="button" class="linkbtn" id="ax-clear">Clear filters</button></div></div>
   </div>
-</div></section>
-<section class="sec" aria-labelledby="h-also"><div class="wrap">
-  <header class="sec-head rv"><span class="sec-num" aria-hidden="true">01</span><div><h2 id="h-also">Also</h2></div></header>
-  <ul class="svc" id="ab-also"></ul>
-</div></section>
-<section class="sec" aria-labelledby="h-art" data-gallery-sec><div class="wrap">
-  <header class="sec-head rv"><span class="sec-num" aria-hidden="true">02</span><div><h2 id="h-art">Art</h2><p class="note">Outside the lab I draw, mostly in graphite.</p></div><a class="more" href="gallery.html?g=art">Gallery &rarr;</a></header>
-  <div data-gallery="group:art" data-label="Art"></div>
-</div></section>
-<section class="sec quotes-section" id="quotes" aria-labelledby="quotes-title"><div class="wrap">
-  <h2 id="quotes-title">Favorite quotes</h2>
-  <p><a href="index.html#quotes">Read the quotes on the main portfolio →</a></p>
-</div></section>
-<section class="sec" id="cv-section" aria-labelledby="h-cv"><div class="wrap">
-  <header class="sec-head rv"><span class="sec-num" aria-hidden="true">03</span><div><h2 id="h-cv">Printable <em>CV</em></h2><p class="note">Generated from the same data file as the rest of the site, so it always lists everything. Print it, or save it as a PDF from the print dialog.</p></div></header>
+</div>
+<div class="wrap" style="padding-top:28px;padding-bottom:96px"><div class="v3-clip" id="ax-clip"><div id="ax-out"></div></div><p class="v3-showall"><button class="btn line" type="button" data-expand="ax-clip">Show the full record</button></p></div>
+</section><section class="sec tone-night" id="cv-section" aria-labelledby="h-cv"><div class="wrap">
+  <header class="sec-head rv"><div><h2 id="h-cv">Printable <em>CV</em></h2><p class="note">Generated from the same data file as the rest of the site, so it always lists everything. Print it, or save it as a PDF from the print dialog.</p></div></header>
   <p class="cv-actions"><button type="button" class="btn" id="cv-print">Print this CV</button><span class="muted">To keep a PDF, choose "Save as PDF" in the print dialog.</span></p>
-  <div class="cv-preview"><div class="cv" id="cv"></div></div>
+  <details class="v3-cv"><summary>Preview the CV</summary><div class="cv-preview"><div class="cv" id="cv"></div></div></details>
 </div></section>
+
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -97,17 +106,9 @@
         <p class="copy-row"><a href="mailto:ryan.huskyboy@gmail.com">ryan.huskyboy@gmail.com</a><button type="button" class="btn line" data-copy="ryan.huskyboy@gmail.com">Copy email</button></p>
       </div>
       <div><span class="meta">Pages</span><ul>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="portfolio.html">Maker portfolio</a></li>
-        <li><a href="projects.html">Try it</a></li>
-        <li><a href="archive.html">Everything</a></li>
-        <li><a href="awards.html">Awards</a></li>
-        <li><a href="leadership.html">Leadership</a></li>
-        <li><a href="music.html">Music</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="fun.html">Life outside the lab</a></li>
-        <li><a href="academics.html">Academics</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="fun.html">Outside the lab</a></li>
         <li><a href="about.html">About</a></li>
       </ul></div>
       <div><span class="meta">Elsewhere</span><ul>
@@ -133,14 +134,14 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button type="button" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-<script src="assets/data.js?v=nav" defer></script>
-<script src="assets/photos/thumbs/manifest.js" defer></script>
+<script src="assets/data.js?v=3" defer></script>
+<script src="assets/photos/thumbs/manifest.js?v=3" defer></script>
 <script src="assets/figures.js" defer></script>
-<script src="assets/site.js?v=nav" defer></script>
-<script src="assets/heroes.js?v=unified" defer></script>
+<script src="assets/site.js?v=3" defer></script>
+<script src="assets/heroes.js?v=3" defer></script>
 <script src="assets/ux.js" defer></script>
-<script src="assets/refinement.js?v=nav" defer></script>
+<script src="assets/refinement.js?v=3" defer></script>
 <script src="assets/language.js?v=hub" defer></script>
-<script src="assets/motion.js?v=2" defer></script>
+<script src="assets/motion.js?v=3" defer></script>
 </body>
 </html>

@@ -552,7 +552,7 @@
   };
 
   try {
-    if (H[PAGE]) H[PAGE]();
+    (D.body.getAttribute('data-hero') || PAGE).split(/\s+/).forEach(function (k) { if (H[k]) H[k](); });
     if (PAGE === 'home') { H.home2(); H.music(); }
     if (PAGE === 'dashboard') H.archive();
   } catch (err) { if (window.console) console.error(err); }

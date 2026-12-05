@@ -177,13 +177,12 @@
     { id: 'breathing', title: 'The Breathing Ground', org: '{o:space-apps}', role: 'Team lead and owner, team of 6',
       start: '2026-10', end: '2026-11', when: 'Oct–Nov 2026; event Nov 14–15', status: 'pending', category: ['engineering', 'research', 'leadership'], project: 'breathing', page: 'projects',
       tags: ['NISAR', 'radar', 'remote sensing', 'React', 'MapLibre', 'Python', 'hackathon'],
-      summary: 'I led a 6-person team that built an interactive map separating seasonal ground motion from long-term subsidence in California\'s San Joaquin Valley, using the first year of NISAR L-band radar. Our results agreed with 13 GPS stations within about 1.8 cm; global nomination results are pending.',
+      summary: 'I led a 6-person team that built an interactive map separating seasonal ground motion from long-term subsidence in California\'s San Joaquin Valley, using the first year of NISAR L-band radar. Our results agreed with 13 GPS stations within about 1.8 cm.',
       details: [
         'Processed 26 NISAR passes and validated against 13 GPS stations, agreeing within about 1.8 cm.',
         'I led the team as integrator, set the data formats and team decisions, and built the web application. Teammates processed the radar and GPS data.',
         'Team: {p:avinash-lee}, {p:tsz-liang}, {p:ismail-churaev}, {p:daniel-li}, {p:pratheek-danam}, and me.',
-        'Built for the "Dancing with the SARs" challenge at the Chino Hills local event, Nov 14–15, 2026.',
-        'Global nomination results pending.'
+        'Built for the "Dancing with the SARs" challenge at the Chino Hills local event, Nov 14–15, 2026.'
       ],
       numbers: ['26 passes', '13 GPS stations', 'about 1.8 cm', '6-person team'],
       links: [], people: ['avinash-lee', 'tsz-liang', 'ismail-churaev', 'daniel-li', 'pratheek-danam'], featured: true },
@@ -640,7 +639,7 @@
         'Validated against 13 GPS stations.',
         'Built an interactive web map (React, MapLibre) with seasonal and long-term layers.'
       ],
-      results: ['Agreement with the GPS stations within about 1.8 cm.', 'Global nomination results pending.'],
+      results: ['Agreement with the GPS stations within about 1.8 cm.'],
       status: 'Submitted at the Chino Hills local event, Nov 14–15, 2026.',
       tools: ['Python', 'xarray', 'rasterio', 'h5py', 'React', 'MapLibre'],
       collaborators: 'I led a 6-person team as integrator, set the data formats and team decisions, and built the web application. Teammates {p:avinash-lee}, {p:tsz-liang}, {p:ismail-churaev}, {p:daniel-li}, and {p:pratheek-danam} processed the radar and GPS data.',
@@ -711,7 +710,7 @@
       summary: 'A map that separates seasonal ground movement from long-term sinking in California\'s San Joaquin Valley, using the first year of NISAR satellite radar.',
       problem: 'Groundwater pumping makes the valley floor sink, but the ground also rises and falls every season. A single radar measurement mixes the two, so it is hard to see which areas are permanently subsiding. Built for the "Dancing with the SARs" challenge at the Chino Hills local event, Nov 14–15, 2026.',
       built: ['As team lead and integrator, I set the data formats and team decisions and connected the data pipeline to the interface.', 'I built the React/MapLibre web app that shows seasonal and long-term motion as separate layers.'],
-      results: ['Built from 26 NISAR passes.', 'Checked against 13 GPS stations, agreeing within about 1.8 cm.', 'Global nomination results pending.'],
+      results: ['Built from 26 NISAR passes.', 'Checked against 13 GPS stations, agreeing within about 1.8 cm.'],
       mine: 'Team lead, integration, and the web application. Teammates processed the radar and GPS data.',
       tools: ['Python', 'xarray', 'rasterio', 'h5py', 'React', 'MapLibre'], figures: ['breathing'], links: [], research: 'breathing' },
 
@@ -840,7 +839,7 @@
 
       { id: 'breathing', short: 'Breathing Ground', kicker: 'NASA Space Apps 2026', title: P('breathing').title,
         line: P('breathing').summary, role: 'Team lead, integrator, and web app developer', team: 'Team of 6', entry: 'breathing', when: 'Oct–Nov 2026',
-        status: 'Submitted at the Chino Hills local event, Nov 14–15, 2026. Global nomination results pending.',
+        status: 'Submitted at the Chino Hills local event, Nov 14–15, 2026.',
         problem: P('breathing').problem, built: P('breathing').built,
         mine: 'Team lead, integration, and the React/MapLibre web application. The radar and GPS processing was my teammates\' work: {p:avinash-lee}, {p:tsz-liang}, {p:ismail-churaev}, {p:daniel-li}, and {p:pratheek-danam}.',
         figs: ['breathing'],
@@ -883,8 +882,7 @@
     { entry: 'coh', label: 'Research', text: 'Mapping CD8 T cells around lung tumor cells at City of Hope. Next: a spillover sensitivity test, then the manuscript.' },
     { entry: 'emotif-study', label: 'Human study', text: 'Running the pre-registered, IRB-reviewed Emotif study with 20 participants.' },
     { entry: 'rach2', label: 'Concerto', text: 'Preparing the third movement of Rachmaninoff\'s Second Concerto as soloist with orchestra.' },
-    { entry: 'tweb', label: 'Studio', text: 'Building sites for TWEB\'s 23 new fall clients, including the OC High School Wrestling Association archive.' },
-    { entry: 'breathing', label: 'Waiting on', text: 'Space Apps global nomination results for The Breathing Ground, the NISAR subsidence map my 6-person team built.' }
+    { entry: 'tweb', label: 'Studio', text: 'Building sites for TWEB\'s 23 new fall clients, including the OC High School Wrestling Association archive.' }
   ];
 
   var academics = {

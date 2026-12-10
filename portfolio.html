@@ -105,29 +105,34 @@
         <div>
           <p class="review-kicker">Neural engineering · Independent · 2025 to now</p>
           <h3 id="t-emotif">Emotif</h3>
-          <p>How much of what an EEG emotion decoder learns comes from the face? I built an artifact audit and a cleaning pipeline in Python and browser JavaScript, then tested it on people the model never saw.</p>
+          <p>What do consumer-EEG emotion decoders actually learn? I built an artifact audit and a brain-only cleaning pipeline in Python and browser JavaScript, then tested it on people and games the model never saw. Removing the face worked, but every decoder fell to chance on unseen games: most published accuracy reflects the stimulus, not the emotion. The same decoder now drives Emotif Voyage, a 360° VR sea you calm.</p>
         </div>
         <dl class="v3-numbers">
           <div><dt>Face share of decoder output</dt><dd>29–36% → 6–9%</dd></div>
-          <div><dt>Held-out participants</dt><dd>28</dd></div>
+          <div><dt>Valence AUC, unseen games</dt><dd>0.79 → 0.48</dd></div>
+          <div><dt>Jaw clench moves the world</dt><dd>67% → 25%</dd></div>
           <div><dt>Stress detected, horror vs. relaxing</dt><dd>13 of 17</dd></div>
-          <div><dt>Artifact detector accuracy</dt><dd>93.4%</dd></div>
         </dl>
       </div>
       <div class="v3-figdeck">
         <div class="fig full" data-fig="emotif-pipeline"></div>
+        <figure class="v3-fig"><a href="assets/evidence/emotif-cross-game.webp" data-v3-zoom><img src="assets/evidence/emotif-cross-game.webp" alt="Bar chart: decoders reach AUC 0.60 to 0.80 on the same games but fall to about 0.50 on games they have not seen" loading="lazy" decoding="async"></a><figcaption>Cross-stimulus test, 28 new people: every decoder recognises the game, not the emotion (permutation p = 0.58).</figcaption></figure>
+        <figure class="v3-fig"><a href="assets/evidence/emotif-closed-loop.webp" data-v3-zoom><img src="assets/evidence/emotif-closed-loop.webp" alt="Closed-loop audit: injected jaw clenches move the standard world far more than the brain-only world" loading="lazy" decoding="async"></a><figcaption>Closed-loop audit: a 20 µV jaw clench changes the weather in 67% of windows (standard), 38% (cleaned), 25% (brain-only); 28/28 people, p = 1.5e-8.</figcaption></figure>
         <div class="fig" data-fig="emotif-faceshare"></div>
         <div class="fig" data-fig="emotif-stress"></div>
         <div class="fig" data-fig="emotif-leak"></div>
         <figure class="v3-fig"><a href="assets/evidence/eeg-artifact-audit.webp" data-v3-zoom><img src="assets/evidence/eeg-artifact-audit.webp" alt="Bar chart of balanced accuracy for the MUSE arousal artifact audit" loading="lazy" decoding="async"></a><figcaption>Artifact audit from the Emotif repository: balanced accuracy with and without facial channels.</figcaption></figure>
         <figure class="v3-fig"><a href="assets/evidence/emotif-scene.webp" data-v3-zoom><img src="assets/evidence/emotif-scene.webp" alt="The Emotif 3D island scene responding to a decoded state" loading="lazy" decoding="async"></a><figcaption>The closed-loop scene. Weather and growth follow the decoded state.</figcaption></figure>
+        <figure class="v3-fig"><a href="assets/evidence/voyage-deck.webp" data-v3-zoom><img src="assets/evidence/voyage-deck.webp" alt="Emotif Voyage: the view from the ship's deck on an open sea, with the headset check panel" loading="lazy" decoding="async"></a><figcaption>Emotif Voyage: the same decoder builds a sea you look around in 360°, on screen or in VR.</figcaption></figure>
         <figure class="v3-fig"><a href="assets/photos/emotif-session.jpg" data-v3-zoom><img src="assets/photos/thumbs/emotif-session.jpg" alt="A testing session in a school lab with the Emotiv Insight headset" loading="lazy" decoding="async"></a><figcaption>A testing session with the Emotiv Insight.</figcaption></figure>
       </div>
       <ul class="review-links">
         <li><a href="research.html#e-emotif">Full write-up</a></li>
-        <li><a href="https://github.com/RJ2020bro/emotif/blob/6fd00bf3f340ad12e44e6e94452247aa2152615e/docs/RESULTS.md">Results notebook</a></li>
+        <li><a href="https://github.com/RJ2020bro/emotif/blob/main/docs/RESULTS.md">Results notebook</a></li>
         <li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li>
         <li><a href="https://rj2020bro.github.io/emotif/">Live simulator</a></li>
+        <li><a href="https://rj2020bro.github.io/emotif-voyage/">Emotif Voyage (VR)</a></li>
+        <li><a href="project.html?id=emotif-voyage">Voyage case study</a></li>
       </ul>
       <p class="evidence-note">Percentages come from the GAMEEMO leave-one-participant-out evaluation. The browser demo uses simulated EEG.</p>
     </article>
@@ -198,6 +203,10 @@
     <header class="review-section-head"><div><p class="review-kicker">Engineering and software</p><h2 id="project-demos-title">Demos and source code</h2></div><a href="#projects" class="review-link">All projects ↑</a></header>
     <div class="review-demos">
       <article class="demo-card">
+        <a href="https://rj2020bro.github.io/emotif-voyage/"><img src="assets/evidence/voyage-title.webp" width="1280" height="800" loading="lazy" alt="Emotif Voyage title screen: Sail a sea that reads your mind, over an open sea from a ship's bow"></a>
+        <div class="demo-copy"><h3>Emotif Voyage (VR)</h3><p>A 360° sailing world built from your brain state. Storms hold the ship until you settle. Runs in the browser or in a Meta Quest through WebXR, with a simulated mind until a headset connects.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/emotif-voyage/">Open live</a></li><li><a href="project.html?id=emotif-voyage">Case study</a></li><li><a href="https://github.com/RJ2020bro/emotif-voyage">Source code</a></li></ul></div>
+      </article>
+      <article class="demo-card">
         <a href="https://rj2020bro.github.io/emotif/"><img src="assets/evidence/emotif-hub-cover.webp" width="944" height="590" loading="lazy" alt="Emotif displays a calmer ocean scene during the simulated EEG demo"></a>
         <div class="demo-copy"><h3>Emotif browser demo</h3><p>The simulator runs in the browser with simulated EEG.</p><ul class="review-links"><li><a href="https://rj2020bro.github.io/emotif/">Open live demo</a></li><li><a href="https://github.com/RJ2020bro/emotif">Source code</a></li></ul></div>
         <details class="demo-recording">
@@ -232,6 +241,7 @@
       <summary>Public GitHub repositories</summary>
       <ul class="review-links">
         <li><a href="https://github.com/RJ2020bro/emotif">Emotif</a></li>
+        <li><a href="https://github.com/RJ2020bro/emotif-voyage">Emotif Voyage</a></li>
         <li><a href="https://github.com/RJ2020bro/bioship">BioShip</a></li>
         <li><a href="https://github.com/RJ2020bro/Jetson-nano-project">Jetson Nano project</a></li>
         <li><a href="https://github.com/RJ2020bro/ryan-jian">This portfolio</a></li>
@@ -270,6 +280,7 @@
       <div><span class="meta">Elsewhere</span><ul>
         <li><a href="https://github.com/RJ2020bro" rel="noopener">GitHub</a></li>
         <li><a href="https://rj2020bro.github.io/emotif/" rel="noopener">Project Emotif (live)</a></li>
+        <li><a href="https://rj2020bro.github.io/emotif-voyage/" rel="noopener">Emotif Voyage, VR (live)</a></li>
         <li><a href="https://rj2020bro.github.io/bioship/" rel="noopener">BioShip (live)</a></li>
         <li><a href="https://linkedin.com/in/ryan-jian" rel="noopener">LinkedIn</a></li>
         <!-- TODO(Ryan): channel links. Also set the url fields in assets/data.js (profile.links). -->

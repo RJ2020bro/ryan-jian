@@ -121,7 +121,7 @@
   F['emotif-faceshare'] = function (el) {
     var modes = { std: [29, 36, 'Standard decoder'], clean: [6, 9, 'After face regression'] };
     el.innerHTML = frame('How much of the output is the face?', '<svg viewBox="0 0 520 170" role="img" aria-label="Face share of decoder output: 29 to 36 percent for the standard decoder, 6 to 9 percent after face regression, on 28 held-out participants."><g class="fs-axis"></g><rect class="fills" x="20" y="58" width="480" height="30" rx="2"/><rect class="fillp fs-bar" x="0" y="58" width="0" height="30" rx="2"/><text class="fs-read" x="20" y="38" style="font-family:var(--serif);font-size:26px"></text><text class="t2 fs-sub" x="20" y="128"></text><text class="tm" x="20" y="152">Range reported across tasks · 28 held-out GAMEEMO participants</text></svg>',
-      'Valence and arousal stayed above chance after cleaning: 0.655 and 0.642 over 30 seconds.', { ctl: seg('Decoder', [['std', 'Standard'], ['clean', 'Brain-only']], 'clean'), mid: true });
+      'Within games, valence and arousal stayed above chance after cleaning (0.655 and 0.642 over 30 seconds), but not on games the model had not seen.', { ctl: seg('Decoder', [['std', 'Standard'], ['clean', 'Brain-only']], 'clean'), mid: true });
     var svg = el.querySelector('svg'), bar = svg.querySelector('.fs-bar'), read = svg.querySelector('.fs-read'), sub = svg.querySelector('.fs-sub'), ax = '';
     var X = function (p) { return 20 + p / 50 * 480; };
     for (var p = 0; p <= 50; p += 10) ax += '<line class="grid" x1="' + X(p) + '" x2="' + X(p) + '" y1="52" y2="94"/><text class="tm" x="' + X(p) + '" y="110" text-anchor="middle">' + p + '%</text>';

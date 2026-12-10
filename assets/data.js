@@ -95,16 +95,32 @@
     { id: 'emotif', title: 'Project Emotif', org: 'Independent research', role: 'Independent researcher, brain-computer interface',
       start: '2025', end: 'present', category: ['research', 'engineering'], project: 'emotif', page: 'research',
       tags: ['EEG', 'BCI', 'signal processing', 'machine learning', 'closed loop', 'Unreal Engine 5', 'JavaScript', 'Python'],
-      summary: 'I designed and built a closed-loop EEG system that reads emotional state from a 5-channel consumer headset, after measuring and removing the blink and jaw-muscle signals that fool most decoders. I also showed that published claims of 90%+ depression detection fall to chance on people the model has never seen.',
+      summary: 'I designed and built a closed-loop EEG system that reads emotional state from a 5-channel consumer headset, after measuring and removing the blink and jaw-muscle signals that fool most decoders. Then I tested what consumer-EEG emotion decoders actually learn: with the face removed, every model fell to chance on games it had not seen, so most published accuracy reflects the stimulus, not the emotion.',
       details: [
         'Per-window cleaning: every 2-second window measures blink and jaw activity at each electrode (AF3, AF4, T7, T8, Pz on an Emotiv Insight) and regresses out what that activity explains.',
-        'On 28 held-out GAMEEMO participants, the face\'s share of decoder output fell from 29–36% to 6–9% while valence and arousal stayed above chance.',
+        'On 28 held-out GAMEEMO participants, the face\'s share of decoder output fell from 29–36% to 6–9% while valence and arousal stayed above chance within games.',
+        'Cross-stimulus test: trained on one pair of games and tested on another with the same labels, every decoder (linear, tree, and neural network) fell to chance, valence AUC 0.63–0.79 within games versus 0.47–0.50 across (permutation p = 0.58). A bigger network gained 10 points within games and nothing across them.',
+        'Closed-loop audit: a small injected jaw clench changed the world\'s weather in 67% of windows with the standard pipeline, 38% after cleaning, and 25% brain-only (all 28 people, p = 1.5e-8).',
         'Audited published claims that EEG detects depression with over 90% accuracy: on new people, depression, anxiety, and sleepiness were at chance from the brain alone, and letting one person\'s windows into both training and test inflated results to 82–92%.',
-        'Built a closed-loop 3D world (browser, and Unreal Engine 5 over OSC) whose light and weather follow the decoded state, with a sham control.'
+        'Built a closed-loop 3D world (browser, and Unreal Engine 5 over OSC) whose light and weather follow the decoded state, with a sham control, and Emotif Voyage, a 360° VR version where calming down is how you clear each stage.'
       ],
-      numbers: ['5 channels', '28 held-out participants', '29–36% to 6–9% face share', '13 of 17, p = 0.002', '93.4% artifact detector', '1e-8 agreement'],
+      numbers: ['5 channels', '28 held-out participants', '29–36% to 6–9% face share', 'AUC 0.79 → 0.50 on unseen games', '13 of 17, p = 0.002', '93.4% artifact detector', '1e-8 agreement'],
      
-      links: [{ label: 'Open live (built-in simulator, no headset needed)', url: 'https://rj2020bro.github.io/emotif/' }, { label: 'Source on GitHub', url: 'https://github.com/RJ2020bro/emotif' }], people: [], featured: true },
+      links: [{ label: 'Open live (built-in simulator, no headset needed)', url: 'https://rj2020bro.github.io/emotif/' }, { label: 'Source on GitHub', url: 'https://github.com/RJ2020bro/emotif' }, { label: 'Emotif Voyage (VR)', url: 'https://rj2020bro.github.io/emotif-voyage/' }], people: [], featured: true },
+
+    { id: 'emotif-voyage', title: 'Emotif Voyage', org: 'Project Emotif', role: 'Creator and developer',
+      start: '2026-11', end: 'present', category: ['engineering', 'research'], project: 'emotif-voyage', page: 'projects',
+      tags: ['VR', 'WebXR', 'three.js', 'TypeScript', 'EEG', 'neurofeedback'],
+      summary: 'A 360° VR sailing world driven by the brain-only Emotif decoder. You stand on the deck of a ship, and the sea, sky, and weather are built from your brain state every two seconds. Seas of stress, anxiety, anger, or low mood become stages you clear only by calming down.',
+      details: [
+        'Runs in the browser and in VR headsets through WebXR (Meta Quest, Apple Vision Pro), with a simulated mind when no headset is connected.',
+        'Regulation stages: a headwind holds the ship until a calm meter fills, which only moves while decoded calm is above an adaptive personal bar, with a 6-breaths-per-minute pace in the swell.',
+        'Brain-only control: sustained focus steers and relaxing trims sail; control freezes whenever the face is active, so blinking or clenching does nothing.',
+        'A yoked sham control replays a recorded session so pacing and stages stay real while the link to the live brain is cut.',
+        'A logbook records seconds per stage and exports CSV, so each session is a measured record of how fast you regulate.'
+      ],
+      numbers: ['360° VR', '12 sea traditions', 'yoked sham control'],
+      links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif-voyage/' }, { label: 'Source on GitHub', url: 'https://github.com/RJ2020bro/emotif-voyage' }], people: [], featured: false },
 
     { id: 'emotif-study', title: 'Emotif human study', org: 'Project Emotif', role: 'Principal investigator (student)',
       start: '2026', end: 'present', when: 'Fall 2026 – present', status: 'ongoing', category: ['research'], project: 'emotif', page: 'research',
@@ -174,7 +190,7 @@
       ],
       numbers: [], links: [], people: [], featured: false },
 
-    { id: 'breathing', title: 'The Breathing Ground', org: '{o:space-apps}', role: 'Team lead and owner, team of 6',
+    { id: 'breathing', title: 'The Breathing Ground', org: '{o:space-apps}', role: 'Team lead, team of 6',
       start: '2026-10', end: '2026-11', when: 'Oct–Nov 2026; event Nov 14–15', status: 'pending', category: ['engineering', 'research', 'leadership'], project: 'breathing', page: 'projects',
       tags: ['NISAR', 'radar', 'remote sensing', 'React', 'MapLibre', 'Python', 'hackathon'],
       summary: 'I led a 6-person team that built an interactive map separating seasonal ground motion from long-term subsidence in California\'s San Joaquin Valley, using the first year of NISAR L-band radar. Our results agreed with 13 GPS stations within about 1.8 cm.',
@@ -327,9 +343,9 @@
       tags: ['edge AI', 'certification'], summary: 'I earned the certification in August 2024 by training a ResNet classifier for leukemia blood smear images and deploying it on an NVIDIA Jetson.',
       details: [], numbers: [], links: [], people: [], featured: false },
 
-    { id: 'aw-techfair', title: 'Selected for the Troy Tech Fair', org: '{o:tweb}', role: 'President',
+    { id: 'aw-techfair', title: 'Chosen for Troy\'s prospective student event', org: '{o:tweb}', role: 'President',
       start: '2026', end: null, place: 'Selected', level: 'school', field: 'computing', category: ['award', 'leadership'], project: 'tweb', page: 'awards',
-      tags: ['club'], summary: 'TWEB is picked for the Troy Tech Fair and Food Fest every year out of 125 clubs. I have led the club as president since October 2025.',
+      tags: ['club'], summary: 'TWEB is chosen every year for Troy\'s prospective student event, out of 125 clubs. I have led the club as president since October 2025.',
       details: [], numbers: ['125 clubs'], links: [], people: [], featured: false },
 
     { id: 'aw-swim-2025', title: 'Scholar Athlete Award and Athletic Award, 2025', org: 'Troy Swim and Dive', role: 'Swimmer',
@@ -419,7 +435,7 @@
         'Wrote the club\'s constitution and officer system, a Foundations-to-Builder curriculum, and a levels-and-hours system that takes members from their first HTML page to Developer and Project Lead.',
         'Teach weekly web development, coding, and AI lessons, and take members to hackathons.',
         'President since Oct 2025. The club was founded in 2023.',
-        'Picked for the Troy Tech Fair and Food Fest every year since 2023, out of 125 clubs.',
+        'Chosen every year since 2023 for Troy\'s prospective student event, out of 125 clubs.',
         'Meets in Room 411 every other Thursday.',
         'Organizing Troy Hack, our first school-wide hackathon.'
       ],
@@ -451,7 +467,7 @@
         'Oversee the club\'s YouTube channel and member book publishing.',
         'Coach science fair research groups.',
         'Helped members publish books on Amazon and pitch the AI Life Guardian project to VCs.',
-        'Gave a TEDx talk in Seattle through the club.'
+        'Gave a TEDx talk in the Seattle area through the club.'
       ],
       numbers: ['500+ students', '2 states', '2 national bowls'], links: [], people: [], featured: false },
 
@@ -459,9 +475,9 @@
       start: null, end: 'present', when: 'Since 2024–25', category: ['leadership', 'service'], page: 'leadership',
       tags: ['science bowls', 'competition'], summary: 'Through The Science Club, I organize two national student competitions, the National Biology Bowl and the National Astronomy Bowl, since 2024–25.', details: [], numbers: [], links: [], people: [], featured: false },
 
-    { id: 'tedx', title: 'TEDx talk, Seattle', org: '{o:science-club}', role: 'Speaker',
+    { id: 'tedx', title: 'TEDx talk, Seattle area', org: '{o:science-club}', role: 'Speaker',
       start: null, end: null, category: ['conference', 'leadership'], page: 'leadership',
-      tags: ['talk', 'public speaking'], summary: 'I gave a TEDx talk in Seattle through The Science Club, the student organization I co-founded that runs weekly meetings for 500+ students in California and Washington.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['talk', 'public speaking'], summary: 'I gave a TEDx talk in the Seattle area through The Science Club, the student organization I co-founded that runs weekly meetings for 500+ students in California and Washington.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'mentoring', title: 'Mentoring Science Club members', org: '{o:science-club}', role: 'Biomedical Engineering Group Lead',
       start: null, end: 'present', category: ['service', 'leadership'], page: 'leadership',
@@ -484,9 +500,9 @@
       details: [], numbers: [], links: [], people: [], featured: false },
 
     /* ----- Publications and submissions ----- */
-    { id: 'pub-embc', title: '"Brain or face?" Emotif artifact audit', org: 'IEEE EMBC 2027', role: 'Author',
+    { id: 'pub-embc', title: 'What do consumer-EEG emotion decoders learn?', org: 'IEEE EMBC 2027', role: 'Author',
       start: '2026', end: null, status: 'in preparation', when: 'In preparation', category: ['publication', 'research'], project: 'emotif', page: 'research',
-      tags: ['paper'], summary: 'My full paper on the Emotif artifact audit, measuring how much consumer-EEG emotion decoding is really blink and jaw-muscle signal, is in preparation for IEEE EMBC 2027, with an arXiv preprint planned.', details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['paper'], summary: 'My full paper on what consumer-EEG emotion decoders actually learn (facial muscle, stimulus identity, and data leakage), with a face-audited closed loop and a reporting checklist, is in preparation for IEEE EMBC 2027, with an arXiv preprint planned.', details: [], numbers: [], links: [], people: [], featured: false },
 
     { id: 'pub-jei', title: 'Emotif human study manuscript', org: 'Journal of Emerging Investigators', role: 'Author',
       start: '2026', end: null, status: 'in preparation', when: 'In preparation', category: ['publication', 'research'], project: 'emotif', page: 'research',
@@ -556,13 +572,15 @@
         'A closed-loop 3D environment: light, haze, clouds, wind, and weather follow the decoded state, and what grows on each new piece of land is set by the state when it appears, so the landscape becomes a map of the session. A sham condition that ignores the brain is the control, and the same stream drives an Unreal Engine 5 scene over OSC. Rendering is photosafe (WCAG 2.3.1) and accessible (WCAG 2.1 AA).'
       ],
       results: [
-        'On 28 held-out GAMEEMO participants, the face\'s share of decoder output fell from 29–36% to 6–9%, while valence and arousal decoding stayed above chance (0.569 and 0.564 per 2-second window; 0.655 and 0.642 over 30 seconds).',
+        'On 28 held-out GAMEEMO participants, the face\'s share of decoder output fell from 29–36% to 6–9%, while valence and arousal decoding stayed above chance within games (0.569 and 0.564 per 2-second window; 0.655 and 0.642 over 30 seconds).',
+        'Cross-stimulus test: trained on one pair of GAMEEMO games and tested on another pair with the same labels, every decoder (logistic regression, trees, and a neural network) fell to chance, valence AUC 0.63–0.79 within games versus 0.47–0.50 across (permutation p = 0.58). A bigger network gained 10 points within games and nothing across them, so most of the within-game accuracy reflects which game was playing.',
+        'Closed-loop audit: a small injected jaw clench changed the world\'s weather in 67% of windows with the standard pipeline, 38% after cleaning, and 25% brain-only (all 28 people, p = 1.5e-8).',
         'Within a person, brain-only output detected stress: higher for a horror video than relaxing music in 13 of 17 people (Wilcoxon p = 0.002). Unlike the standard decoder, it did not simply track elapsed time.',
         'Between people, depression, anxiety, and sleepiness were at chance from the brain alone. The standard decoder\'s best result was about half face, and letting one person\'s windows into both training and test inflated the same data to 82–92%.',
         'Live ASR repair cut error 13–29% with no data dropped. The learned artifact detector reached 93.4% accuracy.'
       ],
       status: 'Because states are consistent within a person but not across people, I designed a 28-minute personal calibration for six states (calm, stress, anxiety, anger, low mood, drowsiness). Each state is shown live only if it beats 199 label shuffles on a round it never saw, with a face-only reference as a control. After IRB review, I am running a pre-registered (OSF) study with 20 participants. The artifact audit is being prepared for IEEE EMBC 2027, and the human study for the Journal of Emerging Investigators.',
-      next: 'Next, I plan to add low-cost EOG and EMG reference channels so the face\'s remaining share can be measured against ground truth instead of estimated.',
+      next: 'Next, I plan to replicate the cross-stimulus test on DREAMER and FACED, submit the paper to IEEE EMBC 2027, and add low-cost EOG and EMG reference channels so the face\'s remaining share can be measured against ground truth instead of estimated.',
       tools: ['Python', 'JavaScript', 'Emotiv Insight', 'ASR', 'Unreal Engine 5', 'OSC', 'OSF', 'Wilcoxon and permutation tests'],
       collaborators: 'Self-directed, at home with my own headset. I conceived the questions, designed the methods and study, wrote the code, and ran every analysis. My AP Biology teacher reviewed my IRB materials. I used AI coding assistants as tools while writing and debugging software; the research design, analysis decisions, and interpretation are my own.',
       figures: ['emotif-pipeline', 'emotif-faceshare', 'emotif-stress', 'emotif-leak'] },
@@ -693,9 +711,18 @@
       summary: 'The engineering side of Project Emotif: a per-window artifact cleaner, a layout-independent decoder, and a 3D world that grows from the decoded state.',
       problem: 'Consumer EEG headsets pick up blinks and jaw-muscle activity more strongly than brain activity. A decoder trained on that data can look accurate while it is mostly reading the face.',
       built: ['A per-window cleaner that measures blink and jaw activity at each electrode and regresses it out before decoding.', 'ASR redesigned for headsets with very few electrodes, plus a learned artifact detector.', 'One model that accepts any headset layout, mapped onto 17 scalp regions.', 'Every algorithm written twice, in Python and in browser JavaScript, with 7 test suites checking that both agree within 1e-8.', 'A closed-loop 3D world (browser, and Unreal Engine 5 over OSC) whose light, haze, clouds, wind, weather, and growth follow the decoded state, with a sham-control condition. Photosafe (WCAG 2.3.1) and accessible (WCAG 2.1 AA).'],
-      results: ['Face share of decoder output cut from 29–36% to 6–9% on 28 unseen people.', 'Live ASR repair cut error 13–29% with no data dropped; artifact detector 93.4% accurate.', 'Now running in a pre-registered, IRB-reviewed 20-person study.'],
+      results: ['Face share of decoder output cut from 29–36% to 6–9% on 28 unseen people.', 'Every decoder fell to chance on games it had not seen (valence AUC 0.63–0.79 within games, 0.47–0.50 across), so most consumer-EEG emotion accuracy reflects the stimulus.', 'A jaw clench moved the closed-loop world in 67% of windows with the standard pipeline and 25% brain-only (28/28 people, p = 1.5e-8).', 'Live ASR repair cut error 13–29% with no data dropped; artifact detector 93.4% accurate.', 'Now running in a pre-registered, IRB-reviewed 20-person study.'],
       mine: 'All of it: design, code, analysis, and study.',
       tools: ['Python', 'JavaScript', 'Unreal Engine 5', 'OSC', 'Emotiv Insight'], figures: ['eeg', 'emotif-pipeline'], links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/emotif', kind: 'source' }], research: 'emotif' },
+
+    { id: 'emotif-voyage', entry: 'emotif-voyage', title: 'Emotif Voyage', kicker: 'VR neurofeedback · Nov 2026 – present',
+      summary: 'A 360° VR sailing world built from your brain state. Seas of stress, anxiety, anger, or low mood are stages, and the only way through is to calm down.',
+      problem: 'Neurofeedback only helps if the feedback comes from the brain and the person can feel it. Most consumer-EEG games reward blinks and jaw tension, and a flat screen makes the feedback easy to ignore.',
+      built: ['A three.js and WebXR world you look around in 360°, on screen or in a Meta Quest or Apple Vision Pro.', 'Regulation stages: a headwind holds the ship until a calm meter fills, and the meter only moves while decoded calm is above an adaptive personal bar.', 'Brain-only controls for steering, sail, and lanterns that freeze whenever the face is active.', 'A yoked sham control that replays a recorded session, and a logbook that exports seconds per stage as CSV.', 'Procedural sound, twelve sea traditions with 24 myths, and monuments with cards that cite their sources.'],
+      results: ['Runs live in the browser with a simulated mind, or with an Emotiv Insight, Muse, or OpenBCI headset.', 'Uses the same brain-only Emotif decoder that cut the face share of output to 6–9%.'],
+      mine: 'I designed and built it, with Claude Code as a coding tool.',
+      tools: ['TypeScript', 'three.js', 'WebXR', 'Web Audio'], figures: ['emotif-pipeline'],
+      links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif-voyage/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/emotif-voyage', kind: 'source' }], research: 'emotif' },
 
     { id: 'bioship', entry: 'bioship', title: 'BioShip', kicker: 'Creator and designer · 2026',
       summary: 'A free 3D ocean-voyage study game for USABO and AP Biology students, with 1,225 original questions I wrote across 30 islands, 1v1 duels, and a live leaderboard.',
@@ -706,7 +733,7 @@
       tools: ['JavaScript', 'three.js', 'Firebase'], figures: ['bioship-map'],
       links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/bioship/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/bioship', kind: 'source' }] },
 
-    { id: 'breathing', entry: 'breathing', title: 'The Breathing Ground', kicker: 'NASA Space Apps 2026 · Team lead and owner',
+    { id: 'breathing', entry: 'breathing', title: 'The Breathing Ground', kicker: 'NASA Space Apps 2026 · Team lead',
       summary: 'A map that separates seasonal ground movement from long-term sinking in California\'s San Joaquin Valley, using the first year of NISAR satellite radar.',
       problem: 'Groundwater pumping makes the valley floor sink, but the ground also rises and falls every season. A single radar measurement mixes the two, so it is hard to see which areas are permanently subsiding. Built for the "Dancing with the SARs" challenge at the Chino Hills local event, Nov 14–15, 2026.',
       built: ['As team lead and integrator, I set the data formats and team decisions and connected the data pipeline to the interface.', 'I built the React/MapLibre web app that shows seasonal and long-term motion as separate layers.'],
@@ -758,7 +785,7 @@
       summary: 'A student-run studio inside the Troy Web Development Club, where teams build websites commissioned by real clients.',
       problem: 'Students learning web development rarely ship for real users, and local organizations often cannot afford a site.',
       built: ['Turned the club into a studio that builds paid sites for clubs, nonprofits, and local businesses.', 'Wrote the constitution and curriculum; teach weekly coding lessons.', 'Built a digital archive for the Orange County High School Wrestling Association.'],
-      results: ['23 new clients in fall 2026.', 'Picked for the Troy Tech Fair and Food Fest every year since 2023, out of 125 clubs.', 'Organizing Troy Hack, our first school-wide hackathon.'],
+      results: ['23 new clients in fall 2026.', 'Chosen every year since 2023 for Troy\'s prospective student event, out of 125 clubs.', 'Organizing Troy Hack, our first school-wide hackathon.'],
       mine: 'I run the club and the studio; student teams take on and build the commissioned sites.',
       tools: ['web development', 'teaching'], figures: ['tweb-flow'], links: [{ label: 'Club site', url: 'https://troy-clubs.web.app', kind: 'live' }] }
   ];
@@ -789,10 +816,10 @@
         mine: 'All of it: design, code, analysis, and study. I used AI coding assistants as tools while writing and debugging software; the research design, analysis decisions, and interpretation are my own.',
         figs: ['eeg', 'emotif-pipeline'],
         stats: [['29–36% → 6–9%', 'face share of decoder output, on 28 people the model never saw'], ['13 of 17', 'people scored higher stress for a horror video than relaxing music, brain signal only (p = 0.002)'], ['13–29%', 'less error from live ASR repair, with no data dropped'], ['93.4%', 'accuracy of the learned artifact detector']],
-        points: ['After cleaning, valence and arousal decoding stayed above chance: 0.569 and 0.564 per 2-second window, 0.655 and 0.642 over 30 seconds.', 'Python and browser JavaScript versions of every algorithm agree within 1e-8 across 7 automated test suites.'],
+        points: ['After cleaning, valence and arousal decoding stayed above chance within games: 0.569 and 0.564 per 2-second window, 0.655 and 0.642 over 30 seconds.', 'On games the model had not seen, every decoder fell to chance (valence AUC 0.47–0.50), so the within-game accuracy mostly reflects the stimulus. A jaw clench moved the closed-loop world in 67% of windows with the standard pipeline and 25% brain-only.', 'Emotif Voyage turns the decoder into a 360° VR sailing world where calming down clears each stage.', 'Python and browser JavaScript versions of every algorithm agree within 1e-8 across 7 automated test suites.'],
         didnt: ['Between people, depression, anxiety, and sleepiness were at chance from the brain alone. The standard decoder\'s best result was about half face.', 'Letting one person\'s windows into both training and test inflated the same data to 82–92%, so every test uses people the model has never seen.'],
         next: Q('emotif').next,
-        links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/emotif', kind: 'source' }, { label: 'Research write-up', url: 'research.html#e-emotif', kind: 'page' }],
+        links: [{ label: 'Open live', url: 'https://rj2020bro.github.io/emotif/', kind: 'live' }, { label: 'Source', url: 'https://github.com/RJ2020bro/emotif', kind: 'source' }, { label: 'Emotif Voyage (VR)', url: 'https://rj2020bro.github.io/emotif-voyage/', kind: 'live' }, { label: 'Research write-up', url: 'research.html#e-emotif', kind: 'page' }],
         photos: ['emotif-world.jpg', 'emotif-headset.jpg', 'emotif-session.jpg', 'emotif-headset-2.jpg'], tools: P('emotif').tools },
 
       { id: 'swarm', short: 'Robotic swarm', kicker: 'Medical robotics', title: P('swarm').title,
@@ -939,7 +966,7 @@
   /* LEADERSHIP page sections, in order. scale = [value, what it measures]
      shown as large figures; every value comes from the entry text. */
   var leadership = [
-    { entry: 'tweb', video: 'tweb-trailer', scale: [['23', 'new clients in fall 2026'], ['125', 'clubs; TWEB is picked for the Tech Fair and Food Fest every year'], ['2023', 'club founded'], ['Oct 2025', 'president since']] },
+    { entry: 'tweb', video: 'tweb-trailer', scale: [['23', 'new clients in fall 2026'], ['125', 'clubs; TWEB is chosen every year for the prospective student event'], ['2023', 'club founded'], ['Oct 2025', 'president since']] },
     { entry: 'science-club', scale: [['500+', 'students in weekly meetings'], ['2', 'states: California and Washington'], ['2', 'national bowls I organize: Biology and Astronomy']] },
     { entry: 'neurotendrils', scale: [['$20,000', 'raised for free, open BCI tools'], ['100+', 'automated tests in the Suite'], ['501(c)(3)', 'nonprofit status']] },
     { entry: 'iexplore', scale: [['3', 'partner senior living locations'], ['100+', 'hours a year of monthly concerts'], ['2', 'new branches, Eastvale and OCSA']] },
@@ -970,6 +997,9 @@
     { id: 'emotif', title: 'Project Emotif', kicker: 'Neural engineering · runs in the browser',
       line: 'Live EEG cleaning and decoding with a built-in simulator, so no headset is needed.',
       live: 'https://rj2020bro.github.io/emotif/', source: 'https://github.com/RJ2020bro/emotif', project: 'emotif' },
+    { id: 'emotif-voyage', title: 'Emotif Voyage', kicker: 'VR neurofeedback · Meta Quest and browser',
+      line: 'Sail a 360° sea built from your brain state. Calm down to clear each stage. A simulated mind sails until you connect a headset.',
+      live: 'https://rj2020bro.github.io/emotif-voyage/', source: 'https://github.com/RJ2020bro/emotif-voyage', project: 'emotif-voyage' },
     { id: 'bioship', title: 'BioShip', kicker: 'Study game · USABO and AP Biology',
       line: 'A free 3D ocean voyage with 1,225 original biology questions, duels, and a live leaderboard.',
       live: 'https://rj2020bro.github.io/bioship/', source: 'https://github.com/RJ2020bro/bioship', project: 'bioship' },
@@ -1248,7 +1278,7 @@
     { file: 'drone.jpg', label: 'Photo: the competition drone', alt: 'The REC Foundation competition drone', caption: 'The REC Foundation Aerial Drone Competition drone.', group: 'builds', project: 'drone', entry: 'drone' },
     { file: 'tweb-team.jpg', label: 'Photo: the TWEB team', alt: 'Members of the Troy Web Development Club', caption: 'The TWEB student web studio.', group: 'leadership', project: 'tweb', entry: 'tweb' },
     { file: 'tweb-wrestling-site.png', label: 'Screenshot: OC High School Wrestling Association archive', alt: 'The digital archive site for the OC High School Wrestling Association', caption: 'The digital archive TWEB built for the OC High School Wrestling Association.', group: 'leadership', project: 'tweb', entry: 'tweb-wrestling' },
-    { file: 'science-club-tedx.jpg', label: 'Photo: TEDx talk in Seattle', alt: 'Ryan giving a TEDx talk in Seattle', caption: 'TEDx talk in Seattle with The Science Club.', group: 'leadership', entry: 'tedx' },
+    { file: 'science-club-tedx.jpg', label: 'Photo: TEDx talk in the Seattle area', alt: 'Ryan giving a TEDx talk in the Seattle area', caption: 'TEDx talk in the Seattle area with The Science Club.', group: 'leadership', entry: 'tedx' },
     { file: 'piano-performance.jpg', label: 'Photo: at the piano', alt: 'Ryan performing at the piano', caption: 'Performing at the piano.', group: 'music', entry: 'piano' }
   ];
   var gallery = [];
@@ -1282,7 +1312,7 @@
     { id: 'ocsefhacks-demo', w: 406, h: 720, src: 'assets/video/ocsefhacks-demo.mp4', poster: 'assets/video/ocsefhacks-demo-poster.jpg',
       title: 'OCSEFHacks project demo', caption: 'OCSEFHacks project demo.', alt: 'A laptop showing the hackathon project dashboard with an indoor and outdoor comparison and a live sensor reading', duration: '0:35', group: ['builds', 'awards'], entry: 'ocsefhacks' },
     { id: 'tweb-trailer', w: 1280, h: 720, src: 'assets/video/tweb-trailer.mp4', poster: 'assets/video/tweb-trailer-poster.jpg',
-      title: 'TWEB club trailer', caption: 'The TWEB club trailer: built by students, at the Tech Fair and Food Fest every year.', alt: 'The TWEB Troy Web Development Club trailer', duration: '1:06', group: 'leadership', project: 'tweb' }
+      title: 'TWEB club trailer', caption: 'The TWEB club trailer: built by students and shown at Troy\'s prospective student event.', alt: 'The TWEB Troy Web Development Club trailer', duration: '1:06', group: 'leadership', project: 'tweb' }
   ];
 
   /* LIFE OUTSIDE THE LAB (fun.html): a collage, in this order, filterable

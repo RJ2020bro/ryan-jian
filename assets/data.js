@@ -370,7 +370,7 @@
 
     { id: 'aw-theme-2026', title: '1st Place, MTAC Orange County Theme Festival 2026', org: 'MTAC Orange County Theme Festival', role: 'Pianist',
       start: '2026', end: null, place: '1st', field: 'music', category: ['award', 'music'], page: 'music',
-      tags: ['piano', 'competition'], summary: 'I won first place at the 2026 MTAC Orange County Theme Festival, my second straight win there.', details: [], numbers: [], links: [], people: [], featured: true },
+      tags: ['piano', 'competition'], summary: 'I won first place at the 2026 MTAC Orange County Theme Festival playing the third movement of Beethoven\'s Appassionata Sonata, my second straight win there.', details: [], numbers: [], links: [], people: [], featured: true },
 
     { id: 'aw-turner', title: '1st Place, Robert Turner Concerto Competition', org: 'Robert Turner Concerto Competition', role: 'Pianist',
       start: null, end: null, place: '1st', field: 'music', category: ['award', 'music'], page: 'music',
@@ -1157,7 +1157,7 @@
     { file: 'robosub-home-build.jpg', label: 'Photo: kitchen-table build', alt: 'Teammates wiring the AUV at a kitchen table', caption: 'Wiring the AUV at a kitchen table.', group: 'builds', project: 'robosub', entry: 'robosub' },
     { file: 'design-keychain.jpg', label: 'Photo: 3D-printed keychain', alt: 'Ryan holding a 3D-printed dog keychain he made', caption: 'A 3D-printed dog keychain I made, Design and Technology.', group: 'builds' },
     { file: 'piano-mtac-trophy.jpg', label: 'Photo: MTAC Theme Festival trophy', alt: 'A trophy next to the Liebesleid score and an adjudicator sheet', caption: '1st Place, MTAC Orange County Theme Festival 2025 (Liebesleid, Kreisler–Rachmaninoff).', group: ['music', 'awards'], entry: 'aw-theme' },
-    { file: 'piano-theme-2026-medal.jpg', label: 'Photo: Theme Festival 2026 medal', alt: 'Ryan in a black shirt wearing a gold medal on a red ribbon, holding his adjudicator sheet', caption: '1st Place, MTAC Orange County Theme Festival 2026.', group: ['music', 'awards'], entry: 'aw-theme-2026', pos: '70% 40%' },
+    { file: 'piano-theme-2026-medal.jpg', label: 'Photo: Theme Festival 2026 medal', alt: 'Ryan in a black shirt wearing a gold medal on a red ribbon, holding his adjudicator sheet', caption: '1st Place, MTAC Orange County Theme Festival 2026 (Beethoven, Appassionata Sonata, third movement).', group: ['music', 'awards'], entry: 'aw-theme-2026', pos: '70% 40%' },
     { file: 'piano-kawai-stage.jpg', label: 'Photo: on stage at the piano', alt: 'Ryan seated at a Kawai concert grand piano on a recital hall stage', caption: 'On stage before playing.', group: 'music', entry: 'piano' },
     { file: 'piano-awards-stage.jpg', label: 'Photo: piano awards on stage', alt: 'Three pianists holding trophies in front of a Kawai concert grand', caption: 'Awards on stage after a piano competition.', group: 'music', entry: 'piano' },
     { file: 'piano-carol.jpg', label: 'Photo: Carol of the Bells', alt: 'Ryan playing Carol of the Bells at a holiday performance', caption: 'Carol of the Bells at a holiday performance.', group: ['music', 'leadership'], entry: 'iexplore' },

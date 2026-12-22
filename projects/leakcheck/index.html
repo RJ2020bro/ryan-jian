@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeakCheck | Ryan Jian</title>
+<meta name="description" content="How much of a reported EEG accuracy comes from the way the data was split, measured across seven tasks and 161 people, with a tool that flags it.">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body style="--a-l:#7a5a0c;--a-d:#dcc07a">
+<div class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Ryan Jian</a><span aria-hidden="true">/</span><a href="../index.html">Projects</a><span aria-hidden="true">/</span><span>LeakCheck</span></nav>
+<header class="title">
+<p class="label">Research methods · EEG</p>
+<h1>LeakCheck</h1>
+<p class="dek">How much of a reported EEG accuracy comes from the way the data was split, measured across seven tasks and 161 people, with a tool that flags it.</p>
+</header>
+<div class="body">
+<aside class="facts" aria-label="Project facts"><dl>
+<dt>Data</dt><dd>581 person-task datasets: motor imagery and execution, eyes open and closed, mental arithmetic, sleep</dd>
+<dt>Decoders</dt><dd>Band power, CSP, Riemannian</dd>
+<dt>Tool</dt><dd><code>leakcheck audit</code> command line and Python API</dd>
+<dt>Code</dt><dd>Private until publication</dd>
+<dt>Paper</dt><dd>IEEE ICDM Teen, in preparation</dd>
+</dl></aside>
+<article>
+<h2><span class="n">1</span>The problem</h2>
+<p>EEG decoders are usually trained on short overlapping windows. If windows from one trial land in both the training and the test set, the model can score well by recognizing the trial rather than the brain state. LeakCheck runs the same features and model twice, once with windows split at random and once with whole trials kept together, and reports the gap.</p>
+
+<h2><span class="n">2</span>Results</h2>
+<div class="numbers">
+<div><b>up to 7.6 pts</b><span>of accuracy inflation at the usual 87.5% window overlap, across seven tasks.</span></div>
+<div><b>14 of 14</b><span>task and decoder pairs inflated, each p ≤ 10<sup>−4</sup>.</span></div>
+<div><b>96.8%</b><span>accuracy on mental arithmetic with the labels shuffled, under the leaky split. The honest split gives 49.7%.</span></div>
+<div><b>6.5 vs 5.1 pts</b><span>inflation for a Riemannian decoder vs band power at 87.5% overlap on left and right imagery (105 people). Stronger decoders leak more.</span></div>
+</div>
+<figure><img class="fig" src="multitask.png" alt="Inflation by task for two decoders" width="2723" height="1250" loading="lazy">
+<figcaption><b>Figure 1.</b> Leaky minus honest accuracy for each task. Block designs, where each condition is one long recording, leak the most.</figcaption></figure>
+<figure><img class="fig" src="overlap.png" alt="Inflation against window overlap for three decoders, real and shuffled labels" width="2855" height="1131" loading="lazy">
+<figcaption><b>Figure 2.</b> Inflation grows with window overlap, and shuffled labels inflate as much as real ones. The gap is leakage, not signal.</figcaption></figure>
+<pre>leakcheck audit data.npz     # exits with code 2 when it finds a leak</pre>
+<div class="caveat"><p><b>Limits.</b> At 0% overlap the inflation is small, and for band power it is not distinguishable from zero. The tool detects one kind of leakage, not all of them.</p></div>
+</article>
+</div>
+<footer class="end"><span>Ryan Jian · Troy High School, Fullerton, California</span><span>Updated December 22, 2026</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroGuard | Ryan Jian</title>
+<meta name="description" content="A few seconds of consumer-grade EEG can identify a person among a hundred others, weeks later and across headsets. A small on-device step removes most of that.">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body style="--a-l:#33507f;--a-d:#9db3dc">
+<div class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Ryan Jian</a><span aria-hidden="true">/</span><a href="../index.html">Projects</a><span aria-hidden="true">/</span><span>NeuroGuard</span></nav>
+<header class="title">
+<p class="label">Neural data privacy</p>
+<h1>NeuroGuard</h1>
+<p class="dek">A few seconds of consumer-grade EEG can identify a person among a hundred others, weeks later and across headsets. A small on-device step removes most of that.</p>
+</header>
+<div class="body">
+<aside class="facts" aria-label="Project facts"><dl>
+<dt>Data</dt><dd>PhysioNet EEGMMIDB (105 people), bigP3BCI (127 people with 2+ sessions), Sleep-EDF (19 people, 2 nights)</dd>
+<dt>Attackers</dt><dd>Logistic regression and nearest-neighbor on 2 Hz band power</dd>
+<dt>Defense</dt><dd>Streaming per-user normalization, past data only</dd>
+<dt>Code</dt><dd>Private until publication</dd>
+<dt>Paper</dt><dd>National High School Journal of Science, in preparation</dd>
+</dl></aside>
+<article>
+<h2><span class="n">1</span>The question</h2>
+<p>Consumer EEG apps upload brain data, and public research datasets are shared with names removed. California counts neural data as sensitive personal information. NeuroGuard asks how much identity those recordings carry, and what it costs to remove it.</p>
+
+<h2><span class="n">2</span>Results</h2>
+<div class="numbers">
+<div><b>81.5%</b><span>of clips matched to the right person within one session, out of 127 people (chance 0.79%), 16 channels.</span></div>
+<div><b>52.4%</b><span>in a later session. Identity survives the headset being taken off and put back on.</span></div>
+<div><b>3.3%</b><span>later-session re-identification with the streaming defense running on the device.</span></div>
+<div><b>24.3%</b><span>re-identification from two channels of sleep EEG on the next night (chance 5.3%); 4.5% with the defense.</span></div>
+</div>
+<figure><img class="fig" src="cross_session.png" alt="Re-identification rates within and across sessions, with and without the defense" width="2867" height="1132" loading="lazy">
+<figcaption><b>Figure 1.</b> Re-identification on bigP3BCI. Changing from a dry to a gel headset between sessions broke the attacker for 7 of 8 people, so the fingerprint is partly the hardware.</figcaption></figure>
+<p>On the motor-imagery set (105 people, three channels), the streaming defense dropped a within-session attacker from 55.4% to 2.3%. In the offline analysis, per-user normalization left the left-versus-right task untouched (57.9% vs 56.1% undefended). Adding noise also lowers re-identification, but only by destroying the task.</p>
+<figure class="narrow"><img class="fig" src="privacy_utility.png" alt="Privacy against utility for noise levels and normalization" width="1323" height="1160" loading="lazy">
+<figcaption><b>Figure 2.</b> Privacy against task accuracy. Noise moves along the bad diagonal; normalization moves off it.</figcaption></figure>
+<div class="caveat"><p><b>Limits.</b> The attackers are simple on purpose; a stronger model would do better. Two defense numbers exist and measure different things: 2.3% is the streaming defense, and 0.06% is per-user normalization computed offline with each person's full data.</p></div>
+</article>
+</div>
+<footer class="end"><span>Ryan Jian · Troy High School, Fullerton, California</span><span>Updated December 22, 2026</span></footer>
+</div>
+</body>
+</html>

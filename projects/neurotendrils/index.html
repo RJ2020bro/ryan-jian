@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroTendrils Suite | Ryan Jian</title>
+<meta name="description" content="Free software that takes EEG from a headset to a robot arm, with a safety gate in between, tested on simulated and replayed real brain signals before any person wears it.">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body style="--a-l:#8a3f1c;--a-d:#e3a27f">
+<div class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Ryan Jian</a><span aria-hidden="true">/</span><a href="../index.html">Projects</a><span aria-hidden="true">/</span><span>NeuroTendrils Suite</span></nav>
+<header class="title">
+<p class="label">Open-source BCI software · Robotics</p>
+<h1>NeuroTendrils Suite</h1>
+<p class="dek">Free software that takes EEG from a headset to a robot arm, with a safety gate in between, tested on simulated and replayed real brain signals before any person wears it.</p>
+</header>
+<div class="body">
+<aside class="facts" aria-label="Project facts"><dl>
+<dt>Organization</dt><dd>NeuroTendrils, a student-led 501(c)(3)</dd>
+<dt>Stack</dt><dd>Tauri desktop app (React, TypeScript), Rust robot controller, Python signal backend (MNE, BrainFlow, LSL)</dd>
+<dt>Arm</dt><dd>Waveshare RoArm-M2-S over serial</dd>
+<dt>Code</dt><dd><a href="https://github.com/NeuroTendrils/suite">NeuroTendrils/suite</a></dd>
+<dt>Paper</dt><dd>Journal of Student Research, manuscript ready</dd>
+<dt>License</dt><dd>MIT</dd>
+</dl></aside>
+<article>
+<h2><span class="n">1</span>What it is</h2>
+<p>NeuroTendrils Suite is a desktop app for brain-computer interface work: record or stream EEG, train a decoder, and drive a small robot arm. Every command passes through a Rust interlock that needs a live-EEG heartbeat at least every two seconds and disarms the arm when the stream stops.</p>
+<figure><img class="fig" src="architecture.png" alt="Block diagram from EEG source through decoder and intent filter to the Rust safety gate and the arm" width="2312" height="880" loading="lazy">
+<figcaption><b>Figure 1.</b> Signal path. Sources can be a real headset (BrainFlow or LSL), a replay of public EEG, or a simulated brain.</figcaption></figure>
+
+<h2><span class="n">2</span>Testing without a person</h2>
+<p>Before anyone wears a headset, the loop is tested two ways. A simulated brain generates rest and motor-imagery EEG with blinks, jaw tension and line noise, with effect sizes fitted to 105 real people. Real recordings from PhysioNet EEGMMIDB are replayed in real time through an LSL outlet, so the software sees exactly what a live headset would send.</p>
+<div class="numbers">
+<div><b>4.7 ms</b><span>median time from newest EEG sample to a command at the arm's safety gate, measured on a simulated headset.</span></div>
+<div><b>11.7 → 0.98</b><span>unintended arm moves per minute at rest, before and after adding a deliberate jaw-clench switch to engage control (105 replayed people, 99 improved, p &lt; 10<sup>−16</sup>).</span></div>
+<div><b>30% → 40%</b><span>share of arm moves that were intended, same comparison (67 people with any imagery move, p &lt; 0.001).</span></div>
+<div><b>1 in 3</b><span>people whose motor imagery a three-channel decoder reads clearly above chance. The bottleneck is the signal, not the software.</span></div>
+</div>
+<figure><img class="fig" src="switch.png" alt="Paired plots of rest moves per minute and precision with and without the clench switch" width="2507" height="1200" loading="lazy">
+<figcaption><b>Figure 2.</b> The clench switch, on replayed real EEG and on simulated EEG.</figcaption></figure>
+<div class="caveat"><p><b>Limits.</b> No result here comes from a person wearing a headset in a live session. The 4.7 ms figure is for a simulated headset. Replay uses the public recordings, not new data.</p></div>
+</article>
+</div>
+<footer class="end"><span>Ryan Jian · Troy High School, Fullerton, California</span><span>Updated December 22, 2026</span></footer>
+</div>
+</body>
+</html>

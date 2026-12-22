@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotif | Ryan Jian</title>
+<meta name="description" content="A consumer EEG headset turned into a place to practice calming down, built only after testing that the feedback follows the brain and not the face.">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body style="--a-l:#1f5f5b;--a-d:#7fc3bc">
+<div class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Ryan Jian</a><span aria-hidden="true">/</span><a href="../index.html">Projects</a><span aria-hidden="true">/</span><span>Emotif</span></nav>
+<header class="title">
+<p class="label">Brain-computer interface · Emotion regulation</p>
+<h1>Emotif</h1>
+<p class="dek">A consumer EEG headset turned into a place to practice calming down, built only after testing that the feedback follows the brain and not the face.</p>
+</header>
+<div class="body">
+<aside class="facts" aria-label="Project facts"><dl>
+<dt>Status</dt><dd>Sham-controlled trial planned for January to February 2027</dd>
+<dt>Hardware</dt><dd>Emotiv Insight, five electrodes: AF3, AF4, T7, T8, Pz</dd>
+<dt>Try it</dt><dd><a href="https://rj2020bro.github.io/emotif-voyage/">Emotif Voyage</a> (simulated EEG until a headset connects)<br><a href="https://rj2020bro.github.io/emotif/">Emotif lab app</a></dd>
+<dt>Code</dt><dd><a href="https://github.com/RJ2020bro/emotif">RJ2020bro/emotif</a><br><a href="https://github.com/RJ2020bro/emotif-voyage">RJ2020bro/emotif-voyage</a></dd>
+<dt>Paper</dt><dd>IEEE EMBC 2027, in preparation</dd>
+<dt>License</dt><dd>MIT</dd>
+</dl></aside>
+<article>
+<h2><span class="n">1</span>What it is</h2>
+<p>Emotif reads a person's state every two seconds from a five-electrode consumer headset and turns it into a world. In Emotif Voyage, that world is a sea seen from the deck of a ship. Storms of stress, anxiety, anger or low mood hold the ship in place, and the way opens only as decoded calm rises past a personal threshold. The point is practice: each stage is a timed record of how fast someone settles.</p>
+<figure><img class="fig" src="voyage.jpg" alt="Start screen of Emotif Voyage: open sea at dusk seen from the bow of a wooden boat" width="1280" height="800" loading="lazy">
+<figcaption><b>Figure 1.</b> Emotif Voyage in a web browser. It also runs in VR headsets through WebXR.</figcaption></figure>
+<p>Consumer EEG has a known weakness. Blinks and jaw tension are far larger than brain signals at the forehead and temples, and many published emotion decoders learn them. A regulation game built on such a decoder would reward relaxing the face, not the mind. So most of the work went into a brain-only decoder that measures blink and jaw activity in every window, removes what they explain, and freezes control while the face is active.</p>
+
+<h2><span class="n">2</span>Results so far</h2>
+<div class="numbers">
+<div><b>13 of 17</b><span>people showed higher brain-only stress during a horror clip than during relaxing music (Wilcoxon p = 0.002, d<sub>z</sub> = 0.91). Recorded on the Insight under IRB approval.</span></div>
+<div><b>29–36% → 6–9%</b><span>share of decoder output explained by the face, standard pipeline vs brain-only, on 28 held-out people from the public GAMEEMO set.</span></div>
+<div><b>67% → 25%</b><span>of windows in which a small injected jaw clench changed the weather, standard pipeline vs brain-only.</span></div>
+<div><b>0.79 → 0.50</b><span>valence AUC within the games a decoder was trained on vs games it had not seen. Published game-based emotion decoders mostly recognize the game.</span></div>
+</div>
+<figure><img class="fig" src="stress.png" alt="Dot plot of per-person stress output, horror minus music, for three pipelines" width="768" height="663" loading="lazy">
+<figcaption><b>Figure 2.</b> Stress output, horror minus relaxing music, one dot per person. The brain-only decoder keeps the effect while the face explains far less of it (R² 0.12 vs 0.47 for a filter-only pipeline).</figcaption></figure>
+
+<h2><span class="n">3</span>Depression and aggression</h2>
+<p>Two groups stand to gain most from a regulation skill: people with depression and people whose anger turns into aggression. A public resting EEG set of 121 college students (OpenNeuro ds003478) tested whether Emotif's signals differ with depression score. The classic neurofeedback target, frontal alpha asymmetry, did not track depression at all (ρ = 0.11, p = 0.23). Band power at the five Insight positions did separate the high and low groups in people the model had never seen (AUC 0.70, permutation p = 0.003), and the signal was beta power at frontal and midline sites, not alpha.</p>
+<figure class="wide"><img class="fig" src="depression.png" alt="Left: scatter of alpha asymmetry against depression score, no relation. Right: AUC by feature set, beta and all bands above chance." width="2534" height="1287" loading="lazy">
+<figcaption><b>Figure 3.</b> (a) Alpha asymmetry at AF3 and AF4 against BDI-II score. (b) How well features at the five Insight positions tell the high-BDI group from the low group, with people split so no one is in training and test.</figcaption></figure>
+<p>An AUC of 0.70 is far too weak to screen anyone, so Emotif is not and will not be a detector of depressed or dangerous people. The result points instead to a better target: frontal beta, a marker of tension, which the calm meter can reward lowering. For anger, asymmetry moves the same way it does with positive mood, so a depression protocol cannot be reused. The planned trial records depression score at intake as a moderator.</p>
+
+<h2><span class="n">4</span>Next</h2>
+<p>A pre-registered trial with 20 students: a short arithmetic stressor, then recovery at sea under three modes in random order. <i>Guide</i> shows the brain-only estimate pulled gently toward calm, <i>mirror</i> shows it as is, and <i>sham</i> replays an unrelated path with the same pace. The single primary test is guide vs sham on the drop in self-rated stress.</p>
+<div class="caveat"><p><b>Limits.</b> The stress result comes from 17 people in one session each. No trial result exists yet. The depression analysis is one public dataset of students recruited at the extremes of the BDI. Testing with clinical groups would need a licensed clinician and a full IRB.</p></div>
+</article>
+</div>
+<footer class="end"><span>Ryan Jian · Troy High School, Fullerton, California</span><span>Updated December 22, 2026</span></footer>
+</div>
+</body>
+</html>

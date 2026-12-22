@@ -163,11 +163,11 @@
       tags: ['medical robotics', 'origami', 'Kresling', 'SOFA', 'finite element', 'bioresorbable'],
       summary: 'I designed small Kresling origami robots for work inside blood vessels that dissolve after use, so the patient never needs a second procedure to remove them. I built a SOFA finite element digital twin checked against Stanford\'s EchoNet-Dynamic heart data, and the project earned a Biomedical Engineering Honorable Mention at OCSEF 2026.',
       details: [
-        'A Kresling origami frame with a soybean oil core raised structural rigidity 1,600%, to 0.841 N of radial force.',
-        'Built a finite element digital twin in SOFA, using matrix vectorization to reduce simulation lag, and validated it against the Stanford EchoNet-Dynamic heart dataset.',
+        'In the simulation, a soybean oil core raised the frame\'s radial blocking force 1,600%, from about 0.05 N to 0.841 N.',
+        'Built a finite element digital twin in SOFA driven by Stanford\'s EchoNet-Dynamic heart data at up to 180 BPM; vectorizing the 100-robot swarm controller cut lag from 142 ms to 18 ms per frame, and the swarm tracked its path within 0.145 mm.',
         'Advised by {p:silavong}.'
       ],
-      numbers: ['+1,600% rigidity', '0.841 N radial force'],
+      numbers: ['+1,600% simulated rigidity', '0.841 N radial force (simulated)', '142 → 18 ms per frame'],
       links: [], people: ['silavong'], featured: true },
 
     { id: 'nss', title: 'The Ad Astra Project: space settlement design', org: '{o:nss} Space Settlement Design Contest', role: 'Co-author; designed docking, launch, and healthcare systems',
@@ -612,12 +612,12 @@
     { id: 'swarm', short: 'Robotic swarm', field: 'Medical robotics',
       question: 'Intravascular devices usually have to be pulled back out. Could a swarm of small robots do their work inside a blood vessel and then dissolve, so the patient never needs a second procedure? A soft, resorbable body is weak, so the structure still has to hold its shape against the vessel wall.',
       methods: [
-        'Designed a Kresling origami frame with a soybean oil core to stiffen the structure.',
-        'Built a finite element digital twin in SOFA, using matrix vectorization to reduce simulation lag.',
-        'Validated the twin against the Stanford EchoNet-Dynamic dataset.'
+        'Designed a 10 mm Kresling origami unit in Onshape, with a silk fibroin shell and a soybean oil core to stiffen it.',
+        'Built a finite element digital twin in SOFA and vectorized the 100-robot swarm controller with NumPy (142 ms to 18 ms per frame).',
+        'Drove the vessel wall with heart motion from the Stanford EchoNet-Dynamic dataset at up to 180 BPM.'
       ],
       results: [
-        'The soybean oil core raised structural rigidity 1,600%, to 0.841 N of radial force.',
+        'In simulation, the soybean oil core raised radial blocking force 1,600%, from about 0.05 N to 0.841 N; tracking error was 0.145 mm over 100 trials. No physical prototype yet.',
         'Biomedical Engineering Honorable Mention at the Orange County Science and Engineering Fair, March 2026.'
       ],
       status: 'Complete (Nov 2025 – Mar 2026).',

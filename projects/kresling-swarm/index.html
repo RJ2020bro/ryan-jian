@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kresling swarm | Ryan Jian</title>
+<meta name="description" content="A soft, dissolvable origami robot for blood vessels. A liquid core makes the folded silk unit about 17 times stiffer in simulation, but it does not stop the wall from buckling.">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body style="--a-l:#8a2f2a;--a-d:#e39a90">
+<div class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Ryan Jian</a><span aria-hidden="true">/</span><a href="../index.html">Projects</a><span aria-hidden="true">/</span><span>Kresling swarm</span></nav>
+<header class="title">
+<p class="label">Medical robotics · Simulation</p>
+<h1>Kresling swarm</h1>
+<p class="dek">A soft, dissolvable origami robot for blood vessels. A liquid core makes the folded silk unit about 17 times stiffer in simulation, but it does not stop the wall from buckling.</p>
+</header>
+<figure class="hero" aria-label="Folded silk units with oil cores drifting down a blood vessel"><img class="poster" src="hero.jpg" alt="Folded silk units with oil cores drifting down a blood vessel" width="1280" height="640"><canvas data-scene="swarm" aria-hidden="true"></canvas></figure>
+<div class="body">
+<aside class="facts" aria-label="Project facts"><dl>
+<dt>Unit</dt><dd>4 mm wide, 2 mm folded; silk fibroin with an iron-oxide layer; soybean-oil core</dd>
+<dt>Method</dt><dd>SOFA finite elements (v24.06, SoftRobots), rebuilt from the original design</dd>
+<dt>Status</dt><dd>Simulation only; bench test planned</dd>
+<dt>Code</dt><dd>Private until publication</dd>
+<dt>Earlier</dt><dd>OCSEF 2026, Biomedical Engineering Honorable Mention</dd>
+</dl></aside>
+<article>
+<h2><span class="n">1</span>What it is</h2>
+<p>Each unit is a Kresling origami cylinder: a twisted tube of triangles that shortens when it turns. The wall is silk fibroin with iron-oxide particles, so an outside magnetic field under 50 mT can fold it, and a sealed soybean-oil core fills the inside. Silk and oil both break down in the body, so nothing has to be taken out afterwards. The idea is a unit that stays soft while it travels and becomes stiff once it is in place.</p>
+<h2><span class="n">2</span>What the simulation shows</h2>
+<p>The original model files were lost, so the unit was rebuilt from the project write-up and slides and run again in SOFA. Wall thickness was not recorded and was varied from 0.10 to 0.20 mm.</p>
+<div class="numbers">
+<div><b>22 to 27×</b><span>stiffer with the oil core than without it, when the unit's ends are held. With the ends free, about 1.2×.</span></div>
+<div><b>0.86 to 1.03×</b><span>the dry unit's buckling load with the core, in every case. The core makes the wall stiffer but does not stop it from buckling.</span></div>
+<div><b>No change</b><span>in buckling when the field squeezes the unit first to pressurize the oil.</span></div>
+</div>
+<div class="caveat"><p><b>Limits.</b> All numbers are finite-element simulation of a reconstruction, not measurements. The original project reported a 0.841 N blocking force. This rebuild does not reproduce it as a load the unit can carry, and that figure is not used here. A bench test with and without the core is the next step.</p></div>
+</article>
+</div>
+<footer class="end"><span>Ryan Jian · Troy High School, Fullerton, California</span><span>Updated December 22, 2026</span></footer>
+</div>
+<script src="../hero.js" defer></script>
+</body>
+</html>

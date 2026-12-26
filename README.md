@@ -33,6 +33,7 @@ A multi-page static site: plain HTML, CSS and vanilla JavaScript. No build step,
 - `assets/photos/thumbs/`: 600px copies used in grids, strips and polaroids, plus `manifest.js` listing which photos exist. After adding photos, regenerate both with a short Python PIL script (resize every `assets/photos/*.jpg` to 600px wide into `thumbs/`, then write `window.RJ_THUMBS = {file: [w, h]}` to `thumbs/manifest.js`). A photo that is not in the manifest shows its placeholder frame.
 - `assets/photos/`: drop photos here (see the slot list below).
 - `assets/video/`: video clips and their poster images.
+- `projects/hero.js`: the prebuilt 3-D hero scenes for the project pages (three.js bundled in; the scene code is at the end of the file). Each scene picks a quality tier (`?quality=low|medium|high` overrides it) and an adaptive governor steps effects down when frames are genuinely slow; the canvas shows its level in `data-quality`. The governor has unit tests: `node --test tests/hero-governor.test.mjs` (Node 18 or newer).
 
 There is no resume PDF in the site. The source PDF mentions a partnership the site is not supposed to name, so the site links only the printable CV on `about.html`. If you make a clean PDF later, put it at `assets/Ryan_Jian_Resume.pdf` and add a link next to the Print button in `about.html`.
 

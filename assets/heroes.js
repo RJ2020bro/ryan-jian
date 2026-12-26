@@ -133,8 +133,22 @@
     }).join('');
     var cv = $('canvas.cells', hero); if (!cv || !cv.getContext) return;
     var g, dots = [], K = 7, centers = [], hot = -1, mx = -1e4, my = -1e4, T = 0;
+    /* Instanced dots: every dot is a stamp from one small sprite atlas (3 colours x 14 radii, drawn at
+       device resolution), so a frame is one drawImage per dot instead of a path build and fill per dot. */
+    var SPR = null, SPR_R0 = 1.1, SPR_STEP = .2, SPR_N = 14, sprCell = 0, sprHalf = 0;
+    function buildSprites() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), cols = ['#e8457c', 'rgba(207,196,199,.5)', 'rgba(150,110,140,.55)'];
+      sprCell = Math.ceil((SPR_R0 + SPR_STEP * (SPR_N - 1) + 1) * 2 * dpr); sprHalf = sprCell / (2 * dpr);
+      var sc = D.createElement('canvas'); sc.width = sprCell * cols.length; sc.height = sprCell * SPR_N;
+      var x = sc.getContext('2d'); if (!x) { SPR = null; return; }
+      for (var k = 0; k < cols.length; k++) for (var j = 0; j < SPR_N; j++) {
+        x.fillStyle = cols[k]; x.beginPath(); x.arc((k + .5) * sprCell, (j + .5) * sprCell, (SPR_R0 + j * SPR_STEP) * dpr, 0, 6.283); x.fill();
+      }
+      SPR = sc;
+    }
     function setup() {
       g = canvasSize(cv);
+      buildSprites();
       var W = g.W, Hh = g.H, n = Math.min(520, Math.round(W * Hh / 2200)), wide = W > 960;
       centers = [];
       for (var k = 0; k < K; k++) centers.push({ x: (wide ? .5 : .12) * W + hash(k * 3.1 + 1) * (wide ? .46 : .76) * W, y: .12 * Hh + hash(k * 7.7 + 2) * .76 * Hh, r: 26 + hash(k * 5.3) * 46 });
@@ -148,6 +162,7 @@
     function draw() {
       var c = g.ctx, W = g.W, Hh = g.H, p = RM.matches ? .75 : progress(), e = p * p * (3 - 2 * p);
       c.clearRect(0, 0, W, Hh);
+      var ga = 1;
       for (var i = 0; i < dots.length; i++) {
         var d = dots[i], C = centers[d.k];
         var tx = d.sx + (C.x + d.ox - d.sx) * e + Math.sin(T * .6 + d.ph) * 3, ty = d.sy + (C.y + d.oy - d.sy) * e + Math.cos(T * .5 + d.ph) * 3;
@@ -155,9 +170,17 @@
         if (dd < 9000) { var f = (1 - dd / 9000) * 26 / Math.sqrt(dd + 1); tx += dx * f * .12; ty += dy * f * .12; }
         d.px += (tx - d.px) * (d.px ? .18 : 1); d.py += (ty - d.py) * (d.py ? .18 : 1);
         var on = d.k === hot, pinkK = d.k === 2;
+        if (SPR) {
+          var col = on || pinkK ? 0 : d.k % 3 === 0 ? 1 : 2, a = on ? 1 : pinkK ? .35 + .45 * e : 1;
+          var j = Math.max(0, Math.min(SPR_N - 1, Math.round(((on ? d.s + .8 : d.s) - SPR_R0) / SPR_STEP)));
+          if (a !== ga) { c.globalAlpha = ga = a; }
+          c.drawImage(SPR, col * sprCell, j * sprCell, sprCell, sprCell, d.px - sprHalf, d.py - sprHalf, sprHalf * 2, sprHalf * 2);
+          continue;
+        }
         c.fillStyle = on ? '#e8457c' : pinkK ? 'rgba(232,69,124,' + (.35 + .45 * e) + ')' : d.k % 3 === 0 ? 'rgba(207,196,199,.5)' : 'rgba(150,110,140,.55)';
         c.beginPath(); c.arc(d.px, d.py, on ? d.s + .8 : d.s, 0, 6.283); c.fill();
       }
+      if (ga !== 1) c.globalAlpha = 1;
     }
     setup();
     var L = loop(hero, function (dt) { T += dt; draw(); });

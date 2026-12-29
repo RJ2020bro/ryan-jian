@@ -27,11 +27,9 @@
       { label: 'Project Emotif (live)', url: 'https://rj2020bro.github.io/emotif/' },
       { label: 'BioShip (live)', url: 'https://rj2020bro.github.io/bioship/' },
       { label: 'LinkedIn', url: 'https://linkedin.com/in/ryan-jian' },
-      /* TODO(Ryan): replace the two null urls below with your channel links,
-         e.g. 'https://www.youtube.com/@YOUR_HANDLE' and 'https://www.instagram.com/YOUR_HANDLE'.
-         Links with url:null render as "link soon" everywhere. */
-      { label: 'YouTube', url: null, todo: true },
-      { label: 'Instagram', url: null, todo: true }
+      /* Links with url:null render as "link soon" everywhere. */
+      { label: 'Instagram', url: 'https://www.instagram.com/rjbuildsstuff/' },
+      { label: 'YouTube', url: null, todo: true }
     ]
   };
 
@@ -494,8 +492,8 @@
 
     { id: 'channel', title: 'YouTube and Instagram channel', org: 'Self-published', role: 'Creator',
       start: '2026', end: 'present', category: ['leadership'], page: 'about',
-      tags: ['video', 'media', 'science communication'], summary: 'I make YouTube and Instagram videos documenting my engineering and research projects, starting in 2026. Channel links are coming soon.',
-      details: [], numbers: [], links: [], people: [], featured: false },
+      tags: ['video', 'media', 'science communication'], summary: 'As rjbuildsstuff, I post short videos about my engineering and research projects, CS, bioengineering, piano and student life, three a day since December 2026.',
+      details: [], numbers: [], links: [{ label: 'Instagram', url: 'https://www.instagram.com/rjbuildsstuff/' }], people: [], featured: false },
 
     /* ----- Athletics ----- */
     { id: 'swim', title: 'Troy High School Swim and Dive', org: '{o:troy}', role: 'Swimmer',

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your brainwave headset might be reading your face | Ryan Jian</title>
+<meta name="description" content="Consumer EEG headsets sit right over the muscles of your face. Here is why an emotion decoder can end up reading your jaw instead of your brain, and how to check.">
+<meta property="og:title" content="Your brainwave headset might be reading your face">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../../projects/projects.css">
+<style>
+.essay { max-width: 36em; margin: 0; padding-top: 34px; font-size: 18.5px; line-height: 1.65; }
+.essay p { margin: 0 0 1.05em; }
+.byline { font-size: 14.5px; color: var(--ink-2); margin: 14px 0 0; }
+.essay .after { border-top: 1px solid var(--rule); margin-top: 2.2em; padding-top: 1em; font-size: 15.5px; color: var(--ink-2); }
+header.title h1 { max-width: 13em; }
+@media (max-width: 520px) { .page { padding: 18px 18px 56px; } header.title { padding-top: 34px; } .essay { font-size: 17.5px; } }
+</style>
+</head>
+<body style="--a-l:#1f5f5b;--a-d:#7fc3bc">
+<main class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Ryan Jian</a><span aria-hidden="true">/</span><span>Writing</span></nav>
+<header class="title">
+<p class="label">Writing · Neurotechnology</p>
+<h1>Your brainwave headset might be reading your face</h1>
+<p class="dek">Why a consumer EEG emotion decoder can end up listening to your jaw, and the five-second test that tells you.</p>
+<p class="byline">Ryan Jian · January 1, 2027 · 4 minute read</p>
+</header>
+<article class="essay">
+<p>You can buy a headset today for a few hundred dollars that says it reads your emotions. You put it on and an app shows you a calm meter, or a focus score, or a garden that grows while you relax. The promise is that the thing on the screen is your brain.</p>
+<p>Quite often, it is partly your face.</p>
+<p>Nobody is lying. This is a measurement problem, and the first person it fools is the engineer who built the device.</p>
+<p>Start with the size of things. Brain activity at the scalp arrives at an electrode at a few tens of microvolts, millionths of a volt, after crossing a skull that conducts electricity badly. The muscles of your forehead, temples and jaw sit on the outside of that skull, between the signal and the sensor, and they are roughly ten times louder. A consumer headset puts its electrodes exactly there, because that is where a band can sit without touching your hair.</p>
+<p>So every recording is a mixture. That alone would be a nuisance. What makes it a trap is that the contamination is not random. Faces move with feeling. Clench your jaw when you are frustrated, tighten your brow when you concentrate, and the muscle signal rises in step with the state the system is trying to detect. A decoder that has quietly learned to read your face will score well on every test, because the face really does carry the information. It will simply not be reading your brain.</p>
+<p>I ran into this in my own system. I built a decoder for emotional state on a consumer headset. It was fast, it responded, and when I measured how much of its output could be predicted from an independent measure of facial activity, the answer was 29 to 36 percent. A third of what it was telling me was muscle.</p>
+<p>The fix is less clever than it sounds. For every window of signal, I compute three indices of facial activity from the same recording: how large the blinks are, and how much power sits in the two frequency bands where jaw muscle lives, each measured against that person's own typical level. Then I take everything those indices can predict out of the features, and decode only what is left over. On 28 people the decoder had never seen, the facial share of its output fell to 6 to 9 percent, and it still performed above chance.</p>
+<p>Then I found the part I had not expected, and it is the reason I am writing this.</p>
+<p>I had been auditing the decoder. But nobody wears a decoder. People wear a product, and in a product the decoder's output is smoothed, averaged and turned into weather on a screen. So I replayed 554 minutes of real recordings from 28 people through the whole system, exactly as it runs, and measured the face's share of what the screen actually showed.</p>
+<p>It was higher. Facial activity explained 42 to 44 percent of the valence and arousal the standard world displayed, against 33 to 35 percent at the decoder's own output. Routine artifact cleaning brought it only to 29 to 34 percent. The loop had made things worse, not better, because smoothing accumulates: slow drifts in how tense someone's face is pile up into visible changes in weather, while the fast fluctuations that look like noise average away. With the brain-restricted decoder, nothing the world displayed could be predicted from the face at all.</p>
+<p>The practical test takes five seconds. Put the headset on, sit still, and clench your jaw. If the garden wilts, or the score moves, you have your answer, and the right response is not outrage. It is to want the number for how much of it is your face, the way you would want a margin of error.</p>
+<p>The general lesson is the one I keep running into. A component can be honest and a system built from it can still mislead, because the system does things to the signal that the component's own test never saw. If you only audit the part, you have audited the part. The thing people actually use is the whole loop, and that is what has to be measured.</p>
+<p class="after">The decoder and the audit described here are part of <a href="../../projects/emotif/">Emotif</a>. The code is at <a href="https://github.com/RJ2020bro/emotif">github.com/RJ2020bro/emotif</a>.</p>
+</article>
+<footer class="end"><span>Ryan Jian · Troy High School, Fullerton, California</span><span>January 1, 2027</span></footer>
+</main>
+</body>
+</html>
